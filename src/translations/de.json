@@ -1458,7 +1458,7 @@
         },
         "ledOptionsOutdated": {
           "title": "LED-Simulationsoptionen müssen aktualisiert werden",
-          "description": "Diese LED-Komponente verwendet veraltete Simulationsparameter. Bitte aktualisieren Sie die Komponente aus der aktuellen Komponentenvorlage."
+          "description": "Diese LED-Komponente verwendet veraltete Simulationsparameter. Bitte aktualisiere die Komponente aus der aktuellen Komponentenvorlage."
         },
         "parameterUnresolved": {
           "title": "Simulationsparameter konnte nicht ermittelt werden"
@@ -1545,6 +1545,30 @@
         "usbCurrentPairMismatch": {
           "title": "USB-Ströme passen nicht zusammen",
           "description": "Die Ströme in VBUS und GND dieses USB-Kabels sind verschieden. Meist gibt es dann einen weiteren Rückleiter oder eine widersprüchliche USB-Modellierung."
+        },
+        "analogLedOptionsOutdated": {
+          "title": "Simulationsoptionen der analogen LED müssen aktualisiert werden",
+          "description": "Diese analoge LED-Komponente verwendet veraltete Simulationsparameter. Bitte aktualisiere die Komponente aus der aktuellen Komponentenvorlage."
+        },
+        "parameterMissingInput": {
+          "description": "Wert des Eingabefelds fehlt: {{field}}."
+        },
+        "parameterMissingSelect": {
+          "description": "Wert des Auswahlfelds fehlt: {{select}}."
+        },
+        "parameterNoTableValue": {
+          "description": "Kein Tabellenwert für die Auswahl {{value}}."
+        },
+        "parameterUnsupported": {
+          "description": "Nicht unterstützter Verweis auf einen Simulationsparameter."
+        },
+        "wireResistance": {
+          "missing_length": "Die Leitungslänge fehlt.",
+          "invalid_length": "Die Leitungslänge muss eine positive Zahl sein.",
+          "missing_crosssection": "Der Leitungsquerschnitt fehlt.",
+          "invalid_crosssection": "Der Leitungsquerschnitt muss eine positive Zahl sein.",
+          "unsupported_awg": "Nicht unterstützter AWG-Wert: {{value}}.",
+          "unsupported_crosssection_unit": "Nicht unterstützte Einheit des Leitungsquerschnitts: {{unit}}."
         }
       },
       "severity": {
