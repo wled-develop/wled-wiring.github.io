@@ -92,6 +92,7 @@ Nach einem Import kann die Baseline noch bis zur naechsten echten Benutzerintera
 6. Bei `Fortsetzen`:
    - Autosave wie Dateiimport parsen/normalisieren.
    - `nodes`, `edges`, `viewport` und `checkSettings` setzen.
+   - Bildausschnitt (gilt fuer jedes Laden: Autosave, Datei, Link, Beispiel; Entscheidung 2026-12-11): Der gespeicherte `viewport` bleibt, wenn das ganze Diagramm darin auf die aktuelle Zeichenflaeche passt. Sonst wird eingepasst wie mit dem Einpassen-Knopf (z. B. ein am Desktop gespeichertes Diagramm auf dem Handy). Geprueft wird einmal, sobald React Flow die geladenen Bauteile vermessen hat (`src/utils/viewportFitRequestStore.ts`, Effekt in `App.tsx`). Das erste Bauteil, das auf eine leere Flaeche gezogen wird, wird ebenfalls eingepasst.
    - Undo-/Redo-History leeren.
    - Komponenten-Template-Update-Dialog wie beim Dateiimport anbieten.
 7. Bei `Neues Diagramm starten`:
