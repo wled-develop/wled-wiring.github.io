@@ -30,7 +30,12 @@ import {
   updateInfosChangePinGeometry,
 } from './utils/componentTemplateUpdates.ts';
 import { useComponentUpdateRequestStore } from './utils/componentUpdateRequestStore.ts';
-import { isRectVisibleInViewport, useViewportFitRequestStore } from './utils/viewportFitRequestStore.ts';
+import {
+  areNodesMeasured,
+  isRectVisibleInViewport,
+  useViewportFitRequestStore,
+  withoutStoredMeasurements,
+} from './utils/viewportFitRequestStore.ts';
 import { useDiagramLoadRequestStore } from './utils/diagramLoadRequestStore.ts';
 import { refreshComponentList } from './components/ComponentList';
 import { collapseMergeableSolderJoints, collapseMergeableSolderJointsAfterWireDelete } from './utils/wireMerge.ts';
@@ -70,7 +75,6 @@ import {
   ReactFlowProvider,
   useReactFlow,
   useUpdateNodeInternals,
-  useNodesInitialized,
   OnDelete,
   OnInit,
   OnSelectionChangeFunc,
@@ -435,7 +439,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
     const targetFlow = options?.rflow ?? reactFlow;
     clearDiagramCheckResult();
     notificationApi.destroy(COMPONENT_UPDATE_NOTIFICATION_KEY);
-    setNodes(flow.nodes);
+    setNodes(withoutStoredMeasurements(flow.nodes));
     setEdges(flow.edges);
     targetFlow.setViewport(flow.viewport);
     if(flow.nodes.length > 0) {
@@ -1347,17 +1351,15 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
     }, 1);
   }, [getDiagramBounds, reactFlow]);
 
-  // Fit requests from loading a diagram or from the first drop wait until the nodes are measured.
+  // Fit requests from loading a diagram or from the first component wait until React Flow has measured the
+  // requested nodes (their measured size arrives in the nodes state through onNodesChange).
   const reactFlowElementRef = useRef<HTMLDivElement | null>(null);
-  const nodesInitialized = useNodesInitialized();
   const viewportFitRequest = useViewportFitRequestStore((state) => state.request);
   const handledViewportFitSeqRef = useRef(0);
 
   useEffect(() => {
     if(!viewportFitRequest || viewportFitRequest.seq <= handledViewportFitSeqRef.current) return;
-    if(!nodesInitialized) return;
-    const currentNodeIds = new Set(nodes.map((node) => node.id));
-    if(!viewportFitRequest.nodeIds.every((id) => currentNodeIds.has(id))) return;
+    if(!areNodesMeasured(nodes, viewportFitRequest.nodeIds)) return;
     handledViewportFitSeqRef.current = viewportFitRequest.seq;
 
     if(viewportFitRequest.mode === 'if-not-visible') {
@@ -1371,7 +1373,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
       if(visible) return;
     }
     fitViewToDiagram();
-  }, [fitViewToDiagram, getDiagramBounds, nodes, nodesInitialized, reactFlow, viewportFitRequest]);
+  }, [fitViewToDiagram, getDiagramBounds, nodes, reactFlow, viewportFitRequest]);
 
   const toggleSelectionMode = useCallback(() => {
     setPanOnDrag((enabled) => !enabled);

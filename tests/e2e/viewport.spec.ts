@@ -5,7 +5,7 @@ import {
   expectAllNodesVisible,
   isolate,
   readDomGeometry,
-  readExample,
+  readStoredExample,
   restoreExampleAutosave,
   settle,
 } from './helpers';
@@ -15,10 +15,8 @@ import {
 
 type Viewport = Awaited<ReturnType<typeof readDomGeometry>>['viewport'];
 
-// The fit runs once, when React Flow first reports the nodes as measured (like the former fitView prop).
-// Info text nodes can still adjust their width a few milliseconds later, so the position may differ from a
-// later fit by a few pixels (example 1 on a phone: 5.5 px); the zoom is the same.
-const POSITION_TOLERANCE_PX = 10;
+// The fit runs once React Flow has measured the loaded nodes; the fit button gives the same view.
+const POSITION_TOLERANCE_PX = 0.5;
 
 const expectFittedView = async (page: Page, shown: Viewport, when: string) => {
   await page.locator('.react-flow__controls-fitview').click();
@@ -34,7 +32,7 @@ test('a diagram saved on a large screen is fitted on a phone', async ({ page, co
   const problems = collectPageProblems(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await restoreExampleAutosave(page, 'example1.json');
-  const stored = readExample('example1.json').viewport;
+  const stored = readStoredExample('example1.json').viewport;
   const shown = (await readDomGeometry(page)).viewport;
   expect(shown.zoom, 'zoomed out').toBeLessThan(stored?.zoom ?? 1);
   // Same view as the fit button gives (React Flow's minimum zoom may still cut a large diagram on a phone).
@@ -42,10 +40,19 @@ test('a diagram saved on a large screen is fitted on a phone', async ({ page, co
   expect(problems).toEqual([]);
 });
 
-test('the first component dropped onto an empty canvas is fitted', async ({ page, context }) => {
+test('a diagram that does not fit the desktop canvas at its stored viewport is fitted', async ({ page, context }) => {
   await isolate(context);
   const problems = collectPageProblems(page);
-  await page.goto('/');
+  await restoreExampleAutosave(page, 'example2.json', 'skip', true);
+  const stored = readStoredExample('example2.json').viewport;
+  const shown = (await readDomGeometry(page)).viewport;
+  expect(shown, 'viewport changed').not.toEqual(stored);
+  await expectFittedView(page, shown, 'on the desktop');
+  await expectAllNodesVisible(page, 'on the desktop');
+  expect(problems).toEqual([]);
+});
+
+const openComponentsPanel = async (page: Page) => {
   // The components panel is open at start; open it only if it is not.
   const panel = page.locator('#sidebarDiv .ant-collapse-item').filter({
     has: page.locator('.ant-collapse-header', { hasText: /^Components$/ }),
@@ -54,6 +61,30 @@ test('the first component dropped onto an empty canvas is fitted', async ({ page
   if (!(await panel.evaluate((element) => element.classList.contains('ant-collapse-item-active')))) {
     await panel.locator('.ant-collapse-header').click();
   }
+};
+
+test('the first component added with the button is fitted', async ({ page, context }) => {
+  await isolate(context);
+  const problems = collectPageProblems(page);
+  await page.goto('/');
+  await openComponentsPanel(page);
+  const before = (await readDomGeometry(page)).viewport;
+  await page.locator('#sidebarDiv .anticon-info-circle').first().hover();
+  await page.getByRole('button', { name: 'Add to diagramm' }).click();
+  await settle(page);
+  const geometry = await readDomGeometry(page);
+  expect(Object.keys(geometry.nodes), 'one component on the canvas').toHaveLength(1);
+  expect(geometry.viewport, 'view changed').not.toEqual(before);
+  await expectFittedView(page, geometry.viewport, 'after adding the first component');
+  await expectAllNodesVisible(page, 'after adding the first component');
+  expect(problems).toEqual([]);
+});
+
+test('the first component dropped onto an empty canvas is fitted', async ({ page, context }) => {
+  await isolate(context);
+  const problems = collectPageProblems(page);
+  await page.goto('/');
+  await openComponentsPanel(page);
   const source = page.getByTestId('flownode').first();
   await source.waitFor({ state: 'visible', timeout: 10_000 });
   const before = (await readDomGeometry(page)).viewport;

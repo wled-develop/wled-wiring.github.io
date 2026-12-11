@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { expect, type BrowserContext, type Page } from '@playwright/test';
 
@@ -22,9 +23,68 @@ export const exampleFiles = () => fs.readdirSync(EXAMPLES_DIR)
   .filter((file) => /^example\d+\.json$/.test(file))
   .sort((a, b) => Number(a.match(/\d+/)?.[0]) - Number(b.match(/\d+/)?.[0]));
 
-export const readExample = (file: string): Example => (
+// The example as stored in test_examples.
+export const readStoredExample = (file: string): Example => (
   JSON.parse(fs.readFileSync(path.join(EXAMPLES_DIR, file), 'utf8').replace(/^\uFEFF/, '')) as Example
 );
+
+// Examples whose stored viewport does not show the whole diagram in the 1440x900 test window. The app fits
+// such a diagram on load, and the fitted view depends on the canvas size of the platform, while the
+// interaction steps work with screen distances. These examples are therefore used with a viewport defined here
+// that shows the whole diagram inside WORK_AREA (with a margin), so the app keeps it on every platform.
+// Fitting on load is tested in viewport.spec.ts.
+const EXAMPLES_WITH_TEST_VIEWPORT = new Set(['example2.json', 'example6.json', 'example7.json']);
+const TEST_VIEWPORT_MARGIN = 40;
+
+const diagramBounds = (example: Example) => {
+  const xs: number[] = [];
+  const ys: number[] = [];
+  example.nodes.forEach((node) => {
+    const raw = node as { measured?: { width?: number; height?: number }; width?: number; height?: number };
+    const image = node.data.image as { width?: number; height?: number } | undefined;
+    const width = raw.measured?.width ?? raw.width ?? image?.width ?? 0;
+    const height = raw.measured?.height ?? raw.height ?? image?.height ?? 0;
+    xs.push(node.position.x, node.position.x + width);
+    ys.push(node.position.y, node.position.y + height);
+  });
+  example.edges.forEach((edge) => {
+    ((edge.data.edgePoints as Array<{ x: number; y: number }> | undefined) ?? []).forEach((point) => {
+      xs.push(point.x);
+      ys.push(point.y);
+    });
+  });
+  const left = Math.min(...xs);
+  const top = Math.min(...ys);
+  return { x: left, y: top, width: Math.max(...xs) - left, height: Math.max(...ys) - top };
+};
+
+const testViewport = (example: Example) => {
+  const bounds = diagramBounds(example);
+  const width = WORK_AREA.width - 2 * TEST_VIEWPORT_MARGIN;
+  const height = WORK_AREA.height - 2 * TEST_VIEWPORT_MARGIN;
+  const zoom = Math.min(1, width / bounds.width, height / bounds.height);
+  return {
+    x: WORK_AREA.left + TEST_VIEWPORT_MARGIN + (width - bounds.width * zoom) / 2 - bounds.x * zoom,
+    y: WORK_AREA.top + TEST_VIEWPORT_MARGIN + (height - bounds.height * zoom) / 2 - bounds.y * zoom,
+    zoom,
+  };
+};
+
+// The example as the interaction tests use it (see EXAMPLES_WITH_TEST_VIEWPORT).
+export const readExample = (file: string): Example => {
+  const example = readStoredExample(file);
+  return EXAMPLES_WITH_TEST_VIEWPORT.has(file) ? { ...example, viewport: testViewport(example) } : example;
+};
+
+// Path of the file to open for an example: a copy with the test viewport where needed.
+const exampleFilePath = (file: string) => {
+  if (!EXAMPLES_WITH_TEST_VIEWPORT.has(file)) return path.join(EXAMPLES_DIR, file);
+  const directory = path.join(os.tmpdir(), `wled-wiring-e2e-${process.pid}`);
+  fs.mkdirSync(directory, { recursive: true });
+  const target = path.join(directory, file);
+  fs.writeFileSync(target, JSON.stringify(readExample(file), null, 2));
+  return target;
+};
 
 // Blocks every request that does not go to the local preview server (visitor counter, share store, fonts).
 export const isolate = async (context: BrowserContext) => {
@@ -92,8 +152,9 @@ export const hideToasts = (page: Page) => page.evaluate(() => {
 // through "Open model..."; it applies the viewport stored in the file, so the screen geometry no longer
 // depends on how React Flow fitted the first view (fonts, window details).
 // Opens the app with the example as autosave and continues it (first half of openExample).
-export const restoreExampleAutosave = async (page: Page, file: string, answer: UpdateAnswer = 'skip') => {
-  const example = readExample(file);
+// storedViewport: use the example exactly as stored (without the test viewport of readExample).
+export const restoreExampleAutosave = async (page: Page, file: string, answer: UpdateAnswer = 'skip', storedViewport = false) => {
+  const example = storedViewport ? readStoredExample(file) : readExample(file);
   const seed = {
     version: 1,
     savedAt: '2026-01-01T00:00:00.000Z',
@@ -172,28 +233,16 @@ export const openModelFile = async (page: Page, file: string, answer: UpdateAnsw
   const chooserPromise = page.waitForEvent('filechooser');
   await openButton.click();
   const chooser = await chooserPromise;
-  await chooser.setFiles(path.join(EXAMPLES_DIR, file));
+  await chooser.setFiles(exampleFilePath(file));
   await answerUpdateDialogs(page, answer);
   await settle(page);
   await hideToasts(page);
 };
 
-// Examples whose diagram is not completely visible in the 1440x900 test window at the stored viewport.
-const FITTED_ON_LOAD = new Set(['example2.json', 'example6.json', 'example7.json']);
-
-// I-15: a loaded diagram keeps its stored viewport when the whole diagram is visible in it,
-// otherwise the view is fitted to the diagram.
-const expectInitialViewport = async (page: Page, file: string, example: Example, when: string) => {
+// The loaded diagram keeps the viewport stored with it (it shows the whole diagram, see readExample).
+const expectInitialViewport = async (page: Page, _file: string, example: Example, when: string) => {
   if (!example.viewport) return;
   const shown = (await readDomGeometry(page)).viewport;
-  if (FITTED_ON_LOAD.has(file)) {
-    const moved = Math.abs(shown.x - example.viewport.x) > 1
-      || Math.abs(shown.y - example.viewport.y) > 1
-      || Math.abs(shown.zoom - example.viewport.zoom) > 0.01;
-    expect(moved, `view fitted ${when}`).toBe(true);
-    await expectAllNodesVisible(page, when);
-    return;
-  }
   expect(shown.x, `viewport x ${when}`).toBeCloseTo(example.viewport.x, 1);
   expect(shown.y, `viewport y ${when}`).toBeCloseTo(example.viewport.y, 1);
   expect(shown.zoom, `zoom ${when}`).toBeCloseTo(example.viewport.zoom, 2);

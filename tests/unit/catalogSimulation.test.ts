@@ -24,6 +24,18 @@ describe('simulation data in the core catalog', () => {
     expect(missing).toEqual([]);
   });
 
+  it('excepts only components whose pins all belong to unsimulated nets', () => {
+    const unsimulatedFunction = /^(line_|neutral_|pe_|audio_)|^eth$/;
+    const wrong = [...NOT_ON_SIMULATED_NETS].filter((id) => {
+      const component = componentCatalog.core.find((candidate) => candidate.componentId === id);
+      return !component || component.templateData.handles.some((handle) => (
+        (handle.functions ?? []).length === 0
+        || (handle.functions ?? []).some((fn) => !unsimulatedFunction.test(fn))
+      ));
+    });
+    expect(wrong).toEqual([]);
+  });
+
   it('lists only components that really lack simulation data', () => {
     const stale = [...NOT_ON_SIMULATED_NETS, ...KNOWN_GAPS].filter((id) => {
       const component = componentCatalog.core.find((candidate) => candidate.componentId === id);
