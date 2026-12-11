@@ -31,7 +31,9 @@ export const isolate = async (context: BrowserContext) => {
   await context.route((url) => !/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(url.href), (route) => route.abort());
 };
 
-// Console errors caused by the blocked requests above are expected; everything else is reported.
+// Reports page errors, console errors and failed local requests (e.g. a missing component image).
+// Requests blocked by isolate() fail on purpose: their console message ("Failed to load resource") is
+// ignored, local failures are caught through the responses instead.
 export const collectPageProblems = (page: Page) => {
   const problems: string[] = [];
   page.on('pageerror', (error) => problems.push(`pageerror: ${String(error)}`));
@@ -39,6 +41,16 @@ export const collectPageProblems = (page: Page) => {
     if (message.type() !== 'error') return;
     if (/Failed to load resource|net::ERR_FAILED/.test(message.text())) return;
     problems.push(`console: ${message.text().slice(0, 300)}`);
+  });
+  page.on('response', (response) => {
+    if (response.status() >= 400 && /^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(response.url())) {
+      problems.push(`HTTP ${response.status()}: ${response.url()}`);
+    }
+  });
+  page.on('requestfailed', (request) => {
+    if (/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(request.url())) {
+      problems.push(`request failed: ${request.url()} (${request.failure()?.errorText ?? ''})`);
+    }
   });
   return problems;
 };
