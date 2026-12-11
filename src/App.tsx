@@ -129,6 +129,7 @@ const defaultEdgeOptions = {
 const snapGrid: [number, number] = [1, 1];
 
 const COMPONENT_UPDATE_NOTIFICATION_KEY = 'component-update-moved-wires';
+const DIRTY_TRACKING_DELAY_MS = 300;
 
 const ComponentEditorApp = lazy(() => import('./editor/EditorApp.tsx'));
 
@@ -746,10 +747,13 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
     return () => window.clearTimeout(timeout);
   }, [autosaveEnabled, autosaveReady, diagramCheckSettings, edges, nodes, saveAutosaveNow]);
 
+  // The save fingerprint serializes the whole diagram. The baseline after loading is taken at once, as
+  // before (each state change of the loading consumes its marker). Ordinary edits are compared once the
+  // changes have settled (e.g. at the end of a drag), not on every intermediate state.
   useEffect(() => {
     if(!autosaveReady) return;
 
-    const currentFingerprint = createDiagramSaveFingerprint(
+    const currentFingerprint = () => createDiagramSaveFingerprint(
       nodes as Node<ComponentDataType>[],
       edges as Edge<EdgeDataType>[],
       diagramCheckSettings,
@@ -757,22 +761,26 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
 
     if(!diagramDirtyTrackingReadyRef.current) {
       diagramDirtyTrackingReadyRef.current = true;
-      markDiagramSaved(currentFingerprint);
+      markDiagramSaved(currentFingerprint());
       return;
     }
 
     if(skipNextDirtyMarkRef.current) {
       skipNextDirtyMarkRef.current = false;
-      markDiagramSaved(currentFingerprint);
+      markDiagramSaved(currentFingerprint());
       return;
     }
 
     if(importedFlowBaselineSettlingRef.current) {
-      markDiagramSaved(currentFingerprint);
+      markDiagramSaved(currentFingerprint());
       return;
     }
 
-    updateDiagramDirtyStatus(currentFingerprint);
+    const timeout = window.setTimeout(() => {
+      updateDiagramDirtyStatus(currentFingerprint());
+    }, DIRTY_TRACKING_DELAY_MS);
+
+    return () => window.clearTimeout(timeout);
   }, [autosaveReady, diagramCheckSettings, edges, markDiagramSaved, nodes, updateDiagramDirtyStatus]);
 
   useEffect(() => {

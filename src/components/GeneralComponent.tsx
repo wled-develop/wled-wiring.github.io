@@ -21,7 +21,7 @@ import { buildUpdatedComponentData, findWiresMovedByComponentUpdate, getComponen
 import { useComponentUpdateRequestStore } from '../utils/componentUpdateRequestStore.ts';
 import { createRepeatedHandle } from '../utils/repeatedHandles.ts';
 import { useUndoRedo } from '../utils/undoRedo.tsx';
-import { useSelectedElementsCount } from '../utils/useSelectedElementsCount.ts';
+import { useMultipleElementsSelected } from '../utils/useMultipleElementsSelected.ts';
 import { rotateComponentWires } from '../utils/rotateWireRouting.ts';
 import { ENABLE_SIMULATION_CONTROLS } from '../simulation/simulationFeatureFlags.ts';
 import { wirePhysicalDefaultsForConnection } from '../wires/wireDefaults.ts';
@@ -197,8 +197,7 @@ export function GeneralComponent({id, data, selected, dragging, width, height}:N
     const resizableX=compData.resizableX || false;
     const backgroundImageURL=(compData.noBackgroundImage?"":( compData.image?.url || ""));
 
-    const selectedElementsCount = useSelectedElementsCount();
-    const multipleSelect = selectedElementsCount > 1;
+    const multipleSelect = useMultipleElementsSelected();
     const componentEditActive = Boolean(selected && !multipleSelect && !dragging);
 
     const updateInfoNodeDataAndSize = useCallback((
