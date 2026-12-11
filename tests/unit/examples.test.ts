@@ -10,12 +10,7 @@ import { applyComponentTemplateUpdatesToNodes } from '../../src/utils/componentT
 const EXAMPLES_DIR = path.resolve('test_examples');
 const examples = fs.readdirSync(EXAMPLES_DIR).filter((file) => /^example\d+\.json$/.test(file)).sort();
 
-// example1: the ground wire PSU -> DC/DC (wire 16, 0.5 mm²) is thinner than the PSU current limit needs.
-// 0.75 mm² clears that warning but exceeds the recommended cross-section of the DC/DC GND pin. Open: needs
-// a different wiring of the example (Docs/TODO.MD, review 2026-12-11).
-const EXPECTED_FINDINGS: Record<string, string[]> = {
-  'example1.json': ['source-wire-cross-section-too-small-16'],
-};
+const EXPECTED_FINDINGS: Record<string, string[]> = {};
 
 describe('test examples', () => {
   it.each(examples)('%s passes the diagram check', (file) => {
