@@ -1545,6 +1545,30 @@
         "usbCurrentPairMismatch": {
           "title": "USB current pair mismatch",
           "description": "VBUS and GND currents in this USB cable differ. This usually means there is another return path or inconsistent USB modelling."
+        },
+        "analogLedOptionsOutdated": {
+          "title": "Analog LED simulation options need an update",
+          "description": "This analog LED component uses outdated simulation parameters. Please update this component from the current component template."
+        },
+        "parameterMissingInput": {
+          "description": "Missing input field value: {{field}}."
+        },
+        "parameterMissingSelect": {
+          "description": "Missing select field value: {{select}}."
+        },
+        "parameterNoTableValue": {
+          "description": "No table value for selector {{value}}."
+        },
+        "parameterUnsupported": {
+          "description": "Unsupported simulation parameter reference."
+        },
+        "wireResistance": {
+          "missing_length": "Wire length is missing.",
+          "invalid_length": "Wire length must be a positive number.",
+          "missing_crosssection": "Wire cross section is missing.",
+          "invalid_crosssection": "Wire cross section must be a positive number.",
+          "unsupported_awg": "Unsupported AWG value: {{value}}.",
+          "unsupported_crosssection_unit": "Unsupported wire cross section unit: {{unit}}."
         }
       },
       "severity": {

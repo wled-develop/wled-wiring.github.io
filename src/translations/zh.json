@@ -1546,6 +1546,30 @@
         "usbCurrentPairMismatch": {
           "title": "USB 电流不一致",
           "description": "此 USB 线缆中 VBUS 和 GND 的电流不同。这通常表示存在其他回流路径或 USB 建模不一致。"
+        },
+        "analogLedOptionsOutdated": {
+          "title": "模拟 LED 仿真选项需要更新",
+          "description": "此模拟 LED 组件使用的仿真参数已过时。请根据当前组件模板更新此组件。"
+        },
+        "parameterMissingInput": {
+          "description": "缺少输入字段的值：{{field}}。"
+        },
+        "parameterMissingSelect": {
+          "description": "缺少选择字段的值：{{select}}。"
+        },
+        "parameterNoTableValue": {
+          "description": "选择 {{value}} 没有对应的表格值。"
+        },
+        "parameterUnsupported": {
+          "description": "不支持的仿真参数引用。"
+        },
+        "wireResistance": {
+          "missing_length": "缺少导线长度。",
+          "invalid_length": "导线长度必须为正数。",
+          "missing_crosssection": "缺少导线截面积。",
+          "invalid_crosssection": "导线截面积必须为正数。",
+          "unsupported_awg": "不支持的 AWG 值：{{value}}。",
+          "unsupported_crosssection_unit": "不支持的导线截面积单位：{{unit}}。"
         }
       },
       "severity": {

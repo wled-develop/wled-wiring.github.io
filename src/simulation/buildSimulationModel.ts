@@ -307,7 +307,7 @@ const resolveParameter = (
   ref: SimulationParameterRef,
   node: Node<ComponentDataType>,
   settings: SimulationSettings,
-): {ok: true; value: SimulationParameterPrimitive} | {ok: false; message: string; issue?: SimulationCheckIssue} => {
+): {ok: true; value: SimulationParameterPrimitive} | {ok: false; message: IssueText; issue?: SimulationCheckIssue} => {
   if(typeof ref === "number" || typeof ref === "string" || typeof ref === "boolean") {
     return {ok: true, value: ref};
   }
@@ -321,7 +321,7 @@ const resolveParameter = (
     if(value !== undefined) return {ok: true, value};
     if(ref.default !== undefined) return {ok: true, value: ref.default};
 
-    return {ok: false, message: `Missing input field value: ${ref.field}.`};
+    return {ok: false, message: text("parameterMissingInput.description", {field: ref.field})};
   }
 
   if("select" in ref) {
@@ -329,7 +329,7 @@ const resolveParameter = (
     if(value !== undefined) return {ok: true, value};
     if(ref.default !== undefined) return {ok: true, value: ref.default};
 
-    return {ok: false, message: `Missing select field value: ${ref.select}.`};
+    return {ok: false, message: text("parameterMissingSelect.description", {select: ref.select})};
   }
 
   if("table" in ref) {
@@ -340,7 +340,7 @@ const resolveParameter = (
     if(value !== undefined) return {ok: true, value};
     if(ref.default !== undefined) return {ok: true, value: ref.default};
 
-    return {ok: false, message: `No table value for selector ${String(selector.value)}.`};
+    return {ok: false, message: text("parameterNoTableValue.description", {value: String(selector.value)})};
   }
 
   if("ledCurve" in ref) {
@@ -377,7 +377,7 @@ const resolveParameter = (
     };
   }
 
-  return {ok: false, message: "Unsupported simulation parameter reference."};
+  return {ok: false, message: text("parameterUnsupported.description")};
 };
 
 const isLedSimulationOptionRef = (ref: SimulationParameterRef | undefined) => (
@@ -1653,7 +1653,10 @@ export const buildSimulationModel = (
       issues.push(issue(
         `simulation-wire:${edge.id}:${resistance.reason}`,
         text("wireResistanceFailed.title"),
-        resistance.message,
+        text(`wireResistance.${resistance.reason}`, {
+          value: String(edge.data?.physCrosssection ?? ""),
+          unit: String(edge.data?.physCrosssectionUnit ?? ""),
+        }),
         [{type: "wire", edgeId: edge.id}],
       ));
       return [];
