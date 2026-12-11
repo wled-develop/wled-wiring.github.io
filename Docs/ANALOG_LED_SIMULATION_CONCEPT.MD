@@ -775,7 +775,7 @@ GND ---[Fuse3]--- PWMOUT3              (GND-Rückweg Kanal 3)
 
 ### Phase 7: Komponentendaten
 
-43. [x] `AN_RGB_24V_120LPM` mit `simulation` und `runtime` ausgestattet.
+43. [ ] `AN_RGB_24V_120LPM` mit `simulation` und `runtime` ausgestattet. **Korrektur 2026-12-11:** Der Block wurde in b092bfd ("Correct analogue strips data; validated") wieder entfernt; die Komponente hat derzeit keine Simulationsdaten (siehe `Docs/TODO.MD`, Review 2026-12-11).
 44. [x] `AN_RGB_CCT_48V_90LPM` mit `simulation` und `runtime` ausgestattet.
 45. [x] `AN_WHITE_24V_240LPM` mit `simulation` und `runtime` ausgestattet.
 46. [x] `MHC_PWMBoard` mit `simdata` (4 Fuse-Elemente: VIN→VOUT, GND→PWMOUT1/2/3) ausgestattet.

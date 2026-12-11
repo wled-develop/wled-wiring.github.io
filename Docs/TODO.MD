@@ -42,3 +42,8 @@ Stand: 2026-06-17
 - [x] Farbmodell fuer Handle-Randfarbe und Wire-Farbe klaeren: beliebige Farben auf Wire-Presets begrenzen.
 - [ ] Regression pruefen: neue lokale Komponente, lokale Vorlage bearbeiten, neue Instanz ziehen, platzierte Instanz bestaetigt aktualisieren, Draft invalid speichern, Draft loeschen, Export/Import, Checks, Simulation.
 
+
+## Review 2026-12-11: offene Punkte mit Inhaberentscheidung
+
+- [ ] Simulationsdaten fuer `AN_RGB_24V_120LPM` und `IRLZ44N` fehlen. Entscheidung Inhaber 2026-12-11: vorerst keine Daten. Beide stehen als bekannte Luecken in `tests/unit/catalogSimulation.test.ts`. Hinweis: `AN_RGB_24V_120LPM` hatte in 4517dcc einen Simulationsblock, der in b092bfd ("Correct analogue strips data; validated") wieder entfernt wurde; dieser fruehere Datensatz ist nicht validiert.
+- [ ] Beispiel 1 (`test_examples/example1.json`, auch im Beispiel-Store): Die Masseleitung Netzteil -> DC/DC (Leitung 16, 0,5 mm²) loest die Warnung `source-wire-cross-section-too-small` aus. 0,75 mm² behebt sie, ueberschreitet aber den empfohlenen Querschnitt am GND-Pin des DC/DC; ab 1,0 mm² ist es ein Fehler. Entscheidung Inhaber 2026-12-11: Die Beispiele sollen ohne Befund durch den Diagramm-Check gehen; dafuer braucht Beispiel 1 eine andere Verdrahtung (Vorschlag: dicke Masse bis zu einem Verteilpunkt, duenner Abzweig zum DC/DC). Bis dahin steht der Befund als erwartet in `tests/unit/examples.test.ts`.
