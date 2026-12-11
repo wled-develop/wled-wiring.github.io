@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { expect, type BrowserContext, type Page } from '@playwright/test';
 
@@ -76,15 +75,12 @@ export const readExample = (file: string): Example => {
   return EXAMPLES_WITH_TEST_VIEWPORT.has(file) ? { ...example, viewport: testViewport(example) } : example;
 };
 
-// Path of the file to open for an example: a copy with the test viewport where needed.
-const exampleFilePath = (file: string) => {
-  if (!EXAMPLES_WITH_TEST_VIEWPORT.has(file)) return path.join(EXAMPLES_DIR, file);
-  const directory = path.join(os.tmpdir(), `wled-wiring-e2e-${process.pid}`);
-  fs.mkdirSync(directory, { recursive: true });
-  const target = path.join(directory, file);
-  fs.writeFileSync(target, JSON.stringify(readExample(file), null, 2));
-  return target;
-};
+// The file to open for an example: the stored file, or a copy with the test viewport handed over from memory.
+const exampleFileForChooser = (file: string) => (
+  EXAMPLES_WITH_TEST_VIEWPORT.has(file)
+    ? { name: file, mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(readExample(file), null, 2)) }
+    : path.join(EXAMPLES_DIR, file)
+);
 
 // Blocks every request that does not go to the local preview server (visitor counter, share store, fonts).
 export const isolate = async (context: BrowserContext) => {
@@ -220,7 +216,7 @@ export const openExample = async (page: Page, file: string, answer: UpdateAnswer
   const chooserPromise = page.waitForEvent('filechooser');
   await openButton.click();
   const chooser = await chooserPromise;
-  await chooser.setFiles(exampleFilePath(file));
+  await chooser.setFiles(exampleFileForChooser(file));
   await answerUpdateDialogs(page, answer);
   await settle(page);
   await hideToasts(page);
