@@ -105,11 +105,13 @@ import { LED_STRIP_RESISTANCE_OPTIONS, LED_STRIP_CURRENT_CURVE_OPTIONS } from '.
 import { ANALOG_LED_CURRENT_CURVE_OPTIONS } from '../simulation/analogLedSimulationOptions';
 
 const LOCAL_STORAGE_KEY = 'wled-wiring-component-editor-drafts-v1';
+// Margin around the component in the editor preview (see the fitView calls).
+const PREVIEW_FIT_PADDING = '8.3334%';
 
 const { TextArea } = Input;
 
 type PreviewFlowControls = {
-  fitView: (options?: {padding?: number; duration?: number}) => Promise<boolean>;
+  fitView: (options?: {padding?: `${number}%`; duration?: number}) => Promise<boolean>;
 };
 
 const HANDLE_TYPE_OPTIONS = ['source', 'target'].map((value) => ({value, label: value}));
@@ -4195,7 +4197,8 @@ const ComponentEditorContent = () => {
   useEffect(() => {
     if (!previewFlowRef.current || previewNodes.length === 0) return;
     window.requestAnimationFrame(() => {
-      previewFlowRef.current?.fitView({padding: 0.2, duration: 200});
+      // React Flow 13 reads plain numbers as pixels. The former ratio 0.2 left (1 - 1/1.2) / 2 = 8.3333 % on each side (React Flow rounds down; 8.3334 % gives the same pixels as before for all sizes up to 6000 px).
+      previewFlowRef.current?.fitView({padding: PREVIEW_FIT_PADDING, duration: 200});
     });
   }, [previewFitNonce, previewNodes.length]);
 
@@ -5069,9 +5072,10 @@ const ComponentEditorContent = () => {
                 nodeTypes={nodeTypes}
                 edgeTypes={edgeTypes}
                 fitView
+                forceColorMode="light"
                 onInit={(instance) => {
                   previewFlowRef.current = instance;
-                  instance.fitView({padding: 0.2});
+                  instance.fitView({padding: PREVIEW_FIT_PADDING});
                 }}
                 nodesDraggable={false}
                 nodesConnectable={false}

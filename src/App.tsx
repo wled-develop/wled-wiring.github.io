@@ -36,6 +36,7 @@ import {
   useViewportFitRequestStore,
   withoutStoredMeasurements,
 } from './utils/viewportFitRequestStore.ts';
+import { useDiagramLoadRequestStore } from './utils/diagramLoadRequestStore.ts';
 import { refreshComponentList } from './components/ComponentList';
 import { collapseMergeableSolderJoints, collapseMergeableSolderJointsAfterWireDelete } from './utils/wireMerge.ts';
 import {
@@ -68,8 +69,6 @@ import {
   type OnEdgesChange,
   type OnNodesChange,
   type OnConnectEnd,
-  applyEdgeChanges,
-  applyNodeChanges,
   BackgroundVariant,
   ConnectionLineType,
   ConnectionMode,
@@ -403,19 +402,9 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
     });
   }, [highlightWiresMovedByUpdate, modalApi, notificationApi, reactFlow, setNodes, t, undoRedo, updateNodeInternals]);
 
-  const promptRequest = useComponentUpdateRequestStore((state) => state.promptRequest);
   const highlightRequest = useComponentUpdateRequestStore((state) => state.highlightRequest);
 
-  const handledPromptSeqRef = useRef(0);
   const handledHighlightSeqRef = useRef(0);
-
-  useEffect(() => {
-    if(!promptRequest || promptRequest.seq <= handledPromptSeqRef.current) return;
-    handledPromptSeqRef.current = promptRequest.seq;
-    // A diagram was loaded from the sidebar: the hint of a previous diagram is stale.
-    notificationApi.destroy(COMPONENT_UPDATE_NOTIFICATION_KEY);
-    askForComponentTemplateUpdates(promptRequest.nodes);
-  }, [askForComponentTemplateUpdates, notificationApi, promptRequest]);
 
   useEffect(() => {
     if(!highlightRequest || highlightRequest.seq <= handledHighlightSeqRef.current) return;
@@ -483,6 +472,16 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
     undoRedo,
     updateNodeInternals,
   ]);
+
+  // Diagrams opened from the sidebar (file) are loaded here, through the state setters.
+  const diagramLoadRequest = useDiagramLoadRequestStore((state) => state.request);
+  const handledDiagramLoadSeqRef = useRef(0);
+
+  useEffect(() => {
+    if(!diagramLoadRequest || diagramLoadRequest.seq <= handledDiagramLoadSeqRef.current) return;
+    handledDiagramLoadSeqRef.current = diagramLoadRequest.seq;
+    applyImportedFlow(diagramLoadRequest.flow, { markSaved: true });
+  }, [applyImportedFlow, diagramLoadRequest]);
 
   const loadModelFromLink = useCallback((modelLink: string, rflow: ReactFlowInstance = reactFlow) => {
     // Links are share-store ids or the bundled examples (examples/exampleN) of the same store repo.
@@ -1126,7 +1125,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => setNodes((nds1) => {
-      const nds = applyNodeChanges(changes, nds1);
+      const nds = changes.applyTo(nds1);
       //console.log(nds);
       SetTriggerState((value) => value + 1);
       return nds;
@@ -1136,7 +1135,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
 
   const onEdgesChange: OnEdgesChange = useCallback(
     (changes) => setEdges((edges) => {
-      const edg = applyEdgeChanges(changes, edges);
+      const edg = changes.applyTo(edges);
       //console.log(edg);
       return edg;
     }),
@@ -1337,7 +1336,8 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
   const fitViewToDiagram = useCallback(() => {
     const Bounds=getDiagramBounds();
     setTimeout(() => {
-      reactFlow.fitBounds(Bounds, {duration: 0});
+      // React Flow 13 defaults to 5 %; the former default ratio 0.1 left (1 - 1/1.1) / 2 = 4.5455 % on each side.
+      reactFlow.fitBounds(Bounds, {duration: 0, padding: '4.5455%'});
     }, 1);
   }, [getDiagramBounds, reactFlow]);
 
@@ -1410,6 +1410,10 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
         snapGrid={snapGrid}
         panOnDrag={panOnDrag}
         selectionOnDrag={!panOnDrag}
+        // React Flow 13 follows the system colour scheme; the app is light only.
+        forceColorMode="light"
+        // Selected wires stay at their drawing order, the wire jumps rely on it (EditableWire).
+        elevateEdgesOnSelect={false}
       >
         <Background 
         variant={BackgroundVariant.Dots}

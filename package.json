@@ -19,7 +19,7 @@
   "dependencies": {
     "@ant-design/colors": "^8.0.1",
     "@ant-design/icons": "^6.2.5",
-    "@xyflow/react": "^12.11.0",
+    "@xyflow/react": "^13.1.0",
     "antd": "^6.4.4",
     "html-to-image": "^1.11.13",
     "i18next": "^26.3.1",
