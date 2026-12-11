@@ -102,6 +102,8 @@ export const openExample = async (page: Page, file: string, answer: UpdateAnswer
   await page.goto('/');
   await page.getByRole('button', { name: 'Continue autosave' }).click({ timeout: 30_000 });
   await answerUpdateDialogs(page, 'skip');
+  await settle(page);
+  await expectStoredViewport(page, example, 'after autosave restore');
 
   const openButton = page.getByRole('button', { name: 'Open model...' });
   if (!(await openButton.isVisible())) {
@@ -117,12 +119,16 @@ export const openExample = async (page: Page, file: string, answer: UpdateAnswer
   await settle(page);
   await hideToasts(page);
 
-  if (example.viewport) {
-    const shown = (await readDomGeometry(page)).viewport;
-    expect(shown.x, 'viewport x as stored').toBeCloseTo(example.viewport.x, 1);
-    expect(shown.y, 'viewport y as stored').toBeCloseTo(example.viewport.y, 1);
-    expect(shown.zoom, 'zoom as stored').toBeCloseTo(example.viewport.zoom, 2);
-  }
+  await expectStoredViewport(page, example, 'after opening the file');
+};
+
+// I-15: a loaded diagram shows the viewport stored with it (no fitting over it).
+const expectStoredViewport = async (page: Page, example: Example, when: string) => {
+  if (!example.viewport) return;
+  const shown = (await readDomGeometry(page)).viewport;
+  expect(shown.x, `viewport x ${when}`).toBeCloseTo(example.viewport.x, 1);
+  expect(shown.y, `viewport y ${when}`).toBeCloseTo(example.viewport.y, 1);
+  expect(shown.zoom, `zoom ${when}`).toBeCloseTo(example.viewport.zoom, 2);
 };
 
 export type SavedNode = {

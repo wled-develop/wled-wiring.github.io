@@ -104,13 +104,14 @@ import { useAutosaveSettingsStore } from './utils/autosaveSettingsStore.ts';
 import { useDiagramSaveStatusStore } from './utils/diagramSaveStatusStore.ts';
 import { ENABLE_DIAGRAM_AUTOSAVE } from './utils/autosaveFeatureFlags.ts';
 import { createDiagramSaveFingerprint } from './utils/diagramSaveFingerprint.ts';
-import { getShareStoreRawUrl, isShareStoreId } from './utils/shareStore.ts';
+import { getShareStoreRawUrl, isShareStoreId, isStoreExamplePath } from './utils/shareStore.ts';
 import { isSharedComponentPackagePayload, type SharedComponentPackagePayload } from './components/catalog/sharedComponentPackage.ts';
 import { saveLocalPackage, listLocalPackages } from './components/catalog/localComponentStorage.ts';
 import { refreshLocalComponents } from './components/catalog/componentRegistry.ts';
 import { validateComponentPackage } from './components/catalog/validateComponent.ts';
 import { generateUniqueComponentId, generateUniquePackageId } from './sidebar/diagramToPackage.ts';
 import { dispatchOpenLocalComponents, cleanupComponentLinkFromUrl } from './utils/sidebarEvents.ts';
+import { createElementId, nextWireZIndex } from './utils/elementIds.ts';
 
 const defaultEdgeOptions = {
   type: "editable-wire-type",
@@ -475,7 +476,8 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
   ]);
 
   const loadModelFromLink = useCallback((modelLink: string, rflow: ReactFlowInstance = reactFlow) => {
-    if(modelLink.length==24 || modelLink.length==17 || modelLink.length==18) {
+    // Links are share-store ids or the bundled examples (examples/exampleN) of the same store repo.
+    if(isShareStoreId(modelLink) || isStoreExamplePath(modelLink)) {
       const linktofile="https://raw.githubusercontent.com/wled-development/wled-wiring-store/refs/heads/main/"+modelLink+".json";
       messageApi.open({
         type: 'loading',
@@ -863,7 +865,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
       //console.log("DROPPED ITEM=", _item);
       const type='general-component-type';
       const newNode = {
-        id: String(Math.random()),
+        id: createElementId(),
         type,
         position,
         data: initializeAnalogLedSimulationValues(initializeLedSimulationOptionValues(structuredClone(componentData))),
@@ -948,13 +950,8 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
       // define wire (in reactflow called "edge")
       setEdges(
         (edges) => {
-          // get maximal zIndex of already existing edges
-          let maxZIndex = 0;
-          if(edges.length>0) {
-            maxZIndex = edges.reduce((prev, current) => ( (prev.zIndex? prev.zIndex : 0)> (current.zIndex? current.zIndex:0)) ? prev : current).zIndex || 0;
-          }
           const edg = addEdge({...params, type: "editable-wire-type", selected: false,
-            zIndex: (maxZIndex?maxZIndex:0)+1, id: String((maxZIndex?maxZIndex:0)+1),
+            zIndex: nextWireZIndex(edges), id: createElementId(),
             data: {
               ...edgeRouteData,
               color: color,
@@ -1038,7 +1035,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
         // put SolderJoint node at this position
         const type='general-component-type';
         const newNode = {
-          id: String(Math.random()),
+          id: createElementId(),
           type,
           position: {x: retval.x-10, y: retval.y-10}, // TBC: why 10? appatently must be handle position plus 2 (borderWidth?)
           data: structuredClone(solderJointTemplate.data),
@@ -1047,13 +1044,9 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
         setNodes((nds) => nds.concat(newNode));
         //divide existing edge into two parts
         // first add new edge
-        let maxZIndex = 0;
-        if(edges.length>0) {
-          maxZIndex = edges.reduce((prev, current) => ( (prev.zIndex? prev.zIndex : 0)> (current.zIndex? current.zIndex:0)) ? prev : current).zIndex || 0;
-        }
         let newEdge=structuredClone(edges.find((edge)=>(edge.id==retval.edgeID))) as Edge;
-        newEdge.id=String((maxZIndex?maxZIndex:0)+1);
-        newEdge.zIndex=(maxZIndex?maxZIndex:0)+1;
+        newEdge.id=createElementId();
+        newEdge.zIndex=nextWireZIndex(edges);
         newEdge.source=newNode.id;
         newEdge.sourceHandle=(newNode.data as ComponentDataType).handles[0].hid;
         const startEdgePointIndex=(retval.pType=="edge")?retval.segmentNumber:retval.segmentNumber+1;
@@ -1081,7 +1074,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
 
         // and at the end new edge with modified connection
         let veryNewEdge=structuredClone(updatedEdge);
-        veryNewEdge.id=String(newEdge.zIndex+1);
+        veryNewEdge.id=createElementId();
         veryNewEdge.zIndex=newEdge.zIndex+1;
         (veryNewEdge.data as EdgeDataType).edgePoints=[];
         veryNewEdge.source=connectionState.fromNode?.id || "";
@@ -1374,7 +1367,6 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
         snapGrid={snapGrid}
         panOnDrag={panOnDrag}
         selectionOnDrag={!panOnDrag}
-        fitView
       >
         <Background 
         variant={BackgroundVariant.Dots}

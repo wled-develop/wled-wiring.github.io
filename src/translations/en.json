@@ -1455,6 +1455,96 @@
           "title": "Custom component used",
           "description": "The diagram uses at least one custom component. This may affect simulation results if the component is not correctly or sufficiently defined.",
           "recommendation": "Use built-in components whenever possible."
+        },
+        "ledOptionsOutdated": {
+          "title": "LED simulation options need an update",
+          "description": "This LED component uses outdated simulation parameters. Please update this component from the current component template."
+        },
+        "parameterUnresolved": {
+          "title": "Simulation parameter could not be resolved"
+        },
+        "ledGroupingInvalid": {
+          "title": "Invalid LED grouping",
+          "description": "Digital LED simulation needs a positive physLedsPerLogicLed value."
+        },
+        "ledDensityInvalid": {
+          "title": "Invalid LED density",
+          "description": "Digital LED simulation needs a positive ledsPerMeter value."
+        },
+        "terminalMissingPin": {
+          "title": "Simulation terminal points to a missing pin",
+          "description": "Element terminal {{terminal}} references missing handle {{handle}}."
+        },
+        "portDuplicate": {
+          "title": "Duplicate simulation port id",
+          "description": "Simulation port id {{port}} is used more than once on this component."
+        },
+        "portMissingPin": {
+          "title": "Simulation port points to a missing pin",
+          "description": "USB power-pair port {{port}} references missing handle {{handle}}."
+        },
+        "portTerminalsInvalid": {
+          "title": "Simulation port terminals are invalid",
+          "description": "USB power-pair positive and negative terminals must be different."
+        },
+        "voltageSourceConflict": {
+          "title": "Conflicting voltage sources",
+          "description": "Multiple voltage sources with different voltages are connected to the same supply/GND system. Parallel source balancing is not simulated."
+        },
+        "ledSegmentationFailed": {
+          "title": "LED strip segmentation failed",
+          "description": "Digital LED simulation needs numeric ledsPerMeter and physLedsPerLogicLed parameters."
+        },
+        "ledSegmentLengthMissing": {
+          "title": "LED strip segment length is missing",
+          "description": "LED segment starting at index {{index}} needs a positive physical length."
+        },
+        "analogLedNoColors": {
+          "title": "Analog LED has no color channels",
+          "description": "Analog LED simulation needs at least one color channel terminal."
+        },
+        "analogLedSegmentsPerMeterInvalid": {
+          "title": "Invalid segments per meter",
+          "description": "Analog LED simulation needs a positive segmentsPerMeter value."
+        },
+        "analogLedLedsInSeriesInvalid": {
+          "title": "Invalid LEDs in series count",
+          "description": "Analog LED simulation needs a positive ledsInSeriesPerSegmentAndColor value."
+        },
+        "analogLedSegmentLengthMissing": {
+          "title": "Analog LED segment length is missing",
+          "description": "Analog LED segment starting at index {{index}} needs a positive physical length."
+        },
+        "gndMultipleIslands": {
+          "title": "Multiple separate GND nets",
+          "description": "Simulation needs one common GND reference, but {{count}} separate GND nets were found."
+        },
+        "wireMissingHandle": {
+          "title": "Wire endpoint is incomplete",
+          "description": "Wire is missing a source or target handle."
+        },
+        "wireMissingNode": {
+          "title": "Wire endpoint is not part of the simulation model",
+          "description": "Wire references a handle that was not found in the diagram."
+        },
+        "wireMissingData": {
+          "title": "Wire data is missing",
+          "description": "Wire has no physical data for length and cross section."
+        },
+        "wireResistanceFailed": {
+          "title": "Wire resistance could not be calculated"
+        },
+        "usbWireMissingNode": {
+          "title": "USB wire endpoint is not part of the simulation model",
+          "description": "USB power-pair wire references a virtual terminal that was not found in the simulation model."
+        },
+        "referenceNodeMissing": {
+          "title": "No simulation reference node found",
+          "description": "Simulation needs a GND pin or a voltage source negative terminal as 0 V reference."
+        },
+        "usbCurrentPairMismatch": {
+          "title": "USB current pair mismatch",
+          "description": "VBUS and GND currents in this USB cable differ. This usually means there is another return path or inconsistent USB modelling."
         }
       },
       "severity": {

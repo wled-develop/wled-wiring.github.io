@@ -38,6 +38,7 @@ import { createDiagramCheckContext } from "../check/checkContext.ts";
 import { useZustandStore } from "../utils/pathfinder_functions.ts";
 import { routeWireWithPathfinder } from "../utils/rotateWireRouting.ts";
 import { useSimulationResultStore } from "../simulation/simulationResultStore.ts";
+import { createElementId } from "../utils/elementIds.ts";
 import {
   DEFAULT_USB_WIRE_AWG,
   GENERAL_WIRE_AWG_PRESETS,
@@ -2043,7 +2044,7 @@ export default function EditableWire ({
                     if(nodes.filter((node)=>node.data.wireInfoForNodeId==id && node.data.technicalID=="WireInfoNode").length==0) {
                       takeSnapshot('add wire info');
                       const newNode = structuredClone(WireInfoNode);
-                      newNode.id = String(Math.random());
+                      newNode.id = createElementId();
                       newNode.position = {x: edgeButtonsPosition.x+20, y: edgeButtonsPosition.y-20};
                       newNode.data.wireInfoForNodeId = id;
                       newNode.data.wireInfo_length = edgeData.physLength;

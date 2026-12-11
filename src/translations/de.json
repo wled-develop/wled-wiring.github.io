@@ -1455,6 +1455,96 @@
           "title": "Benutzerdefinierte Komponente verwendet",
           "description": "Das Diagramm verwendet mindestens eine benutzerdefinierte Komponente. Das kann die Ergebnisse der Simulation verfaelschen, wenn die Komponente nicht korrekt oder nicht ausreichend vollstaendig definiert ist.",
           "recommendation": "Verwenden Sie moeglichst eingebaute Komponenten."
+        },
+        "ledOptionsOutdated": {
+          "title": "LED-Simulationsoptionen müssen aktualisiert werden",
+          "description": "Diese LED-Komponente verwendet veraltete Simulationsparameter. Bitte aktualisieren Sie die Komponente aus der aktuellen Komponentenvorlage."
+        },
+        "parameterUnresolved": {
+          "title": "Simulationsparameter konnte nicht ermittelt werden"
+        },
+        "ledGroupingInvalid": {
+          "title": "Ungültige LED-Gruppierung",
+          "description": "Die Simulation digitaler LEDs benötigt einen positiven Wert für physLedsPerLogicLed."
+        },
+        "ledDensityInvalid": {
+          "title": "Ungültige LED-Dichte",
+          "description": "Die Simulation digitaler LEDs benötigt einen positiven Wert für ledsPerMeter."
+        },
+        "terminalMissingPin": {
+          "title": "Simulationsanschluss verweist auf einen fehlenden Pin",
+          "description": "Der Elementanschluss {{terminal}} verweist auf den fehlenden Pin {{handle}}."
+        },
+        "portDuplicate": {
+          "title": "Doppelte Simulationsport-ID",
+          "description": "Die Simulationsport-ID {{port}} wird an dieser Komponente mehrfach verwendet."
+        },
+        "portMissingPin": {
+          "title": "Simulationsport verweist auf einen fehlenden Pin",
+          "description": "Der USB-Versorgungsport {{port}} verweist auf den fehlenden Pin {{handle}}."
+        },
+        "portTerminalsInvalid": {
+          "title": "Anschlüsse des Simulationsports sind ungültig",
+          "description": "Plus- und Minusanschluss eines USB-Versorgungsports müssen verschieden sein."
+        },
+        "voltageSourceConflict": {
+          "title": "Widersprüchliche Spannungsquellen",
+          "description": "Mehrere Spannungsquellen mit unterschiedlicher Spannung sind an dasselbe Versorgungs-/GND-System angeschlossen. Der Ausgleich parallel geschalteter Quellen wird nicht simuliert."
+        },
+        "ledSegmentationFailed": {
+          "title": "Aufteilung des LED-Streifens fehlgeschlagen",
+          "description": "Die Simulation digitaler LEDs benötigt Zahlenwerte für ledsPerMeter und physLedsPerLogicLed."
+        },
+        "ledSegmentLengthMissing": {
+          "title": "Länge eines LED-Streifenabschnitts fehlt",
+          "description": "Der LED-Abschnitt ab Index {{index}} braucht eine positive physische Länge."
+        },
+        "analogLedNoColors": {
+          "title": "Analoge LED hat keine Farbkanäle",
+          "description": "Die Simulation analoger LEDs benötigt mindestens einen Farbkanal-Anschluss."
+        },
+        "analogLedSegmentsPerMeterInvalid": {
+          "title": "Ungültige Segmente pro Meter",
+          "description": "Die Simulation analoger LEDs benötigt einen positiven Wert für segmentsPerMeter."
+        },
+        "analogLedLedsInSeriesInvalid": {
+          "title": "Ungültige Anzahl LEDs in Reihe",
+          "description": "Die Simulation analoger LEDs benötigt einen positiven Wert für ledsInSeriesPerSegmentAndColor."
+        },
+        "analogLedSegmentLengthMissing": {
+          "title": "Länge eines analogen LED-Abschnitts fehlt",
+          "description": "Der analoge LED-Abschnitt ab Index {{index}} braucht eine positive physische Länge."
+        },
+        "gndMultipleIslands": {
+          "title": "Mehrere getrennte GND-Netze",
+          "description": "Die Simulation braucht einen gemeinsamen GND-Bezug, es wurden aber {{count}} getrennte GND-Netze gefunden."
+        },
+        "wireMissingHandle": {
+          "title": "Leitungsende ist unvollständig",
+          "description": "Der Leitung fehlt der Start- oder Ziel-Pin."
+        },
+        "wireMissingNode": {
+          "title": "Leitungsende gehört nicht zum Simulationsmodell",
+          "description": "Die Leitung verweist auf einen Pin, der im Diagramm nicht gefunden wurde."
+        },
+        "wireMissingData": {
+          "title": "Leitungsdaten fehlen",
+          "description": "Für die Leitung fehlen Länge und Querschnitt."
+        },
+        "wireResistanceFailed": {
+          "title": "Leitungswiderstand konnte nicht berechnet werden"
+        },
+        "usbWireMissingNode": {
+          "title": "Ende der USB-Leitung gehört nicht zum Simulationsmodell",
+          "description": "Die USB-Versorgungsleitung verweist auf einen virtuellen Anschluss, der im Simulationsmodell nicht gefunden wurde."
+        },
+        "referenceNodeMissing": {
+          "title": "Kein Bezugspunkt für die Simulation gefunden",
+          "description": "Die Simulation braucht einen GND-Pin oder den Minusanschluss einer Spannungsquelle als 0-V-Bezug."
+        },
+        "usbCurrentPairMismatch": {
+          "title": "USB-Ströme passen nicht zusammen",
+          "description": "Die Ströme in VBUS und GND dieses USB-Kabels sind verschieden. Meist gibt es dann einen weiteren Rückleiter oder eine widersprüchliche USB-Modellierung."
         }
       },
       "severity": {

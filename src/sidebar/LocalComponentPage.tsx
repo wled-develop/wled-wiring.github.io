@@ -3,6 +3,7 @@ import { Button, Card, Input, message, Modal, Space, Tooltip, Popover, Table } f
 import { PlusOutlined, UploadOutlined, ImportOutlined, EditOutlined, DeleteOutlined, InfoCircleOutlined, ShareAltOutlined, CopyOutlined, CloudDownloadOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { useReactFlow, type Node } from '@xyflow/react';
+import { createElementId } from '../utils/elementIds';
 
 import { ComponentDataType } from '../types';
 import { DragableComponent } from './DragableComponent';
@@ -578,7 +579,7 @@ export const LocalComponentPage = () => {
                             const {position, shouldCenterAfterAdd}=getAddToDiagramPlacement(reactFlowInstance, compData);
                             const type='general-component-type';
                             const newNode = {
-                              id: String(Math.random()),
+                              id: createElementId(),
                               type,
                               position,
                               data: initializeAnalogLedSimulationValues(initializeLedSimulationOptionValues(structuredClone(compData))),

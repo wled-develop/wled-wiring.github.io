@@ -22,6 +22,7 @@ import { useComponentUpdateRequestStore } from '../utils/componentUpdateRequestS
 import { createRepeatedHandle } from '../utils/repeatedHandles.ts';
 import { useUndoRedo } from '../utils/undoRedo.tsx';
 import { useMultipleElementsSelected } from '../utils/useMultipleElementsSelected.ts';
+import { createElementId, nextWireZIndex } from '../utils/elementIds.ts';
 import { rotateComponentWires } from '../utils/rotateWireRouting.ts';
 import { ENABLE_SIMULATION_CONTROLS } from '../simulation/simulationFeatureFlags.ts';
 import { wirePhysicalDefaultsForConnection } from '../wires/wireDefaults.ts';
@@ -1363,12 +1364,7 @@ export function GeneralComponent({id, data, selected, dragging, width, height}:N
                     return;
                 }
                 // do connect
-                let maxZIndex = 0;
-                // ferst get max z-Index of existing edges
                 const edges=reactFlowInstance.getEdges();
-                if(edges.length>0) {
-                    maxZIndex = edges.reduce((prev, current) => ( (prev.zIndex? prev.zIndex : 0)> (current.zIndex? current.zIndex:0)) ? prev : current).zIndex || 0;
-                }
 
                 let color = "black";
                 let startHandle = (startNode.data as ComponentDataType).handles.find((handle)=> (handle.hid==startNodeHid));
@@ -1385,8 +1381,8 @@ export function GeneralComponent({id, data, selected, dragging, width, height}:N
                 }
 
                 const edge = {
-                    zIndex: (maxZIndex?maxZIndex:0)+1,
-                    id: String((maxZIndex?maxZIndex:0)+1),
+                    zIndex: nextWireZIndex(edges),
+                    id: createElementId(),
                     data: {
                         edgePoints: edgePoints,
                         color: color,
@@ -1515,7 +1511,7 @@ export function GeneralComponent({id, data, selected, dragging, width, height}:N
                         const newNode = structuredClone(reactFlowInstance.getNode(id));
                         if(newNode!=undefined) {
                             takeSnapshot('copy component');
-                            newNode.id = String(Math.random());
+                            newNode.id = createElementId();
                             newNode.position = {x:newNode.position.x+20, y: newNode.position.y+20};
                             if(compData.physLengths != undefined) {
                                 newNode.data.physLengths=[{startIndex:0, length: compData.physLengths
