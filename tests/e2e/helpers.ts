@@ -91,6 +91,39 @@ export const hideToasts = (page: Page) => page.evaluate(() => {
 // Opens the app with an example. The first load goes through the autosave restore. The second load goes
 // through "Open model..."; it applies the viewport stored in the file, so the screen geometry no longer
 // depends on how React Flow fitted the first view (fonts, window details).
+// Opens the app with the example as autosave and continues it (first half of openExample).
+export const restoreExampleAutosave = async (page: Page, file: string, answer: UpdateAnswer = 'skip') => {
+  const example = readExample(file);
+  const seed = {
+    version: 1,
+    savedAt: '2026-01-01T00:00:00.000Z',
+    diagram: {
+      nodes: example.nodes,
+      edges: example.edges,
+      viewport: example.viewport ?? { x: 0, y: 0, zoom: 1 },
+      checkSettings: example.checkSettings ?? {},
+    },
+  };
+  await page.addInitScript(([key, value]) => {
+    if (!sessionStorage.getItem('e2e-seeded')) {
+      localStorage.setItem(key, JSON.stringify(value));
+      sessionStorage.setItem('e2e-seeded', '1');
+    }
+  }, [AUTOSAVE_KEY, seed] as const);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Continue autosave' }).click({ timeout: 30_000 });
+  await answerUpdateDialogs(page, answer);
+  await settle(page);
+  await hideToasts(page);
+};
+
+// True when the app would warn about unsaved changes on leaving the page.
+export const hasUnsavedChangesWarning = (page: Page) => page.evaluate(() => {
+  const event = new Event('beforeunload', { cancelable: true });
+  window.dispatchEvent(event);
+  return event.defaultPrevented;
+});
+
 export const openExample = async (page: Page, file: string, answer: UpdateAnswer = 'skip') => {
   const example = readExample(file);
   const seed = {
