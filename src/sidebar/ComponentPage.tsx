@@ -11,6 +11,7 @@ import { useReactFlow} from '@xyflow/react';
 import { useTranslation } from "react-i18next";
 import { useUndoRedo } from '../utils/undoRedo';
 import { createElementId } from '../utils/elementIds';
+import { useViewportFitRequestStore } from '../utils/viewportFitRequestStore';
 import { initializeLedSimulationOptionValues } from '../simulation/ledStripSimulationOptions';
 import { initializeAnalogLedSimulationValues } from '../simulation/analogLedSimulationOptions';
 import { ENABLE_SIMULATION_CONTROLS } from '../simulation/simulationFeatureFlags';
@@ -166,9 +167,13 @@ export const ComponentPage = () => {
                         position,
                         data: initializeAnalogLedSimulationValues(initializeLedSimulationOptionValues(structuredClone(compData))),
                       };
+                      // The first component on an empty canvas is fitted (as when dropping it), otherwise centered if needed.
+                      const canvasWasEmpty = reactFlowInstance.getNodes().length === 0;
                       takeSnapshot('add component');
                       reactFlowInstance.setNodes((nds) => nds.concat(newNode));
-                      if(shouldCenterAfterAdd) {
+                      if(canvasWasEmpty) {
+                        useViewportFitRequestStore.getState().requestViewportFit([newNode.id], 'always');
+                      } else if(shouldCenterAfterAdd) {
                         window.requestAnimationFrame(() => {
                           reactFlowInstance.setCenter(
                             position.x + (compData.image?.width || 0) / 2,

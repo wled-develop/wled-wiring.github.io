@@ -42,3 +42,4 @@ Stand: 2026-06-17
 - [x] Farbmodell fuer Handle-Randfarbe und Wire-Farbe klaeren: beliebige Farben auf Wire-Presets begrenzen.
 - [ ] Regression pruefen: neue lokale Komponente, lokale Vorlage bearbeiten, neue Instanz ziehen, platzierte Instanz bestaetigt aktualisieren, Draft invalid speichern, Draft loeschen, Export/Import, Checks, Simulation.
 
+- [ ] Einpassen auf dem Handy: Der Standard-Mindestzoom von React Flow (0,5) begrenzt das Einpassen (auch beim Einpassen-Knopf, schon vor dem Review so). Beispiel 1 bei 390x844: 9 von 22 Bauteilen bleiben ausserhalb. Ein kleinerer `minZoom` ist eine UX-Entscheidung des Inhabers.
