@@ -33,7 +33,7 @@ import { getSegmentOrientation, moveWireSegment, type SegmentOrientation } from 
 import { applySolderJointSegmentMove } from "../utils/solderJointSegmentMove.ts";
 import { snapWireSegmentAxisValue } from "../utils/wireSegmentSnap.ts";
 import { useUndoRedo } from "../utils/undoRedo.tsx";
-import { useSelectedElementsCount } from "../utils/useSelectedElementsCount.ts";
+import { useMultipleElementsSelected } from "../utils/useMultipleElementsSelected.ts";
 import { createDiagramCheckContext } from "../check/checkContext.ts";
 import { useZustandStore } from "../utils/pathfinder_functions.ts";
 import { routeWireWithPathfinder } from "../utils/rotateWireRouting.ts";
@@ -426,8 +426,7 @@ export default function EditableWire ({
     usedSolderJointMove: boolean;
   } | null>(null);
 
-  const selectedElementsCount = useSelectedElementsCount();
-  const multipleSelect = selectedElementsCount > 1;
+  const multipleSelect = useMultipleElementsSelected();
   const segmentDragDebugEnabled = (
     typeof window !== 'undefined' &&
     window.localStorage.getItem(SEGMENT_DRAG_DEBUG_STORAGE_KEY) === '1'
@@ -1348,7 +1347,11 @@ export default function EditableWire ({
       gap,
     };
   };
-  const edgeButtonsPosition = calculateWireToolbarPosition();
+  // Only the single selected wire shows a toolbar; the placement is costly (DOM reads, collision search).
+  const toolbarVisible = Boolean(selected) && !multipleSelect;
+  const edgeButtonsPosition = toolbarVisible
+    ? calculateWireToolbarPosition()
+    : {...edgeButtonsFallbackPosition, width: 0, height: 0, gap: 0};
 
   const updateWireDataAndCollapseIfPossible = (
     patch: Partial<EdgeDataType>,
@@ -1630,7 +1633,8 @@ export default function EditableWire ({
   };
 
   const selectedNetworkActive = Boolean(selectedNetworkEdgeIds?.length);
-  const selectableNetworkEdgeCount = findElementaryNetForWire()?.edges.length ?? 0;
+  // The net lookup builds the check context of the whole diagram: only for the wire whose toolbar is shown.
+  const selectableNetworkEdgeCount = toolbarVisible ? (findElementaryNetForWire()?.edges.length ?? 0) : 0;
   const showWireNetworkButton = selectedNetworkActive || selectableNetworkEdgeCount > 1;
   const activeWireEdges = selectedNetworkActive
     ? (reactFlowInstance.getEdges() as Edge<EdgeDataType>[]).filter((edge) => (
