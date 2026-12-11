@@ -10,7 +10,8 @@
        "x": 31,
        "y": -77
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -19,7 +20,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8850860392176216",
@@ -35,7 +37,8 @@
         "startIndex": 0,
         "length": 8
        }
-      ]
+      ],
+      "image": "./WS2814_24V_60LPM.png"
      },
      {
       "id": "0.8271045219559354",
@@ -45,7 +48,8 @@
        "y": -170
       },
       "rotation": 0,
-      "nodeLength": 5
+      "nodeLength": 5,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -54,7 +58,8 @@
        "x": 467,
        "y": -86
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      }
     ],
     "edges": [
@@ -84,7 +89,9 @@
        "y": 49
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -113,7 +120,9 @@
        "y": 176
       },
       "color": "rgb(22,119,255)",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -133,7 +142,9 @@
        "y": -41
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -162,7 +173,9 @@
        "y": -20
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -191,7 +204,9 @@
        "y": 297
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -220,7 +235,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -249,7 +266,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -278,7 +297,9 @@
        "y": 166
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -738,7 +759,8 @@
        "x": 73,
        "y": -43
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -747,7 +769,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8850860392176216",
@@ -763,7 +786,8 @@
         "startIndex": 0,
         "length": 8
        }
-      ]
+      ],
+      "image": "./WS2814_24V_60LPM.png"
      },
      {
       "id": "0.8271045219559354",
@@ -773,7 +797,8 @@
        "y": -170
       },
       "rotation": 0,
-      "nodeLength": 5
+      "nodeLength": 5,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -782,7 +807,8 @@
        "x": 467,
        "y": -86
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      }
     ],
     "edges": [
@@ -808,7 +834,9 @@
        "y": 83
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -837,7 +865,9 @@
        "y": 176
       },
       "color": "rgb(22,119,255)",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -866,7 +896,9 @@
        "y": -41
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -895,7 +927,9 @@
        "y": -20
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -924,7 +958,9 @@
        "y": 297
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -953,7 +989,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -982,7 +1020,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -1011,7 +1051,9 @@
        "y": 166
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -1067,7 +1109,8 @@
        "x": 31,
        "y": -77
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -1076,7 +1119,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8850860392176216",
@@ -1092,7 +1136,8 @@
         "startIndex": 0,
         "length": 8
        }
-      ]
+      ],
+      "image": "./WS2814_24V_60LPM.png"
      },
      {
       "id": "0.8271045219559354",
@@ -1102,7 +1147,8 @@
        "y": -170
       },
       "rotation": 0,
-      "nodeLength": 5
+      "nodeLength": 5,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -1111,7 +1157,8 @@
        "x": 467,
        "y": -86
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      }
     ],
     "edges": [
@@ -1141,7 +1188,9 @@
        "y": 49
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1170,7 +1219,9 @@
        "y": 176
       },
       "color": "rgb(22,119,255)",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1190,7 +1241,9 @@
        "y": -41
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1219,7 +1272,9 @@
        "y": -20
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1248,7 +1303,9 @@
        "y": 297
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -1277,7 +1334,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -1306,7 +1365,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -1335,7 +1396,9 @@
        "y": 166
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -1391,7 +1454,8 @@
        "x": 31,
        "y": -77
       },
-      "rotation": 90
+      "rotation": 90,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -1400,7 +1464,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8850860392176216",
@@ -1416,7 +1481,8 @@
         "startIndex": 0,
         "length": 8
        }
-      ]
+      ],
+      "image": "./WS2814_24V_60LPM.png"
      },
      {
       "id": "0.8271045219559354",
@@ -1426,7 +1492,8 @@
        "y": -170
       },
       "rotation": 0,
-      "nodeLength": 5
+      "nodeLength": 5,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -1435,7 +1502,8 @@
        "x": 467,
        "y": -86
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      }
     ],
     "edges": [
@@ -1469,7 +1537,9 @@
        "y": 222
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1502,7 +1572,9 @@
        "y": 176
       },
       "color": "rgb(22,119,255)",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1535,7 +1607,9 @@
        "y": -41
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1568,7 +1642,9 @@
        "y": -20
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1597,7 +1673,9 @@
        "y": 297
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -1626,7 +1704,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -1655,7 +1735,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -1688,7 +1770,9 @@
        "y": 166
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -2148,7 +2232,8 @@
        "x": 31,
        "y": -77
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -2157,7 +2242,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8850860392176216",
@@ -2173,7 +2259,8 @@
         "startIndex": 0,
         "length": 8
        }
-      ]
+      ],
+      "image": "./WS2814_24V_60LPM.png"
      },
      {
       "id": "0.8271045219559354",
@@ -2183,7 +2270,8 @@
        "y": -170
       },
       "rotation": 0,
-      "nodeLength": 5
+      "nodeLength": 5,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -2192,7 +2280,8 @@
        "x": 467,
        "y": -86
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      }
     ],
     "edges": [
@@ -2222,7 +2311,9 @@
        "y": 49
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2251,7 +2342,9 @@
        "y": 176
       },
       "color": "rgb(22,119,255)",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2271,7 +2364,9 @@
        "y": -41
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2300,7 +2395,9 @@
        "y": -20
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2329,7 +2426,9 @@
        "y": 297
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -2358,7 +2457,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -2387,7 +2488,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -2416,7 +2519,9 @@
        "y": 166
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -2463,328 +2568,7 @@
    }
   },
   "06-wire-selected": {
-   "diagram": {
-    "nodes": [
-     {
-      "id": "0.4352990362098714",
-      "technicalID": "PSU_HP",
-      "position": {
-       "x": 31,
-       "y": -77
-      },
-      "rotation": 0
-     },
-     {
-      "id": "0.28743076608672447",
-      "technicalID": "PLUG_LNPE",
-      "position": {
-       "x": 34,
-       "y": 145
-      },
-      "rotation": 0
-     },
-     {
-      "id": "0.8850860392176216",
-      "technicalID": "WS2814_24V_60LPM",
-      "position": {
-       "x": 88,
-       "y": 274
-      },
-      "rotation": 180,
-      "nodeLength": 3,
-      "physLengths": [
-       {
-        "startIndex": 0,
-        "length": 8
-       }
-      ]
-     },
-     {
-      "id": "0.8271045219559354",
-      "technicalID": "InfoNode",
-      "position": {
-       "x": 316,
-       "y": -170
-      },
-      "rotation": 0,
-      "nodeLength": 5
-     },
-     {
-      "id": "0.6480205569779123",
-      "technicalID": "MHC_V43",
-      "position": {
-       "x": 467,
-       "y": -86
-      },
-      "rotation": 0
-     }
-    ],
-    "edges": [
-     {
-      "id": "28",
-      "source": "0.28743076608672447",
-      "target": "0.4352990362098714",
-      "sourceHandle": "PE",
-      "targetHandle": "PE",
-      "zIndex": 28,
-      "edgePoints": [
-       {
-        "x": 372,
-        "y": 187
-       },
-       {
-        "x": 372,
-        "y": 49
-       }
-      ],
-      "startXY": {
-       "x": 157,
-       "y": 187
-      },
-      "endXY": {
-       "x": 330,
-       "y": 49
-      },
-      "color": "#ccff33",
-      "physCrosssection": 0.75,
-      "physLength": 0.1
-     },
-     {
-      "id": "29",
-      "source": "0.4352990362098714",
-      "target": "0.28743076608672447",
-      "sourceHandle": "N",
-      "targetHandle": "N",
-      "zIndex": 29,
-      "edgePoints": [
-       {
-        "x": 363,
-        "y": 64
-       },
-       {
-        "x": 363,
-        "y": 176
-       }
-      ],
-      "startXY": {
-       "x": 330,
-       "y": 64
-      },
-      "endXY": {
-       "x": 157,
-       "y": 176
-      },
-      "color": "rgb(22,119,255)",
-      "physCrosssection": 0.75,
-      "physLength": 0.1
-     },
-     {
-      "id": "31",
-      "source": "0.4352990362098714",
-      "target": "0.6480205569779123",
-      "sourceHandle": "Vout1",
-      "targetHandle": "VIN",
-      "zIndex": 31,
-      "edgePoints": [],
-      "startXY": {
-       "x": 329,
-       "y": -41
-      },
-      "endXY": {
-       "x": 471,
-       "y": -41
-      },
-      "color": "red",
-      "physCrosssection": 1.5,
-      "physLength": 0.1
-     },
-     {
-      "id": "32",
-      "source": "0.4352990362098714",
-      "target": "0.6480205569779123",
-      "sourceHandle": "GND1",
-      "targetHandle": "GND1",
-      "zIndex": 32,
-      "edgePoints": [
-       {
-        "x": 355,
-        "y": 4
-       },
-       {
-        "x": 355,
-        "y": -20
-       }
-      ],
-      "startXY": {
-       "x": 329,
-       "y": 4
-      },
-      "endXY": {
-       "x": 471,
-       "y": -20
-      },
-      "color": "black",
-      "physCrosssection": 1.5,
-      "physLength": 0.1
-     },
-     {
-      "id": "33",
-      "source": "0.6480205569779123",
-      "target": "0.8850860392176216",
-      "sourceHandle": "VOUT",
-      "targetHandle": "24V_start",
-      "zIndex": 33,
-      "edgePoints": [
-       {
-        "x": 887,
-        "y": -41
-       },
-       {
-        "x": 887,
-        "y": 297
-       }
-      ],
-      "startXY": {
-       "x": 794,
-       "y": -41
-      },
-      "endXY": {
-       "x": 846,
-       "y": 297
-      },
-      "color": "red",
-      "physCrosssection": 0.75,
-      "physLength": 0.5
-     },
-     {
-      "id": "34",
-      "source": "0.6480205569779123",
-      "target": "0.8850860392176216",
-      "sourceHandle": "GND2",
-      "targetHandle": "GND_start",
-      "zIndex": 34,
-      "edgePoints": [
-       {
-        "x": 879,
-        "y": -19
-       },
-       {
-        "x": 879,
-        "y": 282
-       }
-      ],
-      "startXY": {
-       "x": 794,
-       "y": -19
-      },
-      "endXY": {
-       "x": 846,
-       "y": 282
-      },
-      "color": "black",
-      "physCrosssection": 0.75,
-      "physLength": 0.5
-     },
-     {
-      "id": "35",
-      "source": "0.6480205569779123",
-      "target": "0.8850860392176216",
-      "sourceHandle": "DAT",
-      "targetHandle": "DATA_start",
-      "zIndex": 35,
-      "edgePoints": [
-       {
-        "x": 871,
-        "y": 2
-       },
-       {
-        "x": 871,
-        "y": 289
-       }
-      ],
-      "startXY": {
-       "x": 794,
-       "y": 2
-      },
-      "endXY": {
-       "x": 846,
-       "y": 289
-      },
-      "color": "green",
-      "physCrosssection": 0.75,
-      "physLength": 0.5
-     },
-     {
-      "id": "36",
-      "source": "0.4352990362098714",
-      "target": "0.28743076608672447",
-      "sourceHandle": "L",
-      "targetHandle": "L",
-      "zIndex": 36,
-      "edgePoints": [
-       {
-        "x": 355,
-        "y": 79
-       },
-       {
-        "x": 355,
-        "y": 166
-       }
-      ],
-      "startXY": {
-       "x": 330,
-       "y": 79
-      },
-      "endXY": {
-       "x": 157,
-       "y": 166
-      },
-      "color": "#996600",
-      "physCrosssection": 0.75,
-      "physLength": 0.1
-     }
-    ]
-   },
-   "edges": {
-    "28": "M157 187 L372 187 | M372 187 L372 49 | M372 49 L330 49",
-    "29": "M330 64 L363 64 | M363 64 L363 176 | M363 176 L157 176",
-    "31": "M329 -41 L471 -41",
-    "32": "M329 4 L355 4 | M355 4 L355 -20 | M355 -20 L471 -20",
-    "33": "M794 -41 L887 -41 | M887 -41 L887 297 | M887 297 L846 297",
-    "34": "M794 -19 L879 -19 | M879 -19 L879 282 | M879 282 L846 282",
-    "35": "M794 2 L871 2 | M871 2 L871 276.2 A 5.800000000000001 5.800000000000001 0 0 0 871 287.8 L871 289 | M871 289 L846 289",
-    "36": "M330 79 L355 79 | M355 79 L355 166 | M355 166 L157 166"
-   },
-   "nodes": {
-    "0.4352990362098714": {
-     "x": 31,
-     "y": -77,
-     "w": 304,
-     "h": 184
-    },
-    "0.28743076608672447": {
-     "x": 34,
-     "y": 145,
-     "w": 124,
-     "h": 64
-    },
-    "0.8850860392176216": {
-     "x": 88,
-     "y": 274,
-     "w": 763,
-     "h": 29
-    },
-    "0.8271045219559354": {
-     "x": 316,
-     "y": -170
-    },
-    "0.6480205569779123": {
-     "x": 467,
-     "y": -86,
-     "w": 336,
-     "h": 202
-    }
-   }
+   "sameAs": "05-undo-rotate"
   },
   "07-wire-deleted": {
    "diagram": {
@@ -2796,7 +2580,8 @@
        "x": 31,
        "y": -77
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -2805,7 +2590,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8850860392176216",
@@ -2821,7 +2607,8 @@
         "startIndex": 0,
         "length": 8
        }
-      ]
+      ],
+      "image": "./WS2814_24V_60LPM.png"
      },
      {
       "id": "0.8271045219559354",
@@ -2831,7 +2618,8 @@
        "y": -170
       },
       "rotation": 0,
-      "nodeLength": 5
+      "nodeLength": 5,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -2840,7 +2628,8 @@
        "x": 467,
        "y": -86
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      }
     ],
     "edges": [
@@ -2870,7 +2659,9 @@
        "y": 176
       },
       "color": "rgb(22,119,255)",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2890,7 +2681,9 @@
        "y": -41
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2919,7 +2712,9 @@
        "y": -20
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2948,7 +2743,9 @@
        "y": 297
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -2977,7 +2774,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -3006,7 +2805,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -3035,7 +2836,9 @@
        "y": 166
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -3090,7 +2893,8 @@
        "x": 31,
        "y": -77
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -3099,7 +2903,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8850860392176216",
@@ -3115,7 +2920,8 @@
         "startIndex": 0,
         "length": 8
        }
-      ]
+      ],
+      "image": "./WS2814_24V_60LPM.png"
      },
      {
       "id": "0.8271045219559354",
@@ -3125,7 +2931,8 @@
        "y": -170
       },
       "rotation": 0,
-      "nodeLength": 5
+      "nodeLength": 5,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -3134,7 +2941,8 @@
        "x": 467,
        "y": -86
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      }
     ],
     "edges": [
@@ -3164,7 +2972,9 @@
        "y": 49
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3193,7 +3003,9 @@
        "y": 176
       },
       "color": "rgb(22,119,255)",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3213,7 +3025,9 @@
        "y": -41
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3242,7 +3056,9 @@
        "y": -20
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3271,7 +3087,9 @@
        "y": 297
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -3300,7 +3118,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -3329,7 +3149,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -3358,7 +3180,9 @@
        "y": 166
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -3414,7 +3238,8 @@
        "x": 31,
        "y": -77
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -3423,7 +3248,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8850860392176216",
@@ -3443,7 +3269,8 @@
         "startIndex": 2,
         "length": 4
        }
-      ]
+      ],
+      "image": "./WS2814_24V_60LPM.png"
      },
      {
       "id": "0.8271045219559354",
@@ -3453,7 +3280,8 @@
        "y": -170
       },
       "rotation": 0,
-      "nodeLength": 5
+      "nodeLength": 5,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -3462,7 +3290,8 @@
        "x": 467,
        "y": -86
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      }
     ],
     "edges": [
@@ -3492,7 +3321,9 @@
        "y": 49
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3521,7 +3352,9 @@
        "y": 176
       },
       "color": "rgb(22,119,255)",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3541,7 +3374,9 @@
        "y": -41
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3570,7 +3405,9 @@
        "y": -20
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3599,7 +3436,9 @@
        "y": 297
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -3628,7 +3467,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -3657,7 +3498,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -3686,11 +3529,13 @@
        "y": 166
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
-      "id": "37",
+      "id": "new-wire-0",
       "source": "0.4352990362098714",
       "target": "0.8850860392176216",
       "sourceHandle": "GND2",
@@ -3711,7 +3556,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 3,
       "physCrosssection": 0.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -3725,7 +3572,7 @@
     "34": "M794 -19 L879 -19 | M879 -19 L879 282 | M879 282 L846 282",
     "35": "M794 2 L871 2 | M871 2 L871 276.2 A 5.800000000000001 5.800000000000001 0 0 0 871 287.8 L871 289 | M871 289 L846 289",
     "36": "M330 79 L355 79 | M355 79 L355 166 | M355 166 L157 166",
-    "37": "M329 19 L343 19 | M343 19 L343 43.2 A 5.800000000000001 5.800000000000001 0 0 0 343 54.8 L343 58.2 A 5.800000000000001 5.800000000000001 0 0 0 343 69.8 L343 73.2 A 5.800000000000001 5.800000000000001 0 0 0 343 84.8 L343 160.2 Q 334.2 176.5 343 192.8 L343 282"
+    "new-wire-0": "M329 19 L343 19 | M343 19 L343 43.2 A 5.800000000000001 5.800000000000001 0 0 0 343 54.8 L343 58.2 A 5.800000000000001 5.800000000000001 0 0 0 343 69.8 L343 73.2 A 5.800000000000001 5.800000000000001 0 0 0 343 84.8 L343 160.2 Q 334.2 176.5 343 192.8 L343 282"
    },
    "nodes": {
     "0.4352990362098714": {
@@ -3768,7 +3615,8 @@
        "x": 31,
        "y": -77
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -3777,7 +3625,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8850860392176216",
@@ -3797,7 +3646,8 @@
         "startIndex": 2,
         "length": 4
        }
-      ]
+      ],
+      "image": "./WS2814_24V_60LPM.png"
      },
      {
       "id": "0.8271045219559354",
@@ -3807,7 +3657,8 @@
        "y": -170
       },
       "rotation": 0,
-      "nodeLength": 5
+      "nodeLength": 5,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -3816,7 +3667,8 @@
        "x": 467,
        "y": -86
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "new-0",
@@ -3825,7 +3677,8 @@
        "x": 254.2957746478873,
        "y": 177
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./SolderJoint.svg"
      }
     ],
     "edges": [
@@ -3846,7 +3699,9 @@
        "y": 187
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3875,7 +3730,9 @@
        "y": 176
       },
       "color": "rgb(22,119,255)",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3895,7 +3752,9 @@
        "y": -41
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3924,7 +3783,9 @@
        "y": -20
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3953,7 +3814,9 @@
        "y": 297
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -3982,7 +3845,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -4011,7 +3876,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -4040,11 +3907,13 @@
        "y": 166
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
-      "id": "37",
+      "id": "new-wire-0",
       "source": "0.4352990362098714",
       "target": "0.8850860392176216",
       "sourceHandle": "GND2",
@@ -4065,11 +3934,13 @@
        "y": 282
       },
       "color": "black",
+      "width": 3,
       "physCrosssection": 0.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
-      "id": "38",
+      "id": "new-wire-1",
       "source": "new-0",
       "target": "0.4352990362098714",
       "sourceHandle": "hid1",
@@ -4094,11 +3965,13 @@
        "y": 49
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
-      "id": "39",
+      "id": "new-wire-2",
       "source": "0.4352990362098714",
       "target": "new-0",
       "sourceHandle": "GND3",
@@ -4123,7 +3996,9 @@
        "y": 187
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -4137,9 +4012,9 @@
     "34": "M794 -19 L879 -19 | M879 -19 L879 282 | M879 282 L846 282",
     "35": "M794 2 L871 2 | M871 2 L871 276.2 A 5.800000000000001 5.800000000000001 0 0 0 871 287.8 L871 289 | M871 289 L846 289",
     "36": "M330 79 L355 79 | M355 79 L355 166 | M355 166 L157 166",
-    "37": "M329 19 L343 19 | M343 19 L343 58.2 A 5.800000000000001 5.800000000000001 0 0 0 343 69.8 L343 73.2 A 5.800000000000001 5.800000000000001 0 0 0 343 84.8 L343 160.2 Q 335.7 171 343 181.8 L343 282",
-    "38": "M264 187 L337.2 187 A 5.800000000000001 5.800000000000001 0 0 0 348.8 187 L372 187 | M372 187 L372 49 | M372 49 L348.8 49 A 5.800000000000001 5.800000000000001 0 0 0 337.2 49 L330 49",
-    "39": "M329 34 L337.2 34 A 5.800000000000001 5.800000000000001 0 0 0 348.8 34 L381 34 | M381 34 L381 187 | M381 187 L348.8 187 A 5.800000000000001 5.800000000000001 0 0 0 337.2 187 L264 187"
+    "new-wire-0": "M329 19 L343 19 | M343 19 L343 58.2 A 5.800000000000001 5.800000000000001 0 0 0 343 69.8 L343 73.2 A 5.800000000000001 5.800000000000001 0 0 0 343 84.8 L343 160.2 Q 335.7 171 343 181.8 L343 282",
+    "new-wire-1": "M264 187 L337.2 187 A 5.800000000000001 5.800000000000001 0 0 0 348.8 187 L372 187 | M372 187 L372 49 | M372 49 L348.8 49 A 5.800000000000001 5.800000000000001 0 0 0 337.2 49 L330 49",
+    "new-wire-2": "M329 34 L337.2 34 A 5.800000000000001 5.800000000000001 0 0 0 348.8 34 L381 34 | M381 34 L381 187 | M381 187 L348.8 187 A 5.800000000000001 5.800000000000001 0 0 0 337.2 187 L264 187"
    },
    "nodes": {
     "0.4352990362098714": {
@@ -4188,7 +4063,8 @@
        "x": 31,
        "y": -77
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -4197,7 +4073,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8850860392176216",
@@ -4217,7 +4094,8 @@
         "startIndex": 2,
         "length": 4
        }
-      ]
+      ],
+      "image": "./WS2814_24V_60LPM.png"
      },
      {
       "id": "0.8271045219559354",
@@ -4227,7 +4105,8 @@
        "y": -170
       },
       "rotation": 0,
-      "nodeLength": 5
+      "nodeLength": 5,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -4236,7 +4115,8 @@
        "x": 467,
        "y": -86
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      }
     ],
     "edges": [
@@ -4266,7 +4146,9 @@
        "y": 49
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4295,7 +4177,9 @@
        "y": 176
       },
       "color": "rgb(22,119,255)",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4315,7 +4199,9 @@
        "y": -41
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4344,7 +4230,9 @@
        "y": -20
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4373,7 +4261,9 @@
        "y": 297
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -4402,7 +4292,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -4431,7 +4323,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.5
      },
      {
@@ -4460,11 +4354,13 @@
        "y": 166
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
-      "id": "37",
+      "id": "new-wire-0",
       "source": "0.4352990362098714",
       "target": "0.8850860392176216",
       "sourceHandle": "GND2",
@@ -4485,7 +4381,9 @@
        "y": 282
       },
       "color": "black",
+      "width": 3,
       "physCrosssection": 0.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -4499,7 +4397,7 @@
     "34": "M794 -19 L879 -19 | M879 -19 L879 282 | M879 282 L846 282",
     "35": "M794 2 L871 2 | M871 2 L871 276.2 A 5.800000000000001 5.800000000000001 0 0 0 871 287.8 L871 289 | M871 289 L846 289",
     "36": "M330 79 L355 79 | M355 79 L355 166 | M355 166 L157 166",
-    "37": "M329 19 L343 19 | M343 19 L343 43.2 A 5.800000000000001 5.800000000000001 0 0 0 343 54.8 L343 58.2 A 5.800000000000001 5.800000000000001 0 0 0 343 69.8 L343 73.2 A 5.800000000000001 5.800000000000001 0 0 0 343 84.8 L343 160.2 Q 334.2 176.5 343 192.8 L343 282"
+    "new-wire-0": "M329 19 L343 19 | M343 19 L343 43.2 A 5.800000000000001 5.800000000000001 0 0 0 343 54.8 L343 58.2 A 5.800000000000001 5.800000000000001 0 0 0 343 69.8 L343 73.2 A 5.800000000000001 5.800000000000001 0 0 0 343 84.8 L343 160.2 Q 334.2 176.5 343 192.8 L343 282"
    },
    "nodes": {
     "0.4352990362098714": {

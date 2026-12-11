@@ -1,6 +1,6 @@
 import { test } from '@playwright/test';
 
-import { findMainComponent, isolate, nextFrame, openExample } from './helpers';
+import { findDraggableComponent, findEmptyCanvasPoint, isolate, nextFrame, openExample } from './helpers';
 
 // Timing report, no pass/fail limit (values depend on the machine). Run: `npm run build && npm run perf`.
 // Reports JavaScript time per mouse step while dragging a component, per selection click and per zoom step.
@@ -18,8 +18,9 @@ for (const file of EXAMPLES) {
       return metrics.find((metric) => metric.name === 'ScriptDuration')?.value ?? 0;
     };
 
-    const component = await findMainComponent(page);
-    if (!component) throw new Error('no component to drag');
+    const component = await findDraggableComponent(page);
+    const empty = await findEmptyCanvasPoint(page);
+    if (!component || !empty) throw new Error('no component to drag or no empty canvas point');
 
     const steps = 30;
     let before = await scriptSeconds();
@@ -37,7 +38,7 @@ for (const file of EXAMPLES) {
     for (let round = 0; round < 6; round += 1) {
       await page.mouse.click(component.x + 60, component.y + 45);
       await nextFrame(page);
-      await page.mouse.click(30, 450);
+      await page.mouse.click(empty.x, empty.y);
       await nextFrame(page);
     }
     const clickMs = ((await scriptSeconds()) - before) * 1000 / 12;

@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // Headless only. Serves the production build (run `npm run build` first) with `vite preview`.
-const PORT = 4318;
+// Override with E2E_PORT when several working copies run tests at the same time.
+const PORT = Number(process.env.E2E_PORT ?? 4318);
 
 export default defineConfig({
   testDir: 'tests/e2e',
