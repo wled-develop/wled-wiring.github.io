@@ -148,7 +148,7 @@ export const openExample = async (page: Page, file: string, answer: UpdateAnswer
   await page.getByRole('button', { name: 'Continue autosave' }).click({ timeout: 30_000 });
   await answerUpdateDialogs(page, 'skip');
   await settle(page);
-  await expectStoredViewport(page, example, 'after autosave restore');
+  await expectInitialViewport(page, file, example, 'after autosave restore');
 
   const openButton = page.getByRole('button', { name: 'Open model...' });
   if (!(await openButton.isVisible())) {
@@ -164,16 +164,43 @@ export const openExample = async (page: Page, file: string, answer: UpdateAnswer
   await settle(page);
   await hideToasts(page);
 
-  await expectStoredViewport(page, example, 'after opening the file');
+  await expectInitialViewport(page, file, example, 'after opening the file');
 };
 
-// I-15: a loaded diagram shows the viewport stored with it (no fitting over it).
-const expectStoredViewport = async (page: Page, example: Example, when: string) => {
+// Examples whose diagram is not completely visible in the 1440x900 test window at the stored viewport.
+const FITTED_ON_LOAD = new Set(['example2.json', 'example6.json', 'example7.json']);
+
+// I-15: a loaded diagram keeps its stored viewport when the whole diagram is visible in it,
+// otherwise the view is fitted to the diagram.
+const expectInitialViewport = async (page: Page, file: string, example: Example, when: string) => {
   if (!example.viewport) return;
   const shown = (await readDomGeometry(page)).viewport;
+  if (FITTED_ON_LOAD.has(file)) {
+    const moved = Math.abs(shown.x - example.viewport.x) > 1
+      || Math.abs(shown.y - example.viewport.y) > 1
+      || Math.abs(shown.zoom - example.viewport.zoom) > 0.01;
+    expect(moved, `view fitted ${when}`).toBe(true);
+    await expectAllNodesVisible(page, when);
+    return;
+  }
   expect(shown.x, `viewport x ${when}`).toBeCloseTo(example.viewport.x, 1);
   expect(shown.y, `viewport y ${when}`).toBeCloseTo(example.viewport.y, 1);
   expect(shown.zoom, `zoom ${when}`).toBeCloseTo(example.viewport.zoom, 2);
+};
+
+// Every component lies inside the canvas (1 px for rounding).
+export const expectAllNodesVisible = async (page: Page, when: string) => {
+  const outside = await page.evaluate(() => {
+    const root = (document.querySelector('.react-flow') as HTMLElement).getBoundingClientRect();
+    return [...document.querySelectorAll<HTMLElement>('.react-flow__node[data-id]')]
+      .filter((node) => {
+        const rect = node.getBoundingClientRect();
+        return rect.left < root.left - 1 || rect.top < root.top - 1
+          || rect.right > root.right + 1 || rect.bottom > root.bottom + 1;
+      })
+      .map((node) => node.dataset.id);
+  });
+  expect(outside, `components outside the canvas ${when}`).toEqual([]);
 };
 
 export type SavedNode = {
