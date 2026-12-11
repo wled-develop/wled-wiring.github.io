@@ -1,5 +1,5 @@
 import { gray, red, green, blue, cyan, purple, magenta, gold } from '@ant-design/colors';
-import {Rect, ReactFlowInstance, getNodesBounds, type Edge, type Node} from '@xyflow/react';
+import {Rect, ReactFlowInstance, type Edge, type Node} from '@xyflow/react';
 import {EdgeDataType, DirectionType, HandleDataType, PhysLengthType, XYPoint, ComponentDataType} from '../types';
 
 export type nearestPoint = {
@@ -157,7 +157,9 @@ function colorStringToRgbString(color: string):  string | undefined {
 
   // This function return bounds considering all edges and nodes (even if rotated)
   export function getAdaptedBounds(reactFlow:ReactFlowInstance, NodesBoundsArr: {id: string, rect: Rect}[]):Rect{
-    let nodesBounds = getNodesBounds(reactFlow.getNodes());
+    // The instance method uses React Flow's own measurements; the measured values in the nodes array can
+    // still be the ones stored in a just loaded file.
+    let nodesBounds = reactFlow.getNodesBounds(reactFlow.getNodes());
     if(NodesBoundsArr.length===0) return {x:0, y:0, width:0, height:0};
     //let nodesBounds = NodesBoundsArr[0].rect;
     // for all nodes check if they are within nodebounds, therwise extend nodesBounds

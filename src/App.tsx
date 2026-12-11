@@ -30,6 +30,7 @@ import {
   updateInfosChangePinGeometry,
 } from './utils/componentTemplateUpdates.ts';
 import { useComponentUpdateRequestStore } from './utils/componentUpdateRequestStore.ts';
+import { isRectVisibleInViewport, useViewportFitRequestStore } from './utils/viewportFitRequestStore.ts';
 import { refreshComponentList } from './components/ComponentList';
 import { collapseMergeableSolderJoints, collapseMergeableSolderJointsAfterWireDelete } from './utils/wireMerge.ts';
 import {
@@ -70,6 +71,7 @@ import {
   ReactFlowProvider,
   useReactFlow,
   useUpdateNodeInternals,
+  useNodesInitialized,
   OnDelete,
   OnInit,
   OnSelectionChangeFunc,
@@ -437,6 +439,9 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
     setNodes(flow.nodes);
     setEdges(flow.edges);
     targetFlow.setViewport(flow.viewport);
+    if(flow.nodes.length > 0) {
+      useViewportFitRequestStore.getState().requestViewportFit(flow.nodes.map((node) => node.id), 'if-not-visible');
+    }
     setDiagramCheckSettingsFromExport(flow.checkSettings);
     undoRedo.clearHistory();
     setTimeout(() => {
@@ -871,8 +876,12 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
         position,
         data: initializeAnalogLedSimulationValues(initializeLedSimulationOptionValues(structuredClone(componentData))),
       };
+      const canvasWasEmpty = reactFlow.getNodes().length === 0;
       undoRedo.takeSnapshot('add component');
       setNodes((nds) => nds.concat(newNode));
+      if(canvasWasEmpty) {
+        useViewportFitRequestStore.getState().requestViewportFit([newNode.id], 'always');
+      }
 
       return {name: 'YourRactFlow' };
     },
@@ -1316,13 +1325,43 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
     );
   }, [triggerState, setEdges]);
 
-  const fitViewToDiagram = useCallback(() => {
+  const getDiagramBounds = useCallback(() => {
     const NodesBounds=reactFlow.getNodes().map((node) => ({id: node.id, rect: reactFlow.getNodesBounds([node.id])}));
-    const Bounds=getAdaptedBounds(reactFlow, NodesBounds);
+    return getAdaptedBounds(reactFlow, NodesBounds);
+  }, [reactFlow]);
+
+  const fitViewToDiagram = useCallback(() => {
+    const Bounds=getDiagramBounds();
     setTimeout(() => {
       reactFlow.fitBounds(Bounds, {duration: 0});
     }, 1);
-  }, [reactFlow]);
+  }, [getDiagramBounds, reactFlow]);
+
+  // Fit requests from loading a diagram or from the first drop wait until the nodes are measured.
+  const reactFlowElementRef = useRef<HTMLDivElement | null>(null);
+  const nodesInitialized = useNodesInitialized();
+  const viewportFitRequest = useViewportFitRequestStore((state) => state.request);
+  const handledViewportFitSeqRef = useRef(0);
+
+  useEffect(() => {
+    if(!viewportFitRequest || viewportFitRequest.seq <= handledViewportFitSeqRef.current) return;
+    if(!nodesInitialized) return;
+    const currentNodeIds = new Set(nodes.map((node) => node.id));
+    if(!viewportFitRequest.nodeIds.every((id) => currentNodeIds.has(id))) return;
+    handledViewportFitSeqRef.current = viewportFitRequest.seq;
+
+    if(viewportFitRequest.mode === 'if-not-visible') {
+      const canvas = reactFlowElementRef.current;
+      const visible = canvas !== null && isRectVisibleInViewport(
+        getDiagramBounds(),
+        reactFlow.getViewport(),
+        canvas.clientWidth,
+        canvas.clientHeight,
+      );
+      if(visible) return;
+    }
+    fitViewToDiagram();
+  }, [fitViewToDiagram, getDiagramBounds, nodes, nodesInitialized, reactFlow, viewportFitRequest]);
 
   const toggleSelectionMode = useCallback(() => {
     setPanOnDrag((enabled) => !enabled);
@@ -1343,6 +1382,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
       <ReactFlow
         ref={(element) => {
           drop(element);
+          reactFlowElementRef.current = element;
         }}
         className={!panOnDrag ? "react-flow--multiselect" : undefined}
         data-testid="reactflow_pane"

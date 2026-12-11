@@ -20,7 +20,7 @@ export default defineConfig({
     actionTimeout: 15_000,
   },
   projects: [
-    { name: 'e2e', testMatch: /diagram\.spec\.ts$/ },
+    { name: 'e2e', testMatch: /(diagram|viewport)\.spec\.ts$/ },
     { name: 'perf', testMatch: /perf\.spec\.ts$/ },
   ],
   webServer: {
