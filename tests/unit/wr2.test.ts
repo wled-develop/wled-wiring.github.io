@@ -44,11 +44,17 @@ const lookup = (json: Record<string, unknown>, key: string) => key.split('.').re
 
 describe('simulation issue texts (S-04)', () => {
   it('has every key used by the simulation in all languages', () => {
-    const sources = ['buildSimulationModel.ts', 'runSimulation.ts', 'simulationAmpacityChecks.ts']
+    const sources = ['buildSimulationModel.ts', 'runSimulation.ts', 'simulationAmpacityChecks.ts', 'ledStripSimulationOptions.ts', 'analogLedSimulationOptions.ts']
       .map((file) => fs.readFileSync(path.resolve('src/simulation', file), 'utf8'))
       .join('\n');
-    const keys = new Set([...sources.matchAll(/\b(?:text|simulationIssueText)\("([A-Za-z]+\.[A-Za-z]+)"/g)].map((match) => match[1]));
-    expect(keys.size).toBeGreaterThan(30);
+    const keys = new Set([
+      ...[...sources.matchAll(/\b(?:text|simulationIssueText)\("([A-Za-z]+\.[A-Za-z]+)"/g)].map((match) => match[1]),
+      ...[...sources.matchAll(/key: "sidebar\.simulation\.issues\.([A-Za-z]+\.[A-Za-z]+)"/g)].map((match) => match[1]),
+      // wireResistance.<reason>: every reason of the wire resistance calculation
+      ...[...fs.readFileSync(path.resolve('src/simulation/wireResistance.ts'), 'utf8').matchAll(/reason: "([a-z_]+)"/g)]
+        .map((match) => `wireResistance.${match[1]}`),
+    ]);
+    expect(keys.size).toBeGreaterThan(40);
     const missing = translations.flatMap(({ language, json }) => [...keys]
       .filter((key) => typeof lookup(json, `main.sidebar.simulation.issues.${key}`) !== 'string'
         && typeof lookup(json, `sidebar.simulation.issues.${key}`) !== 'string')
@@ -72,5 +78,23 @@ describe('simulation issue texts (S-04)', () => {
     expect(islands?.titleMessage?.key).toBe('sidebar.simulation.issues.gndMultipleIslands.title');
     expect(islands?.descriptionMessage?.options).toEqual({ count: 2 });
     expect(islands?.description).toBe('Simulation needs one common GND reference, but 2 separate GND nets were found.');
+  });
+
+  it('counts the custom-component warning for the simulation status (S-06)', () => {
+    const example = JSON.parse(fs.readFileSync(path.resolve('test_examples/example2.json'), 'utf8')) as {
+      nodes: Node<ComponentDataType>[]; edges: Edge<EdgeDataType>[];
+    };
+    const nodes = applyComponentTemplateUpdatesToNodes(example.nodes).nodes as Node<ComponentDataType>[];
+    const settings = { ledColorMode: 'SEPARATE_AND_RGB_WHITE' as const, brightnessPercent: 100 };
+    const plain = runSimulation(nodes, example.edges, settings);
+    expect(plain.ok && plain.result.status).toBe('ok');
+    const withLocal = nodes.map((node, index) => (index === 0
+      ? { ...node, data: { ...node.data, componentRef: { ...(node.data.componentRef ?? {}), source: 'local' } } as ComponentDataType }
+      : node));
+    const result = runSimulation(withLocal, example.edges, settings);
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.result.checkIssues.some((issue) => issue.id === 'simulation:custom-component-used')).toBe(true);
+    expect(result.result.status).toBe('warning');
   });
 });
