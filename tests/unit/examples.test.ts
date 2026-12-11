@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+import { runDiagramCheck } from '../../src/check/runDiagramCheck';
+
+// The bundled examples are reference diagrams: the diagram check reports nothing for them (owner decision
+// E-W8, 2026-12-11), except the findings listed here.
+const EXAMPLES_DIR = path.resolve('test_examples');
+const examples = fs.readdirSync(EXAMPLES_DIR).filter((file) => /^example\d+\.json$/.test(file)).sort();
+
+// example1: the ground wire PSU -> DC/DC (wire 16, 0.5 mm²) is thinner than the PSU current limit needs.
+// 0.75 mm² clears that warning but exceeds the recommended cross-section of the DC/DC GND pin. Open: needs
+// a different wiring of the example (owner, TODO 74).
+const EXPECTED_FINDINGS: Record<string, string[]> = {
+  'example1.json': ['source-wire-cross-section-too-small-16'],
+};
+
+describe('test examples', () => {
+  it.each(examples)('%s passes the diagram check', (file) => {
+    const issues = runDiagramCheck(fs.readFileSync(path.join(EXAMPLES_DIR, file), 'utf8'));
+    expect(issues.map((issue) => issue.id).sort()).toEqual([...(EXPECTED_FINDINGS[file] ?? [])].sort());
+  });
+});
