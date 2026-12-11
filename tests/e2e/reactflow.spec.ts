@@ -43,6 +43,15 @@ test('the canvas stays light in a dark system colour scheme', async ({ page, con
   await expect(canvas).not.toHaveClass(/\bdark\b/);
 });
 
+test('the component editor preview stays light in a dark system colour scheme', async ({ page, context }) => {
+  await isolate(context);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/?componentEditor=1&mode=new');
+  const preview = page.locator('.react-flow').first();
+  await expect(preview).toHaveClass(/\blight\b/, { timeout: 30_000 });
+  await expect(preview).not.toHaveClass(/\bdark\b/);
+});
+
 test('a selected wire keeps its stacking order', async ({ page, context }) => {
   await isolate(context);
   await restoreExampleAutosave(page, 'example2.json');

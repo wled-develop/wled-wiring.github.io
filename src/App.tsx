@@ -402,19 +402,9 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
     });
   }, [highlightWiresMovedByUpdate, modalApi, notificationApi, reactFlow, setNodes, t, undoRedo, updateNodeInternals]);
 
-  const promptRequest = useComponentUpdateRequestStore((state) => state.promptRequest);
   const highlightRequest = useComponentUpdateRequestStore((state) => state.highlightRequest);
 
-  const handledPromptSeqRef = useRef(0);
   const handledHighlightSeqRef = useRef(0);
-
-  useEffect(() => {
-    if(!promptRequest || promptRequest.seq <= handledPromptSeqRef.current) return;
-    handledPromptSeqRef.current = promptRequest.seq;
-    // A diagram was loaded from the sidebar: the hint of a previous diagram is stale.
-    notificationApi.destroy(COMPONENT_UPDATE_NOTIFICATION_KEY);
-    askForComponentTemplateUpdates(promptRequest.nodes);
-  }, [askForComponentTemplateUpdates, notificationApi, promptRequest]);
 
   useEffect(() => {
     if(!highlightRequest || highlightRequest.seq <= handledHighlightSeqRef.current) return;

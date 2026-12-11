@@ -106,7 +106,7 @@ import { ANALOG_LED_CURRENT_CURVE_OPTIONS } from '../simulation/analogLedSimulat
 
 const LOCAL_STORAGE_KEY = 'wled-wiring-component-editor-drafts-v1';
 // Margin around the component in the editor preview (see the fitView calls).
-const PREVIEW_FIT_PADDING = '8.3333%';
+const PREVIEW_FIT_PADDING = '8.3334%';
 
 const { TextArea } = Input;
 
@@ -4197,7 +4197,7 @@ const ComponentEditorContent = () => {
   useEffect(() => {
     if (!previewFlowRef.current || previewNodes.length === 0) return;
     window.requestAnimationFrame(() => {
-      // React Flow 13 reads plain numbers as pixels. The former ratio 0.2 left (1 - 1/1.2) / 2 = 8.3333 % on each side.
+      // React Flow 13 reads plain numbers as pixels. The former ratio 0.2 left (1 - 1/1.2) / 2 = 8.3333 % on each side (React Flow rounds down; 8.3334 % gives the same pixels as before for all sizes up to 6000 px).
       previewFlowRef.current?.fitView({padding: PREVIEW_FIT_PADDING, duration: 200});
     });
   }, [previewFitNonce, previewNodes.length]);
