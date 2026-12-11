@@ -196,7 +196,8 @@ export const ImportExportPage = () => {
       imageHeight,
       0.1,
       10,
-      0.02
+      // React Flow 13 reads plain numbers as pixels; 1 % equals the former ratio 0.02.
+      '1%'
     );
     return {element, viewport, imageWidth, imageHeight, exportNode};
   }
@@ -221,7 +222,7 @@ export const ImportExportPage = () => {
       for(let pass = 0; pass < 2; pass += 1) {
         const imageWidth = 1024;
         const imageHeight = imageWidth * (measuredBounds.height / measuredBounds.width);
-        const viewport = getViewportForBounds(measuredBounds, imageWidth, imageHeight, 0.1, 10, 0.02);
+        const viewport = getViewportForBounds(measuredBounds, imageWidth, imageHeight, 0.1, 10, '1%');
 
         exportNode.style.width = `${imageWidth}px`;
         exportNode.style.height = `${imageHeight}px`;

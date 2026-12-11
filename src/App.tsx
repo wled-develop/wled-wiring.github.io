@@ -62,8 +62,6 @@ import {
   type OnEdgesChange,
   type OnNodesChange,
   type OnConnectEnd,
-  applyEdgeChanges,
-  applyNodeChanges,
   BackgroundVariant,
   ConnectionLineType,
   ConnectionMode,
@@ -1112,7 +1110,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
 
   const onNodesChange: OnNodesChange = useCallback(
     (changes) => setNodes((nds1) => {
-      const nds = applyNodeChanges(changes, nds1);
+      const nds = changes.applyTo(nds1);
       //console.log(nds);
       SetTriggerState((value) => value + 1);
       return nds;
@@ -1122,7 +1120,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
 
   const onEdgesChange: OnEdgesChange = useCallback(
     (changes) => setEdges((edges) => {
-      const edg = applyEdgeChanges(changes, edges);
+      const edg = changes.applyTo(edges);
       //console.log(edg);
       return edg;
     }),
@@ -1367,6 +1365,10 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
         snapGrid={snapGrid}
         panOnDrag={panOnDrag}
         selectionOnDrag={!panOnDrag}
+        // React Flow 13 follows the system colour scheme; the app is light only.
+        forceColorMode="light"
+        // Selected wires stay at their drawing order, the wire jumps rely on it (EditableWire).
+        elevateEdgesOnSelect={false}
       >
         <Background 
         variant={BackgroundVariant.Dots}

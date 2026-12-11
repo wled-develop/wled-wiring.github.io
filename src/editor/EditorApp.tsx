@@ -109,7 +109,7 @@ const LOCAL_STORAGE_KEY = 'wled-wiring-component-editor-drafts-v1';
 const { TextArea } = Input;
 
 type PreviewFlowControls = {
-  fitView: (options?: {padding?: number; duration?: number}) => Promise<boolean>;
+  fitView: (options?: {padding?: `${number}%`; duration?: number}) => Promise<boolean>;
 };
 
 const HANDLE_TYPE_OPTIONS = ['source', 'target'].map((value) => ({value, label: value}));
@@ -4195,7 +4195,8 @@ const ComponentEditorContent = () => {
   useEffect(() => {
     if (!previewFlowRef.current || previewNodes.length === 0) return;
     window.requestAnimationFrame(() => {
-      previewFlowRef.current?.fitView({padding: 0.2, duration: 200});
+      // React Flow 13 reads plain numbers as pixels; 8 % equals the former ratio 0.2.
+      previewFlowRef.current?.fitView({padding: '8%', duration: 200});
     });
   }, [previewFitNonce, previewNodes.length]);
 
@@ -5069,9 +5070,10 @@ const ComponentEditorContent = () => {
                 nodeTypes={nodeTypes}
                 edgeTypes={edgeTypes}
                 fitView
+                forceColorMode="light"
                 onInit={(instance) => {
                   previewFlowRef.current = instance;
-                  instance.fitView({padding: 0.2});
+                  instance.fitView({padding: '8%'});
                 }}
                 nodesDraggable={false}
                 nodesConnectable={false}
