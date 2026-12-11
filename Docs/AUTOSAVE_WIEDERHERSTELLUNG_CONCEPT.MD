@@ -92,6 +92,7 @@ Nach einem Import kann die Baseline noch bis zur naechsten echten Benutzerintera
 6. Bei `Fortsetzen`:
    - Autosave wie Dateiimport parsen/normalisieren.
    - `nodes`, `edges`, `viewport` und `checkSettings` setzen.
+   - Bildausschnitt (gilt fuer jedes Laden: Autosave, Datei, Link, Beispiel; Entscheidung 2026-12-11): Der gespeicherte `viewport` bleibt, wenn das ganze Diagramm darin auf die aktuelle Zeichenflaeche passt. Sonst wird eingepasst wie mit dem Einpassen-Knopf (z. B. ein am Desktop gespeichertes Diagramm auf dem Handy). Die in der Datei gespeicherten Groessen (`measured`) werden beim Laden verworfen, weil sie veraltet sein koennen (andere Schriften, aeltere Bauteilversionen); React Flow vermisst die Bauteile neu. Geprueft wird einmal, sobald alle geladenen Bauteile im Zustand eine gemessene Groesse tragen (`src/utils/viewportFitRequestStore.ts`, Effekt in `App.tsx`). Das erste Bauteil auf einer leeren Flaeche wird ebenfalls eingepasst, ob gezogen oder ueber "Zum Diagramm hinzufuegen". Auf dem Handy begrenzt der Standard-Mindestzoom von React Flow (0,5) das Einpassen; grosse Diagramme passen dann nicht ganz (offen, Inhaber entscheidet).
    - Undo-/Redo-History leeren.
    - Komponenten-Template-Update-Dialog wie beim Dateiimport anbieten.
 7. Bei `Neues Diagramm starten`:

@@ -1,4 +1,5 @@
 
+import { useViewportFitRequestStore, withoutStoredMeasurements } from '../utils/viewportFitRequestStore';
 import { useReactFlow, getViewportForBounds, Rect, type Edge, type Node} from '@xyflow/react';
 import { Flex, Button, Divider, theme, Modal, Tooltip, message, Select, Input, Typography } from 'antd';
 import {CopyOutlined, SaveOutlined, FileAddOutlined, FolderOpenOutlined, DownloadOutlined, LinkOutlined} from '@ant-design/icons'
@@ -373,9 +374,12 @@ export const ImportExportPage = () => {
 
   const applyImportedFlow = (flow: ImportedFlow, fileName: string, fileHandle: WritableFileHandle | null) => {
     clearDiagramCheckResult();
-    reactFlow.setNodes(flow.nodes);
+    reactFlow.setNodes(withoutStoredMeasurements(flow.nodes));
     reactFlow.setEdges(flow.edges);
     reactFlow.setViewport(flow.viewport);
+    if(flow.nodes.length > 0) {
+      useViewportFitRequestStore.getState().requestViewportFit(flow.nodes.map((node) => node.id), 'if-not-visible');
+    }
     setDiagramCheckSettingsFromExport(flow.checkSettings);
     clearHistory();
     setDocumentFileName(sanitizeModelFileName(fileName));

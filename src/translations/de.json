@@ -1274,41 +1274,41 @@
     "simulation": {
       "title": "Stromfluss simulieren",
       "betaNoticeTitle": "Beta-Version",
-      "betaNoticeDescription": "Die Simulation ist noch in Entwicklung. Ergebnisse koennen helfen, die Verdrahtung einzuschaetzen, ersetzen aber keine Messung am echten Aufbau.",
+      "betaNoticeDescription": "Die Simulation ist noch in Entwicklung. Ergebnisse können helfen, die Verdrahtung einzuschätzen, ersetzen aber keine Messung am echten Aufbau.",
       "infoButton": "Was wird simuliert?",
       "infoModalTitle": "Was die Simulation berechnet",
-      "infoModalIntro": "Die Simulation schaetzt ab, wie sich Spannung und Strom in deinem aktuellen Diagramm verteilen.",
+      "infoModalIntro": "Die Simulation schätzt ab, wie sich Spannung und Strom in deinem aktuellen Diagramm verteilen.",
       "infoModalItems": {
         "power": "Sie nutzt Netzteile, DC/DC-Wandler und Verbraucher aus dem Diagramm.",
-        "wires": "Sie beruecksichtigt Laenge und Querschnitt von Leitungen, damit Spannungsabfaelle sichtbar werden.",
+        "wires": "Sie berücksichtigt Länge und Querschnitt von Leitungen, damit Spannungsabfälle sichtbar werden.",
         "leds": "Bei LED-Streifen werden Helligkeit, Farbmodus und Spannungsverlauf entlang des Streifens ausgewertet.",
-        "protection": "Sie meldet auffaellige Stellen wie zu hohe Stroeme, zu niedrige Spannung oder ueberlastete Sicherungen.",
-        "limits": "Sie simuliert eine Gleichstrom-Momentaufnahme, keine Datenprotokolle, Signalformen, Einschaltspitzen oder Waermeentwicklung."
+        "protection": "Sie meldet auffällige Stellen wie zu hohe Ströme, zu niedrige Spannung oder überlastete Sicherungen.",
+        "limits": "Sie simuliert eine Gleichstrom-Momentaufnahme, keine Datenprotokolle, Signalformen, Einschaltspitzen oder Wärmeentwicklung."
       },
       "infoModalCaution": {
         "label": "Achtung!",
-        "text": "Hier werden typische Komponenten simuliert. Insbesondere bei Netzteilen und LED-Streifen gibt es eine Vielzahl an Varianten, die sich in ihrem Verhalten deutlich unterscheiden. Ein realer Aufbau hat also immer mehr oder weniger andere Werte als die hier simulierten. Diese Simulation gibt dir aber einen guten Anhaltspunkt fuer deine Auslegung."
+        "text": "Hier werden typische Komponenten simuliert. Insbesondere bei Netzteilen und LED-Streifen gibt es eine Vielzahl an Varianten, die sich in ihrem Verhalten deutlich unterscheiden. Ein realer Aufbau hat also immer mehr oder weniger andere Werte als die hier simulierten. Diese Simulation gibt dir aber einen guten Anhaltspunkt für deine Auslegung."
       },
       "infoModalModelDetails": {
         "title": "Wie die Modelle vereinfacht werden",
         "leds": {
           "title": "LED-Streifen:",
-          "description": "Digitale LED-Streifen werden in kleine Abschnitte zerlegt. Fuer jeden Abschnitt schaetzt die Simulation den Strom aus Helligkeit, Farbmodus und der lokalen Spannung. Die Kupferbahnen im Streifen werden als Widerstaende modelliert, dadurch faellt die Spannung entlang des Streifens ab."
+          "description": "Digitale LED-Streifen werden in kleine Abschnitte zerlegt. Für jeden Abschnitt schätzt die Simulation den Strom aus Helligkeit, Farbmodus und der lokalen Spannung. Die Kupferbahnen im Streifen werden als Widerstände modelliert, dadurch fällt die Spannung entlang des Streifens ab."
         },
         "powerSources": {
           "title": "Spannungsquellen:",
-          "description": "Netzteile werden als geregelte Gleichspannungsquellen mit Strombegrenzung betrachtet. Bis zum Grenzstrom halten sie ihre Ausgangsspannung naeherungsweise konstant. Bei Ueberlast wird eine Spannungsabsenkung modelliert, statt ein reales Schutzverhalten jedes Netzteils exakt nachzubilden."
+          "description": "Netzteile werden als geregelte Gleichspannungsquellen mit Strombegrenzung betrachtet. Bis zum Grenzstrom halten sie ihre Ausgangsspannung näherungsweise konstant. Bei Überlast wird eine Spannungsabsenkung modelliert, statt ein reales Schutzverhalten jedes Netzteils exakt nachzubilden."
         },
         "dcdc": {
           "title": "DC/DC-Wandler:",
-          "description": "DC/DC-Wandler werden als Bauteile betrachtet, die aus einer Eingangsspannung eine geregelte Ausgangsspannung erzeugen. Dabei werden Ausgangsstromgrenzen und begrenzte Eingangsleistung beruecksichtigt. Wirkungsgrad, Temperaturverhalten und schnelles Regelverhalten sind vereinfacht."
+          "description": "DC/DC-Wandler werden als Bauteile betrachtet, die aus einer Eingangsspannung eine geregelte Ausgangsspannung erzeugen. Dabei werden Ausgangsstromgrenzen und begrenzte Eingangsleistung berücksichtigt. Wirkungsgrad, Temperaturverhalten und schnelles Regelverhalten sind vereinfacht."
         },
         "wires": {
           "title": "Leitungen:",
-          "description": "Leitungen werden als ohmsche Widerstaende berechnet. Je laenger die Leitung und je kleiner der Querschnitt, desto groesser ist der Widerstand. Aus Strom und Widerstand entsteht ein Spannungsabfall, der im Diagramm sichtbar gemacht wird."
+          "description": "Leitungen werden als ohmsche Widerstände berechnet. Je länger die Leitung und je kleiner der Querschnitt, desto größer ist der Widerstand. Aus Strom und Widerstand entsteht ein Spannungsabfall, der im Diagramm sichtbar gemacht wird."
         }
       },
-      "infoModalNote": "Nutze die Simulation als Plausibilitaetscheck fuer dein Design. Sicherheitskritische Aufbauten und fertige Installationen solltest du trotzdem messen und fachgerecht pruefen.",
+      "infoModalNote": "Nutze die Simulation als Plausibilitätscheck für dein Design. Sicherheitskritische Aufbauten und fertige Installationen solltest du trotzdem messen und fachgerecht prüfen.",
       "inDevelopmentTitle": "Simulationen sind noch in Entwicklung",
       "comingSoon": "Simulation der Stromverteilung wird später implementiert. Stay tuned!",
       "settings": "Einstellungen",
@@ -1326,21 +1326,21 @@
       "running": "Simulation wird ausgeführt...",
       "invalidated": "Simulationsergebnisse wurden entfernt, weil sich das Diagramm geändert hat.",
       "blockedTitle": "Simulation nicht gestartet",
-      "blockedDescription": "Fuehre zuerst eine aktuelle Diagrammpruefung ohne Fehler aus.",
+      "blockedDescription": "Führe zuerst eine aktuelle Diagrammprüfung ohne Fehler aus.",
       "diagramCheckDebugBypass": "Debug-Modus: Simulation startet ohne Diagramm-Check-Gating.",
-      "diagramCheckSettingsBypass": "Erweiterte Einstellung aktiv: Simulation startet auch bei Fehlern aus der Diagrammpruefung.",
+      "diagramCheckSettingsBypass": "Erweiterte Einstellung aktiv: Simulation startet auch bei Fehlern aus der Diagrammprüfung.",
       "diagramCheckGate": {
         "not-checked": {
-          "title": "Diagrammpruefung erforderlich",
-          "description": "Fuehre die Diagrammpruefung aus, bevor du die Simulation startest."
+          "title": "Diagrammprüfung erforderlich",
+          "description": "Führe die Diagrammprüfung aus, bevor du die Simulation startest."
         },
         "stale": {
-          "title": "Diagrammpruefung ist veraltet",
-          "description": "Das Diagramm wurde nach der letzten Pruefung geaendert. Fuehre die Diagrammpruefung erneut aus."
+          "title": "Diagrammprüfung ist veraltet",
+          "description": "Das Diagramm wurde nach der letzten Prüfung geändert. Führe die Diagrammprüfung erneut aus."
         },
         "has-errors": {
-          "title": "Diagrammpruefung hat {{count}} Fehler",
-          "description": "Behebe die Fehler aus der Diagrammpruefung, bevor du die Simulation startest. Warnungen blockieren die Simulation nicht."
+          "title": "Diagrammprüfung hat {{count}} Fehler",
+          "description": "Behebe die Fehler aus der Diagrammprüfung, bevor du die Simulation startest. Warnungen blockieren die Simulation nicht."
         }
       },
       "modelReadyTitle": "Simulationsmodell erstellt",
@@ -1357,9 +1357,9 @@
       "ledVoltagePlot": {
         "title": "LED-Streifen-Spannungsplot",
         "openButton": "LED-Spannungsplot anzeigen",
-        "closeButton": "Schliessen",
-        "modalTitle": "LED-Spannung ueber Laenge: {{component}}",
-        "xAxis": "Laenge entlang des Streifens (m)",
+        "closeButton": "Schließen",
+        "modalTitle": "LED-Spannung über Länge: {{component}}",
+        "xAxis": "Länge entlang des Streifens (m)",
         "yAxis": "VLED (V)",
         "ledCounts": "Logische LEDs: {{logical}}; physikalische LEDs: {{physical}}",
         "minVoltage": "Minimum {{voltage}} V bei {{distance}} m",
@@ -1372,26 +1372,26 @@
         },
         "dcdcInputPowerLimited": {
           "title": "DCDC-Eingangsleistung begrenzt",
-          "description": "Der DCDC-Ausgangsstrom {{current}} A ueberschreitet das dynamische Eingangsleistungslimit {{limit}} A. Die Ausgangsspannung wurde durch das DCDC-Eingangsleistungsmodell reduziert."
+          "description": "Der DCDC-Ausgangsstrom {{current}} A überschreitet das dynamische Eingangsleistungslimit {{limit}} A. Die Ausgangsspannung wurde durch das DCDC-Eingangsleistungsmodell reduziert."
         },
         "currentLimit": {
-          "title": "Stromlimit ueberschritten",
-          "description": "Der Quellenstrom {{current}} A ueberschreitet das Limit {{limit}} A. Die Ausgangsspannung wurde durch das Ueberlastmodell der Quelle reduziert."
+          "title": "Stromlimit überschritten",
+          "description": "Der Quellenstrom {{current}} A überschreitet das Limit {{limit}} A. Die Ausgangsspannung wurde durch das Überlastmodell der Quelle reduziert."
         },
         "currentLimitReduced": {
-          "description": "Die Quellenlast hat das Limit {{limit}} A vor der Spannungsreduktion ueberschritten. Der finale Strom nach der Spannungsreduktion ist {{current}} A."
+          "description": "Die Quellenlast hat das Limit {{limit}} A vor der Spannungsreduktion überschritten. Der finale Strom nach der Spannungsreduktion ist {{current}} A."
         },
         "currentLimitExtreme": {
-          "title": "Stromlimit zu stark ueberschritten",
-          "description": "Der Quellenstrom {{current}} A liegt ueber 150% des Limits {{limit}} A. Die Simulation wurde gestoppt."
+          "title": "Stromlimit zu stark überschritten",
+          "description": "Der Quellenstrom {{current}} A liegt über 150% des Limits {{limit}} A. Die Simulation wurde gestoppt."
         },
         "fuseCurrent": {
-          "title": "Sicherungsstrom ueberschritten",
-          "description": "Der Sicherungsstrom {{current}} A ueberschreitet den Nennstrom {{limit}} A."
+          "title": "Sicherungsstrom überschritten",
+          "description": "Der Sicherungsstrom {{current}} A überschreitet den Nennstrom {{limit}} A."
         },
         "analogLedPwmInfo": {
           "title": "Analoge LEDs bei voller Helligkeit simuliert",
-          "description": "Analoge LED-Streifen werden immer bei 100% Helligkeit (ON-Zustand) simuliert. Angezeigte Spannungen und Stroeme sind Spitzenwerte. Bei Helligkeit {{brightness}}% betraegt der PWM-Duty-Cycle {{dutyCycle}}%. Fuer Mittelwerte: I_avg = I_on × {{factor}}."
+          "description": "Analoge LED-Streifen werden immer bei 100% Helligkeit (ON-Zustand) simuliert. Angezeigte Spannungen und Ströme sind Spitzenwerte. Bei Helligkeit {{brightness}}% beträgt der PWM-Duty-Cycle {{dutyCycle}}%. Für Mittelwerte: I_avg = I_on × {{factor}}."
         },
         "pinVoltageLow": {
           "title": "Versorgungsspannung zu niedrig",
@@ -1399,33 +1399,33 @@
         },
         "pinVoltageHigh": {
           "title": "Versorgungsspannung zu hoch",
-          "description": "Die Versorgungsspannung ist {{voltage}} V und liegt ueber dem Maximum {{limit}} V."
+          "description": "Die Versorgungsspannung ist {{voltage}} V und liegt über dem Maximum {{limit}} V."
         },
         "pinCurrentLimit": {
-          "title": "Pin-Stromgrenze ueberschritten",
-          "description": "Der Pin-Strom {{current}} A ueberschreitet den Maximalwert {{limit}} A."
+          "title": "Pin-Stromgrenze überschritten",
+          "description": "Der Pin-Strom {{current}} A überschreitet den Maximalwert {{limit}} A."
         },
         "wireAmpacityExceeded": {
-          "title": "Leitungsstrom ueberschreitet Stromtragfaehigkeit",
-          "description": "Der simulierte Strom {{current}} A ueberschreitet die Stromtragfaehigkeit {{limit}} A fuer {{crosssection}} {{conductor}}. Fuer handelsuebliche Leitungstypen ist dieser Querschnitt zu gering. Verwende eine besonders temperatur- bzw. stromstabile Leitung oder vergroessere den Querschnitt."
+          "title": "Leitungsstrom überschreitet Stromtragfähigkeit",
+          "description": "Der simulierte Strom {{current}} A überschreitet die Stromtragfähigkeit {{limit}} A für {{crosssection}} {{conductor}}. Für handelsübliche Leitungstypen ist dieser Querschnitt zu gering. Verwende eine besonders temperatur- bzw. stromstabile Leitung oder vergrößere den Querschnitt."
         },
         "wireAmpacityFullLoadRequired": {
-          "title": "Volllast-Simulation fuer Leitungsstrom erforderlich",
-          "description": "Die Strombelastbarkeit der Leitungen kann nur nach einer Volllast-Simulation zuverlaessig bewertet werden.",
-          "descriptionRgb": "Die Strombelastbarkeit der Leitungen kann bei RGB-Streifen nur nach einer Simulation mit 100% Helligkeit und RGB-Weiss zuverlaessig bewertet werden. Separates + RGB-Weiss ist fuer reine RGB-Streifen gleichwertig und wird ebenfalls akzeptiert.",
-          "descriptionRgbw": "Die Strombelastbarkeit der Leitungen kann nur nach einer Volllast-Simulation mit 100% Helligkeit und Separates + RGB-Weiss zuverlaessig bewertet werden, weil im Diagramm RGBW-Streifen vorhanden sind."
+          "title": "Volllast-Simulation für Leitungsstrom erforderlich",
+          "description": "Die Strombelastbarkeit der Leitungen kann nur nach einer Volllast-Simulation zuverlässig bewertet werden.",
+          "descriptionRgb": "Die Strombelastbarkeit der Leitungen kann bei RGB-Streifen nur nach einer Simulation mit 100% Helligkeit und RGB-Weiß zuverlässig bewertet werden. Separates + RGB-Weiß ist für reine RGB-Streifen gleichwertig und wird ebenfalls akzeptiert.",
+          "descriptionRgbw": "Die Strombelastbarkeit der Leitungen kann nur nach einer Volllast-Simulation mit 100% Helligkeit und Separates + RGB-Weiß zuverlässig bewertet werden, weil im Diagramm RGBW-Streifen vorhanden sind."
         },
         "ledStripSupplyVoltageLow": {
           "title": "Versorgungsspannung am LED-Streifen zu niedrig",
-          "description": "VLED an einem angeschlossenen Versorgungspunkt des LED-Streifens ist {{voltage}} V und liegt unter dem Minimum {{limit}} V. Erhoehe die Netzteilspannung oder die verfuegbare Leistung, falls das Netzteil im Stromlimit arbeitet."
+          "description": "VLED an einem angeschlossenen Versorgungspunkt des LED-Streifens ist {{voltage}} V und liegt unter dem Minimum {{limit}} V. Erhöhe die Netzteilspannung oder die verfügbare Leistung, falls das Netzteil im Stromlimit arbeitet."
         },
         "ledStripVoltageDropHigh": {
-          "title": "Spannungsabfall ueber den LED-Streifen zu hoch",
-          "description": "Die angeschlossenen Versorgungspunkte sind im erlaubten Bereich, aber die niedrigste VLED ueber die Laenge des Streifens ist {{voltage}} V und liegt unter dem kritischen Kennlinienwert {{limit}} V. Dadurch kann die Farbwiedergabe deutlich verfaelscht werden. Fuege weitere Einspeisungen entlang des LED-Streifens hinzu."
+          "title": "Spannungsabfall über den LED-Streifen zu hoch",
+          "description": "Die angeschlossenen Versorgungspunkte sind im erlaubten Bereich, aber die niedrigste VLED über die Länge des Streifens ist {{voltage}} V und liegt unter dem kritischen Kennlinienwert {{limit}} V. Dadurch kann die Farbwiedergabe deutlich verfälscht werden. Füge weitere Einspeisungen entlang des LED-Streifens hinzu."
         },
         "ledStripVoltageDropWarning": {
-          "title": "Spannungsabfall ueber den LED-Streifen zu hoch",
-          "description": "Die angeschlossenen Versorgungspunkte sind im erlaubten Bereich, aber die niedrigste VLED ueber die Laenge des Streifens ist {{voltage}} V und liegt unter dem Warnwert {{limit}} V. Dadurch kann die Farbwiedergabe etwas verfaelscht werden. Fuege weitere Einspeisungen entlang des LED-Streifens hinzu."
+          "title": "Spannungsabfall über den LED-Streifen zu hoch",
+          "description": "Die angeschlossenen Versorgungspunkte sind im erlaubten Bereich, aber die niedrigste VLED über die Länge des Streifens ist {{voltage}} V und liegt unter dem Warnwert {{limit}} V. Dadurch kann die Farbwiedergabe etwas verfälscht werden. Füge weitere Einspeisungen entlang des LED-Streifens hinzu."
         },
         "ledStripVoltageLow": {
           "title": "LED-Streifen-Spannung zu niedrig",
@@ -1433,11 +1433,11 @@
         },
         "ledStripVoltageHigh": {
           "title": "LED-Streifen-Spannung zu hoch",
-          "description": "Die hoechste LED-Streifen-Spannung ist {{voltage}} V und liegt ueber dem Maximum {{limit}} V."
+          "description": "Die höchste LED-Streifen-Spannung ist {{voltage}} V und liegt über dem Maximum {{limit}} V."
         },
         "unpoweredSubnet": {
           "title": "Nicht versorgtes Teilnetz ignoriert",
-          "description": "Ein gueltiges Simulationsteilnetz ist von keiner Spannungsquelle erreichbar und wurde ignoriert."
+          "description": "Ein gültiges Simulationsteilnetz ist von keiner Spannungsquelle erreichbar und wurde ignoriert."
         },
         "missingSimdata": {
           "title": "Komponente hat kein Simulationsmodell",
@@ -1445,16 +1445,130 @@
         },
         "solverFailed": {
           "title": "Simulationssolver fehlgeschlagen",
-          "description": "Der Solver hat den Status {{status}} zurueckgegeben."
+          "description": "Der Solver hat den Status {{status}} zurückgegeben."
         },
         "solverNotConverged": {
           "title": "Simulationssolver konvergiert nicht",
-          "description": "Spannungsabhaengige LED-Stroeme sind innerhalb des Iterationslimits nicht konvergiert."
+          "description": "Spannungsabhängige LED-Ströme sind innerhalb des Iterationslimits nicht konvergiert."
         },
         "customComponentUsed": {
           "title": "Benutzerdefinierte Komponente verwendet",
-          "description": "Das Diagramm verwendet mindestens eine benutzerdefinierte Komponente. Das kann die Ergebnisse der Simulation verfaelschen, wenn die Komponente nicht korrekt oder nicht ausreichend vollstaendig definiert ist.",
-          "recommendation": "Verwenden Sie moeglichst eingebaute Komponenten."
+          "description": "Das Diagramm verwendet mindestens eine benutzerdefinierte Komponente. Das kann die Ergebnisse der Simulation verfälschen, wenn die Komponente nicht korrekt oder nicht ausreichend vollständig definiert ist.",
+          "recommendation": "Verwende möglichst eingebaute Komponenten."
+        },
+        "ledOptionsOutdated": {
+          "title": "LED-Simulationsoptionen müssen aktualisiert werden",
+          "description": "Diese LED-Komponente verwendet veraltete Simulationsparameter. Bitte aktualisiere die Komponente aus der aktuellen Komponentenvorlage."
+        },
+        "parameterUnresolved": {
+          "title": "Simulationsparameter konnte nicht ermittelt werden"
+        },
+        "ledGroupingInvalid": {
+          "title": "Ungültige LED-Gruppierung",
+          "description": "Die Simulation digitaler LEDs benötigt einen positiven Wert für physLedsPerLogicLed."
+        },
+        "ledDensityInvalid": {
+          "title": "Ungültige LED-Dichte",
+          "description": "Die Simulation digitaler LEDs benötigt einen positiven Wert für ledsPerMeter."
+        },
+        "terminalMissingPin": {
+          "title": "Simulationsanschluss verweist auf einen fehlenden Pin",
+          "description": "Der Elementanschluss {{terminal}} verweist auf den fehlenden Pin {{handle}}."
+        },
+        "portDuplicate": {
+          "title": "Doppelte Simulationsport-ID",
+          "description": "Die Simulationsport-ID {{port}} wird an dieser Komponente mehrfach verwendet."
+        },
+        "portMissingPin": {
+          "title": "Simulationsport verweist auf einen fehlenden Pin",
+          "description": "Der USB-Versorgungsport {{port}} verweist auf den fehlenden Pin {{handle}}."
+        },
+        "portTerminalsInvalid": {
+          "title": "Anschlüsse des Simulationsports sind ungültig",
+          "description": "Plus- und Minusanschluss eines USB-Versorgungsports müssen verschieden sein."
+        },
+        "voltageSourceConflict": {
+          "title": "Widersprüchliche Spannungsquellen",
+          "description": "Mehrere Spannungsquellen mit unterschiedlicher Spannung sind an dasselbe Versorgungs-/GND-System angeschlossen. Der Ausgleich parallel geschalteter Quellen wird nicht simuliert."
+        },
+        "ledSegmentationFailed": {
+          "title": "Aufteilung des LED-Streifens fehlgeschlagen",
+          "description": "Die Simulation digitaler LEDs benötigt Zahlenwerte für ledsPerMeter und physLedsPerLogicLed."
+        },
+        "ledSegmentLengthMissing": {
+          "title": "Länge eines LED-Streifenabschnitts fehlt",
+          "description": "Der LED-Abschnitt ab Index {{index}} braucht eine positive physische Länge."
+        },
+        "analogLedNoColors": {
+          "title": "Analoge LED hat keine Farbkanäle",
+          "description": "Die Simulation analoger LEDs benötigt mindestens einen Farbkanal-Anschluss."
+        },
+        "analogLedSegmentsPerMeterInvalid": {
+          "title": "Ungültige Segmente pro Meter",
+          "description": "Die Simulation analoger LEDs benötigt einen positiven Wert für segmentsPerMeter."
+        },
+        "analogLedLedsInSeriesInvalid": {
+          "title": "Ungültige Anzahl LEDs in Reihe",
+          "description": "Die Simulation analoger LEDs benötigt einen positiven Wert für ledsInSeriesPerSegmentAndColor."
+        },
+        "analogLedSegmentLengthMissing": {
+          "title": "Länge eines analogen LED-Abschnitts fehlt",
+          "description": "Der analoge LED-Abschnitt ab Index {{index}} braucht eine positive physische Länge."
+        },
+        "gndMultipleIslands": {
+          "title": "Mehrere getrennte GND-Netze",
+          "description": "Die Simulation braucht einen gemeinsamen GND-Bezug, es wurden aber {{count}} getrennte GND-Netze gefunden."
+        },
+        "wireMissingHandle": {
+          "title": "Leitungsende ist unvollständig",
+          "description": "Der Leitung fehlt der Start- oder Ziel-Pin."
+        },
+        "wireMissingNode": {
+          "title": "Leitungsende gehört nicht zum Simulationsmodell",
+          "description": "Die Leitung verweist auf einen Pin, der im Diagramm nicht gefunden wurde."
+        },
+        "wireMissingData": {
+          "title": "Leitungsdaten fehlen",
+          "description": "Für die Leitung fehlen Länge und Querschnitt."
+        },
+        "wireResistanceFailed": {
+          "title": "Leitungswiderstand konnte nicht berechnet werden"
+        },
+        "usbWireMissingNode": {
+          "title": "Ende der USB-Leitung gehört nicht zum Simulationsmodell",
+          "description": "Die USB-Versorgungsleitung verweist auf einen virtuellen Anschluss, der im Simulationsmodell nicht gefunden wurde."
+        },
+        "referenceNodeMissing": {
+          "title": "Kein Bezugspunkt für die Simulation gefunden",
+          "description": "Die Simulation braucht einen GND-Pin oder den Minusanschluss einer Spannungsquelle als 0-V-Bezug."
+        },
+        "usbCurrentPairMismatch": {
+          "title": "USB-Ströme passen nicht zusammen",
+          "description": "Die Ströme in VBUS und GND dieses USB-Kabels sind verschieden. Meist gibt es dann einen weiteren Rückleiter oder eine widersprüchliche USB-Modellierung."
+        },
+        "analogLedOptionsOutdated": {
+          "title": "Simulationsoptionen der analogen LED müssen aktualisiert werden",
+          "description": "Diese analoge LED-Komponente verwendet veraltete Simulationsparameter. Bitte aktualisiere die Komponente aus der aktuellen Komponentenvorlage."
+        },
+        "parameterMissingInput": {
+          "description": "Wert des Eingabefelds fehlt: {{field}}."
+        },
+        "parameterMissingSelect": {
+          "description": "Wert des Auswahlfelds fehlt: {{select}}."
+        },
+        "parameterNoTableValue": {
+          "description": "Kein Tabellenwert für die Auswahl {{value}}."
+        },
+        "parameterUnsupported": {
+          "description": "Nicht unterstützter Verweis auf einen Simulationsparameter."
+        },
+        "wireResistance": {
+          "missing_length": "Die Leitungslänge fehlt.",
+          "invalid_length": "Die Leitungslänge muss eine positive Zahl sein.",
+          "missing_crosssection": "Der Leitungsquerschnitt fehlt.",
+          "invalid_crosssection": "Der Leitungsquerschnitt muss eine positive Zahl sein.",
+          "unsupported_awg": "Nicht unterstützter AWG-Wert: {{value}}.",
+          "unsupported_crosssection_unit": "Nicht unterstützte Einheit des Leitungsquerschnitts: {{unit}}."
         }
       },
       "severity": {
@@ -1463,11 +1577,11 @@
         "info": "Hinweis"
       },
       "colorModes": {
-        "rgbWhite": "RGB-Weiss",
-        "separateWhite": "Separates Weiss",
-        "separateAndRgbWhite": "Separates + RGB-Weiss",
+        "rgbWhite": "RGB-Weiß",
+        "separateWhite": "Separates Weiß",
+        "separateAndRgbWhite": "Separates + RGB-Weiß",
         "red": "Rot",
-        "green": "Gruen",
+        "green": "Grün",
         "blue": "Blau"
       }
     },
