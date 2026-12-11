@@ -42,4 +42,9 @@ Stand: 2026-06-17
 - [x] Farbmodell fuer Handle-Randfarbe und Wire-Farbe klaeren: beliebige Farben auf Wire-Presets begrenzen.
 - [ ] Regression pruefen: neue lokale Komponente, lokale Vorlage bearbeiten, neue Instanz ziehen, platzierte Instanz bestaetigt aktualisieren, Draft invalid speichern, Draft loeschen, Export/Import, Checks, Simulation.
 
+
+## Review 2026-12-11: offene Punkte mit Inhaberentscheidung
+
+- [ ] Simulationsdaten fuer `AN_RGB_24V_120LPM` und `IRLZ44N` fehlen. Entscheidung Inhaber 2026-12-11: vorerst keine Daten. Beide stehen als bekannte Luecken in `tests/unit/catalogSimulation.test.ts`. Hinweis: `AN_RGB_24V_120LPM` hatte in 4517dcc einen Simulationsblock, der in b092bfd ("Correct analogue strips data; validated") wieder entfernt wurde; dieser fruehere Datensatz ist nicht validiert.
+- [x] Beispiel 1 (`test_examples/example1.json`): Masseleitung Netzteil -> DC/DC war mit 0,5 mm² zu duenn fuer die Strombegrenzung des Netzteils, 0,75 mm² zu dick fuer den GND-Pin des DC/DC. Umgesetzt 2026-12-11 (Entscheidung Inhaber): dicke Masse (0,75 mm²) bis zu einem Loetpunkt, duenner Abzweig (0,5 mm²) zum DC/DC; der Diagramm-Check meldet nichts mehr, Simulation unveraendert. Offen: dieselbe Aenderung im Beispiel-Store (`wled-development/wled-wiring-store`, `examples/example1.json`) braucht eine eigene Freigabe.
 - [ ] Einpassen auf dem Handy: Der Standard-Mindestzoom von React Flow (0,5) begrenzt das Einpassen (auch beim Einpassen-Knopf, schon vor dem Review so). Beispiel 1 bei 390x844: 9 von 22 Bauteilen bleiben ausserhalb. Ein kleinerer `minZoom` ist eine UX-Entscheidung des Inhabers.
