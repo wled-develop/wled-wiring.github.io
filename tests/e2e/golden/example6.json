@@ -10,7 +10,8 @@
        "x": 31,
        "y": -76
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -19,7 +20,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8271045219559354",
@@ -29,7 +31,8 @@
        "y": -187
       },
       "rotation": 0,
-      "nodeLength": 4
+      "nodeLength": 4,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -38,7 +41,8 @@
        "x": 467,
        "y": -85
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "0.2017881671428854",
@@ -47,7 +51,8 @@
        "x": 480,
        "y": 178
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_PWMBoard.jpg"
      },
      {
       "id": "0.6814221233791735",
@@ -57,7 +62,8 @@
        "y": -117
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.16168608595801381",
@@ -67,7 +73,8 @@
        "y": 151
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.3116875611478228",
@@ -83,7 +90,8 @@
         "startIndex": 0,
         "length": 5
        }
-      ]
+      ],
+      "image": "./AN_WHITE_24V_240LPM.jpg"
      }
     ],
     "edges": [
@@ -113,7 +121,9 @@
        "y": 50
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -142,7 +152,9 @@
        "y": 176
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -175,7 +187,9 @@
        "y": 166
       },
       "color": "#005ce6",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -195,7 +209,9 @@
        "y": -40
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -224,7 +240,9 @@
        "y": -19
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -253,7 +271,9 @@
        "y": -25
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -282,7 +302,9 @@
        "y": 245
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -311,7 +333,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -340,7 +364,9 @@
        "y": 311
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -377,7 +403,9 @@
        "y": 267
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -406,7 +434,9 @@
        "y": 250
       },
       "color": "black",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
@@ -435,7 +465,9 @@
        "y": 458
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      }
     ]
@@ -1075,7 +1107,8 @@
        "x": 31,
        "y": -76
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -1084,7 +1117,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8271045219559354",
@@ -1094,7 +1128,8 @@
        "y": -187
       },
       "rotation": 0,
-      "nodeLength": 4
+      "nodeLength": 4,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -1103,7 +1138,8 @@
        "x": 467,
        "y": -85
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "0.2017881671428854",
@@ -1112,7 +1148,8 @@
        "x": 531,
        "y": 217
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_PWMBoard.jpg"
      },
      {
       "id": "0.6814221233791735",
@@ -1122,7 +1159,8 @@
        "y": -117
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.16168608595801381",
@@ -1132,7 +1170,8 @@
        "y": 151
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.3116875611478228",
@@ -1148,7 +1187,8 @@
         "startIndex": 0,
         "length": 5
        }
-      ]
+      ],
+      "image": "./AN_WHITE_24V_240LPM.jpg"
      }
     ],
     "edges": [
@@ -1178,7 +1218,9 @@
        "y": 50
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1207,7 +1249,9 @@
        "y": 176
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1240,7 +1284,9 @@
        "y": 166
       },
       "color": "#005ce6",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1260,7 +1306,9 @@
        "y": -40
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1289,7 +1337,9 @@
        "y": -19
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1318,7 +1368,9 @@
        "y": -25
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1347,7 +1399,9 @@
        "y": 284
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1376,7 +1430,9 @@
        "y": 328
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1405,7 +1461,9 @@
        "y": 350
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1442,7 +1500,9 @@
        "y": 306
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1471,7 +1531,9 @@
        "y": 289
       },
       "color": "black",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
@@ -1500,7 +1562,9 @@
        "y": 458
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      }
     ]
@@ -1574,7 +1638,8 @@
        "x": 31,
        "y": -76
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -1583,7 +1648,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8271045219559354",
@@ -1593,7 +1659,8 @@
        "y": -187
       },
       "rotation": 0,
-      "nodeLength": 4
+      "nodeLength": 4,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -1602,7 +1669,8 @@
        "x": 467,
        "y": -85
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "0.2017881671428854",
@@ -1611,7 +1679,8 @@
        "x": 480,
        "y": 178
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_PWMBoard.jpg"
      },
      {
       "id": "0.6814221233791735",
@@ -1621,7 +1690,8 @@
        "y": -117
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.16168608595801381",
@@ -1631,7 +1701,8 @@
        "y": 151
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.3116875611478228",
@@ -1647,7 +1718,8 @@
         "startIndex": 0,
         "length": 5
        }
-      ]
+      ],
+      "image": "./AN_WHITE_24V_240LPM.jpg"
      }
     ],
     "edges": [
@@ -1677,7 +1749,9 @@
        "y": 50
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1706,7 +1780,9 @@
        "y": 176
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1739,7 +1815,9 @@
        "y": 166
       },
       "color": "#005ce6",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1759,7 +1837,9 @@
        "y": -40
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1788,7 +1868,9 @@
        "y": -19
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1817,7 +1899,9 @@
        "y": -25
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1846,7 +1930,9 @@
        "y": 245
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1875,7 +1961,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1904,7 +1992,9 @@
        "y": 311
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1941,7 +2031,9 @@
        "y": 267
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -1970,7 +2062,9 @@
        "y": 250
       },
       "color": "black",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
@@ -1999,7 +2093,9 @@
        "y": 458
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      }
     ]
@@ -2073,7 +2169,8 @@
        "x": 31,
        "y": -76
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -2082,7 +2179,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8271045219559354",
@@ -2092,7 +2190,8 @@
        "y": -187
       },
       "rotation": 0,
-      "nodeLength": 4
+      "nodeLength": 4,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -2101,7 +2200,8 @@
        "x": 467,
        "y": -85
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "0.2017881671428854",
@@ -2110,7 +2210,8 @@
        "x": 480,
        "y": 178
       },
-      "rotation": 90
+      "rotation": 90,
+      "image": "./MHC_PWMBoard.jpg"
      },
      {
       "id": "0.6814221233791735",
@@ -2120,7 +2221,8 @@
        "y": -117
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.16168608595801381",
@@ -2130,7 +2232,8 @@
        "y": 151
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.3116875611478228",
@@ -2146,7 +2249,8 @@
         "startIndex": 0,
         "length": 5
        }
-      ]
+      ],
+      "image": "./AN_WHITE_24V_240LPM.jpg"
      }
     ],
     "edges": [
@@ -2176,7 +2280,9 @@
        "y": 50
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2205,7 +2311,9 @@
        "y": 176
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2238,7 +2346,9 @@
        "y": 166
       },
       "color": "#005ce6",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2258,7 +2368,9 @@
        "y": -40
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2287,7 +2399,9 @@
        "y": -19
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2320,7 +2434,9 @@
        "y": -25
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2353,7 +2469,9 @@
        "y": 185
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2386,7 +2504,9 @@
        "y": 185
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2419,7 +2539,9 @@
        "y": 185
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2452,7 +2574,9 @@
        "y": 185
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -2485,7 +2609,9 @@
        "y": 507
       },
       "color": "black",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
@@ -2518,7 +2644,9 @@
        "y": 458
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      }
     ]
@@ -3158,7 +3286,8 @@
        "x": 31,
        "y": -76
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -3167,7 +3296,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8271045219559354",
@@ -3177,7 +3307,8 @@
        "y": -187
       },
       "rotation": 0,
-      "nodeLength": 4
+      "nodeLength": 4,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -3186,7 +3317,8 @@
        "x": 467,
        "y": -85
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "0.2017881671428854",
@@ -3195,7 +3327,8 @@
        "x": 480,
        "y": 178
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_PWMBoard.jpg"
      },
      {
       "id": "0.6814221233791735",
@@ -3205,7 +3338,8 @@
        "y": -117
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.16168608595801381",
@@ -3215,7 +3349,8 @@
        "y": 151
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.3116875611478228",
@@ -3231,7 +3366,8 @@
         "startIndex": 0,
         "length": 5
        }
-      ]
+      ],
+      "image": "./AN_WHITE_24V_240LPM.jpg"
      }
     ],
     "edges": [
@@ -3261,7 +3397,9 @@
        "y": 50
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3290,7 +3428,9 @@
        "y": 176
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3323,7 +3463,9 @@
        "y": 166
       },
       "color": "#005ce6",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3343,7 +3485,9 @@
        "y": -40
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3372,7 +3516,9 @@
        "y": -19
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3401,7 +3547,9 @@
        "y": -25
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3430,7 +3578,9 @@
        "y": 245
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3459,7 +3609,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3488,7 +3640,9 @@
        "y": 311
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3525,7 +3679,9 @@
        "y": 267
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -3554,7 +3710,9 @@
        "y": 250
       },
       "color": "black",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
@@ -3583,7 +3741,9 @@
        "y": 458
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      }
     ]
@@ -3648,503 +3808,7 @@
    }
   },
   "06-wire-selected": {
-   "diagram": {
-    "nodes": [
-     {
-      "id": "0.4352990362098714",
-      "technicalID": "PSU_HP",
-      "position": {
-       "x": 31,
-       "y": -76
-      },
-      "rotation": 0
-     },
-     {
-      "id": "0.28743076608672447",
-      "technicalID": "PLUG_LNPE",
-      "position": {
-       "x": 34,
-       "y": 145
-      },
-      "rotation": 0
-     },
-     {
-      "id": "0.8271045219559354",
-      "technicalID": "InfoNode",
-      "position": {
-       "x": 356,
-       "y": -187
-      },
-      "rotation": 0,
-      "nodeLength": 4
-     },
-     {
-      "id": "0.6480205569779123",
-      "technicalID": "MHC_V43",
-      "position": {
-       "x": 467,
-       "y": -85
-      },
-      "rotation": 0
-     },
-     {
-      "id": "0.2017881671428854",
-      "technicalID": "MHC_PWMBoard",
-      "position": {
-       "x": 480,
-       "y": 178
-      },
-      "rotation": 0
-     },
-     {
-      "id": "0.6814221233791735",
-      "technicalID": "InfoNode",
-      "position": {
-       "x": 527,
-       "y": -117
-      },
-      "rotation": 0,
-      "nodeLength": 3
-     },
-     {
-      "id": "0.16168608595801381",
-      "technicalID": "InfoNode",
-      "position": {
-       "x": 544,
-       "y": 151
-      },
-      "rotation": 0,
-      "nodeLength": 3
-     },
-     {
-      "id": "0.3116875611478228",
-      "technicalID": "AN_WHITE_24V_240LPM",
-      "position": {
-       "x": 63,
-       "y": 434
-      },
-      "rotation": 0,
-      "nodeLength": 14,
-      "physLengths": [
-       {
-        "startIndex": 0,
-        "length": 5
-       }
-      ]
-     }
-    ],
-    "edges": [
-     {
-      "id": "28",
-      "source": "0.28743076608672447",
-      "target": "0.4352990362098714",
-      "sourceHandle": "PE",
-      "targetHandle": "PE",
-      "zIndex": 28,
-      "edgePoints": [
-       {
-        "x": 377,
-        "y": 187
-       },
-       {
-        "x": 377,
-        "y": 50
-       }
-      ],
-      "startXY": {
-       "x": 157,
-       "y": 187
-      },
-      "endXY": {
-       "x": 330,
-       "y": 50
-      },
-      "color": "#ccff33",
-      "physCrosssection": 0.75,
-      "physLength": 0.1
-     },
-     {
-      "id": "29",
-      "source": "0.4352990362098714",
-      "target": "0.28743076608672447",
-      "sourceHandle": "N",
-      "targetHandle": "N",
-      "zIndex": 29,
-      "edgePoints": [
-       {
-        "x": 364,
-        "y": 65
-       },
-       {
-        "x": 364,
-        "y": 176
-       }
-      ],
-      "startXY": {
-       "x": 330,
-       "y": 65
-      },
-      "endXY": {
-       "x": 157,
-       "y": 176
-      },
-      "color": "#996600",
-      "physCrosssection": 0.75,
-      "physLength": 0.1
-     },
-     {
-      "id": "30",
-      "source": "0.4352990362098714",
-      "target": "0.28743076608672447",
-      "sourceHandle": "L",
-      "targetHandle": "L",
-      "zIndex": 30,
-      "edgePoints": [
-       {
-        "x": 352,
-        "y": 80
-       },
-       {
-        "x": 352,
-        "y": 165
-       },
-       {
-        "x": 157,
-        "y": 165
-       }
-      ],
-      "startXY": {
-       "x": 330,
-       "y": 80
-      },
-      "endXY": {
-       "x": 157,
-       "y": 166
-      },
-      "color": "#005ce6",
-      "physCrosssection": 0.75,
-      "physLength": 0.1
-     },
-     {
-      "id": "31",
-      "source": "0.4352990362098714",
-      "target": "0.6480205569779123",
-      "sourceHandle": "Vout1",
-      "targetHandle": "VIN",
-      "zIndex": 31,
-      "edgePoints": [],
-      "startXY": {
-       "x": 329,
-       "y": -40
-      },
-      "endXY": {
-       "x": 471,
-       "y": -40
-      },
-      "color": "red",
-      "physCrosssection": 1.5,
-      "physLength": 0.1
-     },
-     {
-      "id": "32",
-      "source": "0.4352990362098714",
-      "target": "0.6480205569779123",
-      "sourceHandle": "GND1",
-      "targetHandle": "GND1",
-      "zIndex": 32,
-      "edgePoints": [
-       {
-        "x": 355,
-        "y": 5
-       },
-       {
-        "x": 355,
-        "y": -19
-       }
-      ],
-      "startXY": {
-       "x": 329,
-       "y": 5
-      },
-      "endXY": {
-       "x": 471,
-       "y": -19
-      },
-      "color": "black",
-      "physCrosssection": 1.5,
-      "physLength": 0.1
-     },
-     {
-      "id": "33",
-      "source": "0.2017881671428854",
-      "target": "0.4352990362098714",
-      "sourceHandle": "VIN",
-      "targetHandle": "Vout2",
-      "zIndex": 33,
-      "edgePoints": [
-       {
-        "x": 414,
-        "y": 223
-       },
-       {
-        "x": 414,
-        "y": -25
-       }
-      ],
-      "startXY": {
-       "x": 487,
-       "y": 223
-      },
-      "endXY": {
-       "x": 329,
-       "y": -25
-      },
-      "color": "red",
-      "physCrosssection": 1.5,
-      "physLength": 0.1
-     },
-     {
-      "id": "34",
-      "source": "0.4352990362098714",
-      "target": "0.2017881671428854",
-      "sourceHandle": "GND2",
-      "targetHandle": "GND",
-      "zIndex": 34,
-      "edgePoints": [
-       {
-        "x": 395,
-        "y": 20
-       },
-       {
-        "x": 395,
-        "y": 245
-       }
-      ],
-      "startXY": {
-       "x": 329,
-       "y": 20
-      },
-      "endXY": {
-       "x": 487,
-       "y": 245
-      },
-      "color": "black",
-      "physCrosssection": 1.5,
-      "physLength": 0.1
-     },
-     {
-      "id": "35",
-      "source": "0.6480205569779123",
-      "target": "0.2017881671428854",
-      "sourceHandle": "CLK2",
-      "targetHandle": "PWMIN2",
-      "zIndex": 35,
-      "edgePoints": [
-       {
-        "x": 439,
-        "y": 69
-       },
-       {
-        "x": 439,
-        "y": 289
-       }
-      ],
-      "startXY": {
-       "x": 471,
-       "y": 69
-      },
-      "endXY": {
-       "x": 487,
-       "y": 289
-      },
-      "color": "green",
-      "physCrosssection": 0.75,
-      "physLength": 0.1
-     },
-     {
-      "id": "36",
-      "source": "0.6480205569779123",
-      "target": "0.2017881671428854",
-      "sourceHandle": "DAT2",
-      "targetHandle": "PWMIN3",
-      "zIndex": 36,
-      "edgePoints": [
-       {
-        "x": 427,
-        "y": 48
-       },
-       {
-        "x": 427,
-        "y": 311
-       }
-      ],
-      "startXY": {
-       "x": 471,
-       "y": 48
-      },
-      "endXY": {
-       "x": 487,
-       "y": 311
-      },
-      "color": "green",
-      "physCrosssection": 0.75,
-      "physLength": 0.1
-     },
-     {
-      "id": "37",
-      "source": "0.6480205569779123",
-      "target": "0.2017881671428854",
-      "sourceHandle": "CLK",
-      "targetHandle": "PWMIN1",
-      "zIndex": 37,
-      "edgePoints": [
-       {
-        "x": 811,
-        "y": 26
-       },
-       {
-        "x": 811,
-        "y": 155
-       },
-       {
-        "x": 465,
-        "y": 155
-       },
-       {
-        "x": 465,
-        "y": 267
-       }
-      ],
-      "startXY": {
-       "x": 794,
-       "y": 26
-      },
-      "endXY": {
-       "x": 487,
-       "y": 267
-      },
-      "color": "green",
-      "physCrosssection": 0.75,
-      "physLength": 0.1
-     },
-     {
-      "id": "38",
-      "source": "0.3116875611478228",
-      "target": "0.2017881671428854",
-      "sourceHandle": "W_end",
-      "targetHandle": "PWMOUT1",
-      "zIndex": 38,
-      "edgePoints": [
-       {
-        "x": 955,
-        "y": 440
-       },
-       {
-        "x": 955,
-        "y": 250
-       }
-      ],
-      "startXY": {
-       "x": 930,
-       "y": 440
-      },
-      "endXY": {
-       "x": 809,
-       "y": 250
-      },
-      "color": "black",
-      "physCrosssection": 0.75,
-      "physLength": 0.4
-     },
-     {
-      "id": "39",
-      "source": "0.2017881671428854",
-      "target": "0.3116875611478228",
-      "sourceHandle": "VOUT",
-      "targetHandle": "24V_end",
-      "zIndex": 39,
-      "edgePoints": [
-       {
-        "x": 963,
-        "y": 228
-       },
-       {
-        "x": 963,
-        "y": 458
-       }
-      ],
-      "startXY": {
-       "x": 809,
-       "y": 228
-      },
-      "endXY": {
-       "x": 930,
-       "y": 458
-      },
-      "color": "red",
-      "physCrosssection": 0.75,
-      "physLength": 0.4
-     }
-    ]
-   },
-   "edges": {
-    "28": "M157 187 L377 187 | M377 187 L377 50 | M377 50 L330 50",
-    "29": "M330 65 L364 65 | M364 65 L364 176 | M364 176 L157 176",
-    "30": "M330 80 L352 80 | M352 80 L352 165 | M352 165 L157 165 | M157 165 L157 166",
-    "31": "M329 -40 L471 -40",
-    "32": "M329 5 L355 5 | M355 5 L355 -19 | M355 -19 L471 -19",
-    "33": "M487 223 L414 223 | M414 223 L414 -25 | M414 -25 L329 -25",
-    "34": "M329 20 L395 20 | M395 20 L395 245 | M395 245 L487 245",
-    "35": "M471 69 L439 69 | M439 69 L439 216.65 A 6.35 6.35 0 0 0 439 229.35 L439 238.65 A 6.35 6.35 0 0 0 439 251.35 L439 289 | M439 289 L487 289",
-    "36": "M471 48 L427 48 | M427 48 L427 216.65 A 6.35 6.35 0 0 0 427 229.35 L427 238.65 A 6.35 6.35 0 0 0 427 251.35 L427 311 | M427 311 L487 311",
-    "37": "M794 26 L811 26 | M811 26 L811 155 | M811 155 L465 155 | M465 155 L465 216.65 A 6.35 6.35 0 0 0 465 229.35 L465 238.65 A 6.35 6.35 0 0 0 465 251.35 L465 267 | M465 267 L487 267",
-    "38": "M930 440 L955 440 | M955 440 L955 250 | M955 250 L809 250",
-    "39": "M809 228 L963 228 | M963 228 L963 458 | M963 458 L930 458"
-   },
-   "nodes": {
-    "0.4352990362098714": {
-     "x": 31,
-     "y": -76,
-     "w": 304,
-     "h": 184
-    },
-    "0.28743076608672447": {
-     "x": 34,
-     "y": 145,
-     "w": 124,
-     "h": 64
-    },
-    "0.8271045219559354": {
-     "x": 356,
-     "y": -187
-    },
-    "0.6480205569779123": {
-     "x": 467,
-     "y": -85,
-     "w": 336,
-     "h": 202
-    },
-    "0.2017881671428854": {
-     "x": 480,
-     "y": 178,
-     "w": 336,
-     "h": 202
-    },
-    "0.6814221233791735": {
-     "x": 527,
-     "y": -117
-    },
-    "0.16168608595801381": {
-     "x": 544,
-     "y": 151
-    },
-    "0.3116875611478228": {
-     "x": 63,
-     "y": 434,
-     "w": 872,
-     "h": 29
-    }
-   }
+   "sameAs": "05-undo-rotate"
   },
   "07-wire-deleted": {
    "diagram": {
@@ -4156,7 +3820,8 @@
        "x": 31,
        "y": -76
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -4165,7 +3830,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8271045219559354",
@@ -4175,7 +3841,8 @@
        "y": -187
       },
       "rotation": 0,
-      "nodeLength": 4
+      "nodeLength": 4,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -4184,7 +3851,8 @@
        "x": 467,
        "y": -85
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "0.2017881671428854",
@@ -4193,7 +3861,8 @@
        "x": 480,
        "y": 178
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_PWMBoard.jpg"
      },
      {
       "id": "0.6814221233791735",
@@ -4203,7 +3872,8 @@
        "y": -117
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.16168608595801381",
@@ -4213,7 +3883,8 @@
        "y": 151
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.3116875611478228",
@@ -4229,7 +3900,8 @@
         "startIndex": 0,
         "length": 5
        }
-      ]
+      ],
+      "image": "./AN_WHITE_24V_240LPM.jpg"
      }
     ],
     "edges": [
@@ -4259,7 +3931,9 @@
        "y": 176
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4292,7 +3966,9 @@
        "y": 166
       },
       "color": "#005ce6",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4312,7 +3988,9 @@
        "y": -40
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4341,7 +4019,9 @@
        "y": -19
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4370,7 +4050,9 @@
        "y": -25
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4399,7 +4081,9 @@
        "y": 245
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4428,7 +4112,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4457,7 +4143,9 @@
        "y": 311
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4494,7 +4182,9 @@
        "y": 267
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4523,7 +4213,9 @@
        "y": 250
       },
       "color": "black",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
@@ -4552,7 +4244,9 @@
        "y": 458
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      }
     ]
@@ -4625,7 +4319,8 @@
        "x": 31,
        "y": -76
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -4634,7 +4329,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8271045219559354",
@@ -4644,7 +4340,8 @@
        "y": -187
       },
       "rotation": 0,
-      "nodeLength": 4
+      "nodeLength": 4,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -4653,7 +4350,8 @@
        "x": 467,
        "y": -85
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "0.2017881671428854",
@@ -4662,7 +4360,8 @@
        "x": 480,
        "y": 178
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_PWMBoard.jpg"
      },
      {
       "id": "0.6814221233791735",
@@ -4672,7 +4371,8 @@
        "y": -117
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.16168608595801381",
@@ -4682,7 +4382,8 @@
        "y": 151
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.3116875611478228",
@@ -4698,7 +4399,8 @@
         "startIndex": 0,
         "length": 5
        }
-      ]
+      ],
+      "image": "./AN_WHITE_24V_240LPM.jpg"
      }
     ],
     "edges": [
@@ -4728,7 +4430,9 @@
        "y": 50
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4757,7 +4461,9 @@
        "y": 176
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4790,7 +4496,9 @@
        "y": 166
       },
       "color": "#005ce6",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4810,7 +4518,9 @@
        "y": -40
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4839,7 +4549,9 @@
        "y": -19
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4868,7 +4580,9 @@
        "y": -25
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4897,7 +4611,9 @@
        "y": 245
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4926,7 +4642,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4955,7 +4673,9 @@
        "y": 311
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -4992,7 +4712,9 @@
        "y": 267
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5021,7 +4743,9 @@
        "y": 250
       },
       "color": "black",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
@@ -5050,7 +4774,9 @@
        "y": 458
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      }
     ]
@@ -5124,7 +4850,8 @@
        "x": 31,
        "y": -76
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -5133,7 +4860,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8271045219559354",
@@ -5143,7 +4871,8 @@
        "y": -187
       },
       "rotation": 0,
-      "nodeLength": 4
+      "nodeLength": 4,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -5152,7 +4881,8 @@
        "x": 467,
        "y": -85
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "0.2017881671428854",
@@ -5161,7 +4891,8 @@
        "x": 480,
        "y": 178
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_PWMBoard.jpg"
      },
      {
       "id": "0.6814221233791735",
@@ -5171,7 +4902,8 @@
        "y": -117
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.16168608595801381",
@@ -5181,7 +4913,8 @@
        "y": 151
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.3116875611478228",
@@ -5197,7 +4930,8 @@
         "startIndex": 0,
         "length": 5
        }
-      ]
+      ],
+      "image": "./AN_WHITE_24V_240LPM.jpg"
      }
     ],
     "edges": [
@@ -5227,7 +4961,9 @@
        "y": 50
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5256,7 +4992,9 @@
        "y": 176
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5289,7 +5027,9 @@
        "y": 166
       },
       "color": "#005ce6",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5309,7 +5049,9 @@
        "y": -40
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5338,7 +5080,9 @@
        "y": -19
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5367,7 +5111,9 @@
        "y": -25
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5396,7 +5142,9 @@
        "y": 245
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5425,7 +5173,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5454,7 +5204,9 @@
        "y": 311
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5491,7 +5243,9 @@
        "y": 267
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5520,7 +5274,9 @@
        "y": 250
       },
       "color": "black",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
@@ -5549,36 +5305,44 @@
        "y": 458
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
-      "id": "40",
-      "source": "0.2017881671428854",
+      "id": "new-wire-0",
+      "source": "0.4352990362098714",
       "target": "0.6480205569779123",
-      "sourceHandle": "PWMOUT2",
-      "targetHandle": "VOUT",
+      "sourceHandle": "GND3",
+      "targetHandle": "VIN_2",
       "zIndex": 40,
       "edgePoints": [
        {
-        "x": 822,
-        "y": 271
+        "x": 385,
+        "y": 35
        },
        {
-        "x": 822,
-        "y": -40
+        "x": 385,
+        "y": 123
+       },
+       {
+        "x": 608,
+        "y": 123
        }
       ],
       "startXY": {
-       "x": 809,
-       "y": 271
+       "x": 329,
+       "y": 35
       },
       "endXY": {
-       "x": 794,
-       "y": -40
+       "x": 608,
+       "y": 99
       },
       "color": "black",
+      "width": 3,
       "physCrosssection": 0.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -5596,7 +5360,7 @@
     "37": "M794 26 L811 26 | M811 26 L811 155 | M811 155 L465 155 | M465 155 L465 216.65 A 6.35 6.35 0 0 0 465 229.35 L465 238.65 A 6.35 6.35 0 0 0 465 251.35 L465 267 | M465 267 L487 267",
     "38": "M930 440 L955 440 | M955 440 L955 250 | M955 250 L809 250",
     "39": "M809 228 L963 228 | M963 228 L963 458 | M963 458 L930 458",
-    "40": "M822 255.25 A 5.25 5.25 0 0 0 822 244.75 | M809 271 L822 271 | M822 271 L822 255.25 A 5.25 5.25 0 0 0 822 244.75 L822 234.35 A 6.3500000000000005 6.3500000000000005 0 0 0 822 221.65 L822 -40 | M822 -40 L794 -40"
+    "new-wire-0": "M388.1 123 A 6.9 6.9 0 0 0 401.9 123 | M329 35 L385 35 | M385 35 L385 123 | M385 123 L388.1 123 A 6.9 6.9 0 0 0 401.9 123 L407.1 123 Q 425.675 132.9 444.25 123 L608 123 | M608 123 L608 99"
    },
    "nodes": {
     "0.4352990362098714": {
@@ -5653,7 +5417,8 @@
        "x": 31,
        "y": -76
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -5662,7 +5427,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8271045219559354",
@@ -5672,7 +5438,8 @@
        "y": -187
       },
       "rotation": 0,
-      "nodeLength": 4
+      "nodeLength": 4,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -5681,7 +5448,8 @@
        "x": 467,
        "y": -85
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "0.2017881671428854",
@@ -5690,7 +5458,8 @@
        "x": 480,
        "y": 178
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_PWMBoard.jpg"
      },
      {
       "id": "0.6814221233791735",
@@ -5700,7 +5469,8 @@
        "y": -117
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.16168608595801381",
@@ -5710,7 +5480,8 @@
        "y": 151
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.3116875611478228",
@@ -5726,7 +5497,8 @@
         "startIndex": 0,
         "length": 5
        }
-      ]
+      ],
+      "image": "./AN_WHITE_24V_240LPM.jpg"
      },
      {
       "id": "new-0",
@@ -5735,7 +5507,8 @@
        "x": 256.550573494151,
        "y": 177
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./SolderJoint.svg"
      }
     ],
     "edges": [
@@ -5756,7 +5529,9 @@
        "y": 187
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5785,7 +5560,9 @@
        "y": 176
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5818,7 +5595,9 @@
        "y": 166
       },
       "color": "#005ce6",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5838,7 +5617,9 @@
        "y": -40
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5867,7 +5648,9 @@
        "y": -19
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5896,7 +5679,9 @@
        "y": -25
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5925,7 +5710,9 @@
        "y": 245
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5954,7 +5741,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -5983,7 +5772,9 @@
        "y": 311
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6020,7 +5811,9 @@
        "y": 267
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6049,7 +5842,9 @@
        "y": 250
       },
       "color": "black",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
@@ -6078,40 +5873,48 @@
        "y": 458
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
-      "id": "40",
-      "source": "0.2017881671428854",
+      "id": "new-wire-0",
+      "source": "0.4352990362098714",
       "target": "0.6480205569779123",
-      "sourceHandle": "PWMOUT2",
-      "targetHandle": "VOUT",
+      "sourceHandle": "GND3",
+      "targetHandle": "VIN_2",
       "zIndex": 40,
       "edgePoints": [
        {
-        "x": 822,
-        "y": 271
+        "x": 385,
+        "y": 35
        },
        {
-        "x": 822,
-        "y": -40
+        "x": 385,
+        "y": 123
+       },
+       {
+        "x": 608,
+        "y": 123
        }
       ],
       "startXY": {
-       "x": 809,
-       "y": 271
+       "x": 329,
+       "y": 35
       },
       "endXY": {
-       "x": 794,
-       "y": -40
+       "x": 608,
+       "y": 99
       },
       "color": "black",
+      "width": 3,
       "physCrosssection": 0.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
-      "id": "41",
+      "id": "new-wire-1",
       "source": "new-0",
       "target": "0.4352990362098714",
       "sourceHandle": "hid1",
@@ -6136,40 +5939,40 @@
        "y": 50
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
-      "id": "42",
-      "source": "0.2017881671428854",
+      "id": "new-wire-2",
+      "source": "0.4352990362098714",
       "target": "new-0",
-      "sourceHandle": "PWMOUT3",
+      "sourceHandle": "Vout3",
       "targetHandle": "hid1",
       "zIndex": 42,
       "edgePoints": [
        {
-        "x": 830,
-        "y": 293
+        "x": 403,
+        "y": -10
        },
        {
-        "x": 830,
-        "y": 146
-       },
-       {
-        "x": 266.550573494151,
-        "y": 146
+        "x": 403,
+        "y": 187
        }
       ],
       "startXY": {
-       "x": 809,
-       "y": 293
+       "x": 329,
+       "y": -10
       },
       "endXY": {
        "x": 267,
        "y": 187
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -6187,9 +5990,9 @@
     "37": "M794 26 L811 26 | M811 26 L811 155 | M811 155 L465 155 | M465 155 L465 216.65 A 6.35 6.35 0 0 0 465 229.35 L465 238.65 A 6.35 6.35 0 0 0 465 251.35 L465 267 | M465 267 L487 267",
     "38": "M930 440 L955 440 | M955 440 L955 250 | M955 250 L809 250",
     "39": "M809 228 L963 228 | M963 228 L963 458 | M963 458 L930 458",
-    "40": "M822 255.25 A 5.25 5.25 0 0 0 822 244.75 | M809 271 L822 271 | M822 271 L822 255.25 A 5.25 5.25 0 0 0 822 244.75 L822 234.35 A 6.3500000000000005 6.3500000000000005 0 0 0 822 221.65 L822 -40 | M822 -40 L794 -40",
-    "41": "M267 187 L377 187 | M377 187 L377 50 | M377 50 L330 50",
-    "42": "M382.8 146 Q 364.5 137.2 346.2 146 | M809 293 L830 293 | M830 293 L830 255.25 A 5.25 5.25 0 0 0 830 244.75 L830 234.35 A 6.3500000000000005 6.3500000000000005 0 0 0 830 221.65 L830 146 | M830 146 L827.8 146 Q 816.775 138.7 805.75 146 L444.25 146 Q 425.675 136.1 407.1 146 L401.9 146 A 6.9 6.9 0 0 0 388.1 146 L382.8 146 Q 364.5 137.2 346.2 146 L266.550573494151 146 | M266.550573494151 146 L266.6952697777949 159.2002620054494 Q 259.5194727531966 170.5800256411194 266.9429969018242 181.79975703526136 L267 187"
+    "new-wire-0": "M388.1 123 A 6.9 6.9 0 0 0 401.9 123 | M329 35 L385 35 | M385 35 L385 123 | M385 123 L388.1 123 A 6.9 6.9 0 0 0 401.9 123 L407.1 123 Q 425.675 132.9 444.25 123 L608 123 | M608 123 L608 99",
+    "new-wire-1": "M267 187 L377 187 | M377 187 L377 50 | M377 50 L330 50",
+    "new-wire-2": "M329 -10 L348.1 -10 A 6.9 6.9 0 0 0 361.9 -10 L403 -10 | M403 -10 L403 117.2 A 5.800000000000001 5.800000000000001 0 0 0 403 128.8 L403 187 | M403 187 L401.9 187 A 6.9 6.9 0 0 0 388.1 187 L267 187"
    },
    "nodes": {
     "0.4352990362098714": {
@@ -6252,7 +6055,8 @@
        "x": 31,
        "y": -76
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./PSU_HP.jpg"
      },
      {
       "id": "0.28743076608672447",
@@ -6261,7 +6065,8 @@
        "x": 34,
        "y": 145
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./Plug_LNPE.jpg"
      },
      {
       "id": "0.8271045219559354",
@@ -6271,7 +6076,8 @@
        "y": -187
       },
       "rotation": 0,
-      "nodeLength": 4
+      "nodeLength": 4,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.6480205569779123",
@@ -6280,7 +6086,8 @@
        "x": 467,
        "y": -85
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_V43.png"
      },
      {
       "id": "0.2017881671428854",
@@ -6289,7 +6096,8 @@
        "x": 480,
        "y": 178
       },
-      "rotation": 0
+      "rotation": 0,
+      "image": "./MHC_PWMBoard.jpg"
      },
      {
       "id": "0.6814221233791735",
@@ -6299,7 +6107,8 @@
        "y": -117
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.16168608595801381",
@@ -6309,7 +6118,8 @@
        "y": 151
       },
       "rotation": 0,
-      "nodeLength": 3
+      "nodeLength": 3,
+      "image": "./Info.jpg"
      },
      {
       "id": "0.3116875611478228",
@@ -6325,7 +6135,8 @@
         "startIndex": 0,
         "length": 5
        }
-      ]
+      ],
+      "image": "./AN_WHITE_24V_240LPM.jpg"
      }
     ],
     "edges": [
@@ -6355,7 +6166,9 @@
        "y": 50
       },
       "color": "#ccff33",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6384,7 +6197,9 @@
        "y": 176
       },
       "color": "#996600",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6417,7 +6232,9 @@
        "y": 166
       },
       "color": "#005ce6",
+      "width": 3,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6437,7 +6254,9 @@
        "y": -40
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6466,7 +6285,9 @@
        "y": -19
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6495,7 +6316,9 @@
        "y": -25
       },
       "color": "red",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6524,7 +6347,9 @@
        "y": 245
       },
       "color": "black",
+      "width": 5,
       "physCrosssection": 1.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6553,7 +6378,9 @@
        "y": 289
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6582,7 +6409,9 @@
        "y": 311
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6619,7 +6448,9 @@
        "y": 267
       },
       "color": "green",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      },
      {
@@ -6648,7 +6479,9 @@
        "y": 250
       },
       "color": "black",
+      "width": 2,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
@@ -6677,36 +6510,44 @@
        "y": 458
       },
       "color": "red",
+      "width": 4,
       "physCrosssection": 0.75,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.4
      },
      {
-      "id": "40",
-      "source": "0.2017881671428854",
+      "id": "new-wire-0",
+      "source": "0.4352990362098714",
       "target": "0.6480205569779123",
-      "sourceHandle": "PWMOUT2",
-      "targetHandle": "VOUT",
+      "sourceHandle": "GND3",
+      "targetHandle": "VIN_2",
       "zIndex": 40,
       "edgePoints": [
        {
-        "x": 822,
-        "y": 271
+        "x": 385,
+        "y": 35
        },
        {
-        "x": 822,
-        "y": -40
+        "x": 385,
+        "y": 123
+       },
+       {
+        "x": 608,
+        "y": 123
        }
       ],
       "startXY": {
-       "x": 809,
-       "y": 271
+       "x": 329,
+       "y": 35
       },
       "endXY": {
-       "x": 794,
-       "y": -40
+       "x": 608,
+       "y": 99
       },
       "color": "black",
+      "width": 3,
       "physCrosssection": 0.5,
+      "physCrosssectionUnit": "mm2",
       "physLength": 0.1
      }
     ]
@@ -6724,7 +6565,7 @@
     "37": "M794 26 L811 26 | M811 26 L811 155 | M811 155 L465 155 | M465 155 L465 216.65 A 6.35 6.35 0 0 0 465 229.35 L465 238.65 A 6.35 6.35 0 0 0 465 251.35 L465 267 | M465 267 L487 267",
     "38": "M930 440 L955 440 | M955 440 L955 250 | M955 250 L809 250",
     "39": "M809 228 L963 228 | M963 228 L963 458 | M963 458 L930 458",
-    "40": "M822 255.25 A 5.25 5.25 0 0 0 822 244.75 | M809 271 L822 271 | M822 271 L822 255.25 A 5.25 5.25 0 0 0 822 244.75 L822 234.35 A 6.3500000000000005 6.3500000000000005 0 0 0 822 221.65 L822 -40 | M822 -40 L794 -40"
+    "new-wire-0": "M388.1 123 A 6.9 6.9 0 0 0 401.9 123 | M329 35 L385 35 | M385 35 L385 123 | M385 123 L388.1 123 A 6.9 6.9 0 0 0 401.9 123 L407.1 123 Q 425.675 132.9 444.25 123 L608 123 | M608 123 L608 99"
    },
    "nodes": {
     "0.4352990362098714": {
