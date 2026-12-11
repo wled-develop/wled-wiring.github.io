@@ -124,14 +124,21 @@ export const hasUnsavedChangesWarning = (page: Page) => page.evaluate(() => {
   return event.defaultPrevented;
 });
 
-export const openExample = async (page: Page, file: string, answer: UpdateAnswer = 'skip') => {
+// The autosave holds the example (or a variant of it from changeAutosave); then the example file is opened over it.
+export const openExample = async (
+  page: Page,
+  file: string,
+  answer: UpdateAnswer = 'skip',
+  changeAutosave: (example: Example) => Example = (example) => example,
+) => {
   const example = readExample(file);
+  const autosaved = changeAutosave(example);
   const seed = {
     version: 1,
     savedAt: '2026-01-01T00:00:00.000Z',
     diagram: {
-      nodes: example.nodes,
-      edges: example.edges,
+      nodes: autosaved.nodes,
+      edges: autosaved.edges,
       viewport: example.viewport ?? { x: 0, y: 0, zoom: 1 },
       checkSettings: example.checkSettings ?? {},
     },
@@ -150,6 +157,12 @@ export const openExample = async (page: Page, file: string, answer: UpdateAnswer
   await settle(page);
   await expectInitialViewport(page, file, example, 'after autosave restore');
 
+  await openModelFile(page, file, answer);
+  await expectInitialViewport(page, file, example, 'after opening the file');
+};
+
+// Opens an example file through "Open model..." in the sidebar (file input; see openExample).
+export const openModelFile = async (page: Page, file: string, answer: UpdateAnswer = 'skip') => {
   const openButton = page.getByRole('button', { name: 'Open model...' });
   if (!(await openButton.isVisible())) {
     // The import/export panel is the first sidebar panel.
@@ -163,8 +176,6 @@ export const openExample = async (page: Page, file: string, answer: UpdateAnswer
   await answerUpdateDialogs(page, answer);
   await settle(page);
   await hideToasts(page);
-
-  await expectInitialViewport(page, file, example, 'after opening the file');
 };
 
 // Examples whose diagram is not completely visible in the 1440x900 test window at the stored viewport.

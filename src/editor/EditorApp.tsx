@@ -105,6 +105,8 @@ import { LED_STRIP_RESISTANCE_OPTIONS, LED_STRIP_CURRENT_CURVE_OPTIONS } from '.
 import { ANALOG_LED_CURRENT_CURVE_OPTIONS } from '../simulation/analogLedSimulationOptions';
 
 const LOCAL_STORAGE_KEY = 'wled-wiring-component-editor-drafts-v1';
+// Margin around the component in the editor preview (see the fitView calls).
+const PREVIEW_FIT_PADDING = '8.3333%';
 
 const { TextArea } = Input;
 
@@ -4195,8 +4197,8 @@ const ComponentEditorContent = () => {
   useEffect(() => {
     if (!previewFlowRef.current || previewNodes.length === 0) return;
     window.requestAnimationFrame(() => {
-      // React Flow 13 reads plain numbers as pixels; 8 % equals the former ratio 0.2.
-      previewFlowRef.current?.fitView({padding: '8%', duration: 200});
+      // React Flow 13 reads plain numbers as pixels. The former ratio 0.2 left (1 - 1/1.2) / 2 = 8.3333 % on each side.
+      previewFlowRef.current?.fitView({padding: PREVIEW_FIT_PADDING, duration: 200});
     });
   }, [previewFitNonce, previewNodes.length]);
 
@@ -5073,7 +5075,7 @@ const ComponentEditorContent = () => {
                 forceColorMode="light"
                 onInit={(instance) => {
                   previewFlowRef.current = instance;
-                  instance.fitView({padding: '8%'});
+                  instance.fitView({padding: PREVIEW_FIT_PADDING});
                 }}
                 nodesDraggable={false}
                 nodesConnectable={false}

@@ -1,5 +1,5 @@
 
-import { useViewportFitRequestStore } from '../utils/viewportFitRequestStore';
+import { useDiagramLoadRequestStore } from '../utils/diagramLoadRequestStore';
 import { useReactFlow, getViewportForBounds, Rect, type Edge, type Node} from '@xyflow/react';
 import { Flex, Button, Divider, theme, Modal, Tooltip, message, Select, Input, Typography } from 'antd';
 import {CopyOutlined, SaveOutlined, FileAddOutlined, FolderOpenOutlined, DownloadOutlined, LinkOutlined} from '@ant-design/icons'
@@ -12,11 +12,8 @@ import { toPng, toJpeg, toSvg } from 'html-to-image';
 import {
   useDiagramCheckSettingsStore,
 } from '../check/checkSettingsStore';
-import { useDiagramCheckResultStore } from '../check/diagramCheckResultStore';
 import { getCurrentURL, getAdaptedBounds } from '../utils/utils_functions';
 import { createDiagramExportJson } from '../utils/exportModel';
-import { useComponentUpdateRequestStore } from '../utils/componentUpdateRequestStore';
-import { useUndoRedo } from '../utils/undoRedo';
 import { parseImportedFlow, type ImportedFlow } from '../utils/diagramModel';
 import { markAutosaveManuallySaved } from '../utils/autosaveStorage';
 import { useAutosaveSettingsStore } from '../utils/autosaveSettingsStore';
@@ -51,6 +48,8 @@ type FilePickerWindow = Window & typeof globalThis & {
 };
 
 const DefaultModelFileName = 'wled-wiring.json';
+// Margin around the diagram in PNG/SVG exports (see getViewportForBounds below).
+const EXPORT_PADDING = '0.9804%';
 
 const modelJsonFileType = {
   description: 'WLED wiring model',
@@ -114,9 +113,6 @@ export const ImportExportPage = () => {
   const { token } = theme.useToken();
   const reactFlow = useReactFlow();
   const [messageApi, messageContextHolder] = message.useMessage();
-  const { clearHistory } = useUndoRedo();
-  const setDiagramCheckSettingsFromExport = useDiagramCheckSettingsStore((state) => state.setSettingsFromExport);
-  const clearDiagramCheckResult = useDiagramCheckResultStore((state) => state.clearResult);
   const autosaveEnabled = useAutosaveSettingsStore((state) => state.autosaveEnabled);
   const markDiagramSaved = useDiagramSaveStatusStore((state) => state.markSaved);
   const [documentFileName, setDocumentFileName] = useState(DefaultModelFileName);
@@ -124,8 +120,8 @@ export const ImportExportPage = () => {
   const [saveAsModalOpen, setSaveAsModalOpen] = useState(false);
   const [saveAsFileName, setSaveAsFileName] = useState(DefaultModelFileName);
 
-  // The diagram (App.tsx) owns the update dialog, so both load paths behave the same.
-  const askForComponentTemplateUpdates = useComponentUpdateRequestStore((state) => state.requestUpdatePrompt);
+  // The diagram (App.tsx) loads the diagram and owns the update dialog, so all load paths behave the same.
+  const requestDiagramLoad = useDiagramLoadRequestStore((state) => state.requestDiagramLoad);
 
   function createInfoElement(nodesBounds:Rect, textScalefactor:number, textOffset:number):HTMLElement{
     const element=document.createElement('div');
@@ -197,8 +193,9 @@ export const ImportExportPage = () => {
       imageHeight,
       0.1,
       10,
-      // React Flow 13 reads plain numbers as pixels; 1 % equals the former ratio 0.02.
-      '1%'
+      // React Flow 13 reads plain numbers as pixels. The former ratio 0.02 left (1 - 1/1.02) / 2 = 0.9804 %
+      // of the image size on each side.
+      EXPORT_PADDING
     );
     return {element, viewport, imageWidth, imageHeight, exportNode};
   }
@@ -223,7 +220,7 @@ export const ImportExportPage = () => {
       for(let pass = 0; pass < 2; pass += 1) {
         const imageWidth = 1024;
         const imageHeight = imageWidth * (measuredBounds.height / measuredBounds.width);
-        const viewport = getViewportForBounds(measuredBounds, imageWidth, imageHeight, 0.1, 10, '1%');
+        const viewport = getViewportForBounds(measuredBounds, imageWidth, imageHeight, 0.1, 10, EXPORT_PADDING);
 
         exportNode.style.width = `${imageWidth}px`;
         exportNode.style.height = `${imageHeight}px`;
@@ -277,14 +274,6 @@ export const ImportExportPage = () => {
       reactFlow.getNodes() as Node<ComponentDataType>[],
       reactFlow.getEdges() as Edge<EdgeDataType>[],
       useDiagramCheckSettingsStore.getState().settings,
-    ));
-  };
-
-  const markImportedDiagramSaved = (flow: ImportedFlow) => {
-    markDiagramSaved(createDiagramSaveFingerprint(
-      flow.nodes as Node<ComponentDataType>[],
-      flow.edges as Edge<EdgeDataType>[],
-      flow.checkSettings,
     ));
   };
 
@@ -374,26 +363,16 @@ export const ImportExportPage = () => {
   };
 
   const applyImportedFlow = (flow: ImportedFlow, fileName: string, fileHandle: WritableFileHandle | null) => {
-    clearDiagramCheckResult();
-    reactFlow.setNodes(flow.nodes);
-    reactFlow.setEdges(flow.edges);
-    reactFlow.setViewport(flow.viewport);
-    if(flow.nodes.length > 0) {
-      useViewportFitRequestStore.getState().requestViewportFit(flow.nodes.map((node) => node.id), 'if-not-visible');
-    }
-    setDiagramCheckSettingsFromExport(flow.checkSettings);
-    clearHistory();
+    // The diagram (App.tsx) sets nodes, edges, viewport and check settings, clears the history and the check
+    // result, marks the diagram as saved and offers component updates, as for every other load path.
+    requestDiagramLoad(flow);
     setDocumentFileName(sanitizeModelFileName(fileName));
     setModelFileHandle(fileHandle);
-    markImportedDiagramSaved(flow);
     messageApi.open({
       type: 'success',
       content: t('message.loadModelSuccess'),
       duration: 2,
     });
-    setTimeout(() => {
-      askForComponentTemplateUpdates(flow.nodes);
-    }, 0);
   };
 
   const handleOpenFile = async () => {

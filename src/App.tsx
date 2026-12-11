@@ -31,6 +31,7 @@ import {
 } from './utils/componentTemplateUpdates.ts';
 import { useComponentUpdateRequestStore } from './utils/componentUpdateRequestStore.ts';
 import { isRectVisibleInViewport, useViewportFitRequestStore } from './utils/viewportFitRequestStore.ts';
+import { useDiagramLoadRequestStore } from './utils/diagramLoadRequestStore.ts';
 import { refreshComponentList } from './components/ComponentList';
 import { collapseMergeableSolderJoints, collapseMergeableSolderJointsAfterWireDelete } from './utils/wireMerge.ts';
 import {
@@ -477,6 +478,16 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
     undoRedo,
     updateNodeInternals,
   ]);
+
+  // Diagrams opened from the sidebar (file) are loaded here, through the state setters.
+  const diagramLoadRequest = useDiagramLoadRequestStore((state) => state.request);
+  const handledDiagramLoadSeqRef = useRef(0);
+
+  useEffect(() => {
+    if(!diagramLoadRequest || diagramLoadRequest.seq <= handledDiagramLoadSeqRef.current) return;
+    handledDiagramLoadSeqRef.current = diagramLoadRequest.seq;
+    applyImportedFlow(diagramLoadRequest.flow, { markSaved: true });
+  }, [applyImportedFlow, diagramLoadRequest]);
 
   const loadModelFromLink = useCallback((modelLink: string, rflow: ReactFlowInstance = reactFlow) => {
     // Links are share-store ids or the bundled examples (examples/exampleN) of the same store repo.
@@ -1331,7 +1342,8 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
   const fitViewToDiagram = useCallback(() => {
     const Bounds=getDiagramBounds();
     setTimeout(() => {
-      reactFlow.fitBounds(Bounds, {duration: 0});
+      // React Flow 13 defaults to 5 %; the former default ratio 0.1 left (1 - 1/1.1) / 2 = 4.5455 % on each side.
+      reactFlow.fitBounds(Bounds, {duration: 0, padding: '4.5455%'});
     }, 1);
   }, [getDiagramBounds, reactFlow]);
 
