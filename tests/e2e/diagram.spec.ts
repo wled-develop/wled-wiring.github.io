@@ -10,10 +10,12 @@ import {
   findEmptyCanvasPoint,
   findFreePins,
   findWirePoint,
+  hasUnsavedChangesWarning,
   isolate,
   openExample,
   readDomGeometry,
   readSavedDiagram,
+  restoreExampleAutosave,
   settle,
   type DomGeometry,
   type SavedDiagram,
@@ -273,5 +275,34 @@ for (const { file, answer } of runs) {
     for (const name of names) {
       expect(differences(resolve(name), steps[name]), `step ${name}`).toEqual([]);
     }
+  });
+}
+
+// Unsaved-changes tracking around restoring an autosave (leave-page warning), as before WR1:
+// - answering the update dialog changes the diagram (update or skip marker), so it counts as unsaved;
+// - restoring an up-to-date autosave (no dialog) is unchanged, and its first edit counts as unsaved.
+for (const answer of ['skip', 'update'] as const) {
+  test(`unsaved changes after restoring an autosave (${answer === 'skip' ? 'components not updated' : 'components updated'})`, async ({ page, context }) => {
+    await isolate(context);
+    await restoreExampleAutosave(page, 'example2.json', answer);
+    const afterRestore = await hasUnsavedChangesWarning(page);
+    // Reload: the autosave is now the app's own (up to date, no dialog).
+    await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+    await page.reload();
+    await page.getByRole('button', { name: 'Continue autosave' }).click({ timeout: 30_000 });
+    await page.waitForTimeout(2500);
+    const dialogAfterReload = await page.locator('.ant-modal-confirm:visible').count();
+    await settle(page);
+    const afterReload = await hasUnsavedChangesWarning(page);
+    const component = await findDraggableComponent(page);
+    expect(component, 'a component to drag').not.toBeNull();
+    if (!component) return;
+    await dragMouse(page, component, { x: component.x + 60, y: component.y + 45 }, 10);
+    await settle(page);
+    const afterEdit = await hasUnsavedChangesWarning(page);
+    expect(afterRestore, 'dialog answer counts as a change').toBe(true);
+    expect(dialogAfterReload, 'no update dialog for an up-to-date autosave').toBe(0);
+    expect(afterReload, 'no warning right after restoring an up-to-date autosave').toBe(false);
+    expect(afterEdit, 'warning after the first edit').toBe(true);
   });
 }

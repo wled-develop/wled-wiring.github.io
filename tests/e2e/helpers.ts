@@ -31,7 +31,9 @@ export const isolate = async (context: BrowserContext) => {
   await context.route((url) => !/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(url.href), (route) => route.abort());
 };
 
-// Console errors caused by the blocked requests above are expected; everything else is reported.
+// Reports page errors, console errors and failed local requests (e.g. a missing component image).
+// Requests blocked by isolate() fail on purpose: their console message ("Failed to load resource") is
+// ignored, local failures are caught through the responses instead.
 export const collectPageProblems = (page: Page) => {
   const problems: string[] = [];
   page.on('pageerror', (error) => problems.push(`pageerror: ${String(error)}`));
@@ -39,6 +41,16 @@ export const collectPageProblems = (page: Page) => {
     if (message.type() !== 'error') return;
     if (/Failed to load resource|net::ERR_FAILED/.test(message.text())) return;
     problems.push(`console: ${message.text().slice(0, 300)}`);
+  });
+  page.on('response', (response) => {
+    if (response.status() >= 400 && /^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(response.url())) {
+      problems.push(`HTTP ${response.status()}: ${response.url()}`);
+    }
+  });
+  page.on('requestfailed', (request) => {
+    if (/^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(request.url())) {
+      problems.push(`request failed: ${request.url()} (${request.failure()?.errorText ?? ''})`);
+    }
   });
   return problems;
 };
@@ -79,6 +91,39 @@ export const hideToasts = (page: Page) => page.evaluate(() => {
 // Opens the app with an example. The first load goes through the autosave restore. The second load goes
 // through "Open model..."; it applies the viewport stored in the file, so the screen geometry no longer
 // depends on how React Flow fitted the first view (fonts, window details).
+// Opens the app with the example as autosave and continues it (first half of openExample).
+export const restoreExampleAutosave = async (page: Page, file: string, answer: UpdateAnswer = 'skip') => {
+  const example = readExample(file);
+  const seed = {
+    version: 1,
+    savedAt: '2026-01-01T00:00:00.000Z',
+    diagram: {
+      nodes: example.nodes,
+      edges: example.edges,
+      viewport: example.viewport ?? { x: 0, y: 0, zoom: 1 },
+      checkSettings: example.checkSettings ?? {},
+    },
+  };
+  await page.addInitScript(([key, value]) => {
+    if (!sessionStorage.getItem('e2e-seeded')) {
+      localStorage.setItem(key, JSON.stringify(value));
+      sessionStorage.setItem('e2e-seeded', '1');
+    }
+  }, [AUTOSAVE_KEY, seed] as const);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Continue autosave' }).click({ timeout: 30_000 });
+  await answerUpdateDialogs(page, answer);
+  await settle(page);
+  await hideToasts(page);
+};
+
+// True when the app would warn about unsaved changes on leaving the page.
+export const hasUnsavedChangesWarning = (page: Page) => page.evaluate(() => {
+  const event = new Event('beforeunload', { cancelable: true });
+  window.dispatchEvent(event);
+  return event.defaultPrevented;
+});
+
 export const openExample = async (page: Page, file: string, answer: UpdateAnswer = 'skip') => {
   const example = readExample(file);
   const seed = {

@@ -749,36 +749,37 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
     return () => window.clearTimeout(timeout);
   }, [autosaveEnabled, autosaveReady, diagramCheckSettings, edges, nodes, saveAutosaveNow]);
 
-  // The save fingerprint serializes the whole diagram. It is computed once the changes have settled
-  // (e.g. at the end of a drag), not on every intermediate state.
+  // The save fingerprint serializes the whole diagram. The baseline after loading is taken at once, as
+  // before (each state change of the loading consumes its marker). Ordinary edits are compared once the
+  // changes have settled (e.g. at the end of a drag), not on every intermediate state.
   useEffect(() => {
     if(!autosaveReady) return;
 
+    const currentFingerprint = () => createDiagramSaveFingerprint(
+      nodes as Node<ComponentDataType>[],
+      edges as Edge<EdgeDataType>[],
+      diagramCheckSettings,
+    );
+
+    if(!diagramDirtyTrackingReadyRef.current) {
+      diagramDirtyTrackingReadyRef.current = true;
+      markDiagramSaved(currentFingerprint());
+      return;
+    }
+
+    if(skipNextDirtyMarkRef.current) {
+      skipNextDirtyMarkRef.current = false;
+      markDiagramSaved(currentFingerprint());
+      return;
+    }
+
+    if(importedFlowBaselineSettlingRef.current) {
+      markDiagramSaved(currentFingerprint());
+      return;
+    }
+
     const timeout = window.setTimeout(() => {
-      const currentFingerprint = createDiagramSaveFingerprint(
-        nodes as Node<ComponentDataType>[],
-        edges as Edge<EdgeDataType>[],
-        diagramCheckSettings,
-      );
-
-      if(!diagramDirtyTrackingReadyRef.current) {
-        diagramDirtyTrackingReadyRef.current = true;
-        markDiagramSaved(currentFingerprint);
-        return;
-      }
-
-      if(skipNextDirtyMarkRef.current) {
-        skipNextDirtyMarkRef.current = false;
-        markDiagramSaved(currentFingerprint);
-        return;
-      }
-
-      if(importedFlowBaselineSettlingRef.current) {
-        markDiagramSaved(currentFingerprint);
-        return;
-      }
-
-      updateDiagramDirtyStatus(currentFingerprint);
+      updateDiagramDirtyStatus(currentFingerprint());
     }, DIRTY_TRACKING_DELAY_MS);
 
     return () => window.clearTimeout(timeout);
