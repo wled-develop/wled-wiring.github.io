@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -37,6 +40,27 @@ describe('core component catalog', () => {
       .map((component) => component.componentId)
       .filter((id) => !getComponentTemplate(id));
     expect(withoutTemplate).toEqual([]);
+  });
+});
+
+describe('core component images', () => {
+  // Every image a core component refers to (component image and option images, e.g. resistor bands,
+  // fuses) must exist in public/, otherwise the canvas shows a broken image and no other test notices.
+  const publicPath = (url: string) => path.join('public', url.replace(/^\.\//, ''));
+
+  it('exist in public/', () => {
+    const missing: string[] = [];
+    for (const { componentId } of componentCatalog.core) {
+      const data = getComponentTemplate(componentId)!.data;
+      const urls = [
+        data.image?.url,
+        ...(data.selectFields ?? []).flatMap((field) => field.options.map((option) => option.img?.url)),
+      ].filter((url): url is string => !!url && !url.startsWith('data:'));
+      for (const url of urls) {
+        if (!fs.existsSync(publicPath(url))) missing.push(`${componentId}: ${url}`);
+      }
+    }
+    expect(missing).toEqual([]);
   });
 });
 
