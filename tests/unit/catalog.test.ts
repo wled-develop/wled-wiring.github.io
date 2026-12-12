@@ -61,5 +61,13 @@ describe('core component images', () => {
       }
     }
     expect(missing).toEqual([]);
+describe('WAGO lever connectors', () => {
+  // WAGO 221 lever connectors are rated 32 A per terminal (TODO 56: WAGO_3X terminal 3 had 16 A).
+  it.each(['WAGO_2X', 'WAGO_3X', 'WAGO_5X'])('%s has the same Imax on every terminal', (componentId) => {
+    const template = getComponentTemplate(componentId);
+    expect(template, componentId).toBeDefined();
+    const imax = template!.data.handles.map((handle) => handle.Imax);
+    expect(imax.length).toBeGreaterThan(1);
+    expect(new Set(imax)).toEqual(new Set([32]));
   });
 });
