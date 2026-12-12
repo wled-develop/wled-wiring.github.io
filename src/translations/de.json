@@ -804,7 +804,7 @@
       "comingSoon": "Regel-basierte Überprüfung wird im Laufe 2025 implementiert. Stay tuned!",
       "buttonRun": "Diagramm jetzt prüfen",
       "betaNoticeTitle": "Beta-Version",
-      "betaNoticeDescription": "Diese Diagrammprüfung ist noch in Entwicklung. Fehlererkennungen können unvollständig oder falsch sein.",
+      "betaNoticeDescription": "Diese Diagrammprüfung ist noch in Entwicklung. Die Fehlererkennung kann unvollständig oder falsch sein.",
       "notChecked": "Noch keine Prüfung ausgeführt.",
       "noIssuesTitle": "Keine Probleme gefunden",
       "noIssuesDescription": "Die aktuelle Diagrammprüfung hat keine Hinweise gefunden.",
