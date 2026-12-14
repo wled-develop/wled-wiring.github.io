@@ -260,7 +260,7 @@ Fuer Checks relevant:
 - `handles`
 - `functions`
 - `internalConnections`
-- `traits` (Merkmale, siehe `Docs/DIAGRAMM_CHECKS_CONCEPT.MD`; im Editor noch ohne eigenes Feld, per JSON-Import oder durch Kopieren eines Katalogbauteils)
+- `traits` (Merkmale, siehe `Docs/DIAGRAMM_CHECKS_CONCEPT.MD`; im Editor noch ohne eigenes Feld, per JSON-Import oder durch Kopieren eines Katalogbauteils; ein Merkmal wird mit `false` abgeschaltet, ein nur entferntes bleibt an bereits platzierten Bauteilen)
 - Spannungsdaten (`Vout`, `VoutDependency`, `tolVmin`, `tolVmax`)
 - `Imax`, `maxCrossSectionAbsolute`, `maxCrossSectionWarning`, `relatedToHandle`
 - `controllableBy`, `mustBeConnected`, `hideConditions`
