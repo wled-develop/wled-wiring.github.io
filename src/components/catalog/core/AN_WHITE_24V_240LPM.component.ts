@@ -33,6 +33,9 @@ export default defineComponent({
     "physical": {
       "lengthStep": 0.025
     },
+    "traits": {
+      "analogLedStrip": true
+    },
     "handles": [
       {
         "id": "24V_start",

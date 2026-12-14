@@ -2,6 +2,7 @@ import type { Edge, Node } from '@xyflow/react';
 
 import type { ComponentDataType, EdgeDataType, HandleDataType } from '../types';
 import { getComponentDisplayName } from '../utils/componentDisplayName';
+import { getComponentTraits } from '../components/catalog/componentTraits';
 
 export type CheckHandleFunction = NonNullable<HandleDataType['functions']>[number] | 'unknown';
 
@@ -123,7 +124,7 @@ const getNodeHandleById = (node: Node<ComponentDataType>, handleId: string) => (
 );
 
 const isPassiveJoinNode = (node: Node<ComponentDataType>) => (
-  ['SolderJoint', 'WAGO_2X', 'WAGO_3X', 'WAGO_5X'].includes(node.data.technicalID)
+  getComponentTraits(node.data).passiveJoin === true
 );
 
 const isHiddenByCondition = (node: Node<ComponentDataType>, handle: HandleDataType) => (
@@ -195,14 +196,11 @@ const inferRawFunctions = (
   (handle.functions || []) as CheckHandleFunction[]
 );
 
-const resistorTerminalIds = new Set(['1', '2']);
-
 const inferFunctions = (
   node: Node<ComponentDataType>,
-  handle: HandleDataType,
   rawFunctions: CheckHandleFunction[],
 ): CheckHandleFunction[] => {
-  if (node.data.technicalID === 'Resistor' && resistorTerminalIds.has(handle.hid)) {
+  if (getComponentTraits(node.data).seriesResistor) {
     return ['passive'];
   }
 
@@ -276,7 +274,7 @@ const buildCheckHandle = (
   edges: Edge<EdgeDataType>[],
 ): CheckHandle => {
   const rawFunctions = inferRawFunctions(handle);
-  const functions = inferFunctions(node, handle, rawFunctions);
+  const functions = inferFunctions(node, rawFunctions);
   const voltageRange = inferVoltageRange(handle, functions);
 
   return {
@@ -695,7 +693,7 @@ const netHasDigitalEndpoint = (net: CheckNet) => (
 );
 
 const isPassiveSeriesSignalPair = (a: CheckHandle, b: CheckHandle) => {
-  if (a.node.id !== b.node.id || a.node.data.technicalID !== 'Resistor') return false;
+  if (a.node.id !== b.node.id || !getComponentTraits(a.node.data).seriesResistor) return false;
   if (a.key === b.key) return false;
 
   const nodeHandles = [...(a.node.data.handles || []), ...(a.node.data.repeatedHandleArray || [])];

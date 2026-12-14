@@ -207,6 +207,8 @@ const createTemplateData = (componentPackage: ComponentPackage): ComponentDataTy
     inputFields: inputFields && inputFields.length > 0 ? inputFields : undefined,
     selectFields: selectFields && selectFields.length > 0 ? selectFields : undefined,
     internalConnections: definition.internalConnections,
+    // Core traits are looked up in the catalog (getComponentTraits); only other components carry them in the node.
+    ...(componentPackage.source.type !== 'core' && definition.traits ? { traits: definition.traits } : {}),
     simdata: definition.simulation,
     popover: {
       buyLinks: display.buyLinks,

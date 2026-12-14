@@ -29,6 +29,11 @@ export default defineComponent({
         0.5
       ]
     },
+    "traits": {
+      "twoTerminalPassive": true,
+      "ignoredInDc": true,
+      "polarizedCapacitor": true
+    },
     "handles": [
       {
         "id": "Plus",

@@ -29,6 +29,11 @@ export default defineComponent({
         0.5
       ]
     },
+    "traits": {
+      "passiveSignal": true,
+      "twoTerminalPassive": true,
+      "ignoredInDc": true
+    },
     "handles": [
       {
         "id": "1",

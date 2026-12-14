@@ -3,6 +3,7 @@ import type { Edge, Node } from '@xyflow/react';
 import i18next from '../i18n';
 import type { ComponentDataType, ComponentInternalConnectionType, EdgeDataType } from '../types';
 import { getComponentDisplayName } from '../utils/componentDisplayName';
+import { getComponentTraits } from '../components/catalog/componentTraits';
 import { readableWireLabel } from '../utils/wireLabel';
 import {
   wireAmpacityA,
@@ -41,6 +42,8 @@ type FuseBoundary = {
 type SourceDiscovery = {
   directSourceEdgeIds: Set<string>;
   directGroundSourceEdgeIds: Set<string>;
+  // Ground wires behind passive connectors: judged like source wires, but still part of the connector backbone rule.
+  groundSourceAreaEdgeIds: Set<string>;
   directSourceEdgeRequiredA: Map<string, number>;
   directSourceNetRequiredA: Map<string, number>;
   sourceNetLimits: Map<string, SourceLimit[]>;
@@ -120,7 +123,7 @@ const hasAnyFunction = (handle: CheckHandle, functions: string[]) => (
 );
 
 const isPureConnector = (node: Node<ComponentDataType>) => (
-  ['SolderJoint', 'WAGO_2X', 'WAGO_3X', 'WAGO_5X'].includes(node.data.technicalID)
+  getComponentTraits(node.data).passiveJoin === true
 );
 
 const getNodeFieldNumber = (node: Node<ComponentDataType>, technicalId: string) => {
@@ -277,6 +280,56 @@ const markSupplyConnectorSourceArea = (
   }
 };
 
+// A ground pin that belongs only to supply inputs (`relatedToHandle`), like the input ground of a DC/DC converter,
+// does not carry the source current of its component further than its own wire.
+const isInputSideGround = (context: DiagramCheckContext, ground: CheckHandle) => {
+  const related = ground.handle.relatedToHandle ?? [];
+  return related.length > 0 && related.every((handleId) => {
+    const handle = context.getHandle(ground.node.id, handleId);
+    return Boolean(handle && hasFunction(handle, 'suppl_in'));
+  });
+};
+
+// Same reach as for the supply side (TODO 79): a solder joint or WAGO terminal between the source and a thin ground
+// branch does not protect that branch.
+const markGroundConnectorSourceArea = (
+  context: DiagramCheckContext,
+  sourceHandle: CheckHandle,
+  source: SourceLimit,
+  edgeNetById: Map<string, CheckNet>,
+  discovery: SourceDiscovery,
+) => {
+  const visitedHandles = new Set<string>();
+  const queue = [sourceHandle];
+  const passConnectors = !isInputSideGround(context, sourceHandle);
+
+  while (queue.length > 0) {
+    const current = queue.shift();
+    if (!current || visitedHandles.has(current.key)) continue;
+    visitedHandles.add(current.key);
+
+    current.connectedEdges.forEach((edge) => {
+      if (!netHasGroundClassification(edgeNetById.get(edge.id))) return;
+
+      addDirectSourceEdge(edge, source, edgeNetById, discovery, {
+        isRelevantNet: netHasGroundClassification,
+        addSourceNetLimit: false,
+        isGroundSourceEdge: true,
+      });
+      if (!sourceHandle.connectedEdges.includes(edge)) discovery.groundSourceAreaEdgeIds.add(edge.id);
+
+      const other = otherEndpoint(context, edge, current);
+      if (!passConnectors || !other || !isPureConnector(other.node)) return;
+
+      context.handles
+        .filter((handle) => handle.node.id === other.node.id)
+        .forEach((handle) => {
+          if (!visitedHandles.has(handle.key)) queue.push(handle);
+        });
+    });
+  }
+};
+
 const discoverSources = (
   context: DiagramCheckContext,
   supplyEdgeNetById: Map<string, CheckNet>,
@@ -285,6 +338,7 @@ const discoverSources = (
   const discovery: SourceDiscovery = {
     directSourceEdgeIds: new Set<string>(),
     directGroundSourceEdgeIds: new Set<string>(),
+    groundSourceAreaEdgeIds: new Set<string>(),
     directSourceEdgeRequiredA: new Map<string, number>(),
     directSourceNetRequiredA: new Map<string, number>(),
     sourceNetLimits: new Map<string, SourceLimit[]>(),
@@ -307,13 +361,7 @@ const discoverSources = (
 
     sourceHandles
       .filter((handle) => hasFunction(handle, 'gnd'))
-      .forEach((handle) => {
-        handle.connectedEdges.forEach((edge) => addDirectSourceEdge(edge, source, groundEdgeNetById, discovery, {
-          isRelevantNet: netHasGroundClassification,
-          addSourceNetLimit: false,
-          isGroundSourceEdge: true,
-        }));
-      });
+      .forEach((handle) => markGroundConnectorSourceArea(context, handle, source, groundEdgeNetById, discovery));
   });
 
   return discovery;
@@ -804,12 +852,15 @@ export const checkWireProtectionRules = (
   const elementaryEdgeNetById = edgeNetLookup(context.elementaryNets);
   const sources = discoverSources(context, edgeNetById, elementaryEdgeNetById);
   const fuses = fuseGraph(fuseBoundaries(context));
+  const backboneSourceEdgeIds = new Set(
+    [...sources.directSourceEdgeIds].filter((edgeId) => !sources.groundSourceAreaEdgeIds.has(edgeId)),
+  );
 
   return [
     ...checkSourceAndSupplyProtection(context, settings, sources, fuses),
     ...checkLedSupplyInputs(context, sources, fuses),
     ...checkComponentGroundCrosssections(context, settings),
     ...checkLedGroundCrosssections(context, settings),
-    ...checkConnectorGroundBackbone(context, settings, sources.directSourceEdgeIds),
+    ...checkConnectorGroundBackbone(context, settings, backboneSourceEdgeIds),
   ];
 };

@@ -31,6 +31,9 @@ export default defineComponent({
       "resizableX": false,
       "borderWidth": 2
     },
+    "traits": {
+      "twoTerminalPassive": true
+    },
     "handles": [
       {
         "id": "1",

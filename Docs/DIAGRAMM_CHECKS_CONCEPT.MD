@@ -284,6 +284,22 @@ Startet bei einem Handle und folgt:
 
 Diese Funktion wird unter anderem genutzt, um digitale Quellen hinter Serienwiderstaenden zu erkennen.
 
+## Bauteilmerkmale (`traits`)
+
+Verhalten, das nicht aus Pin-Funktionen folgt, steht als Merkmal in der Bauteildefinition (`component.traits`), nicht als ID-Liste im Code. Gelesen wird es mit `getComponentTraits(data)` (`src/components/catalog/componentTraits.ts`): eigene Bauteile bringen `data.traits` mit, Katalogbauteile werden in der Definition nachgeschlagen (gilt damit auch fuer alte Diagramme).
+
+| Merkmal | Wirkung | Katalog |
+|---|---|---|
+| `passiveJoin` | alle Pins sind ein Knoten; reines Verbindungselement | SolderJoint, WAGO_2X/3X/5X |
+| `seriesResistor` | zwei Pins, die Signale in Reihe weiterleiten | Resistor |
+| `passiveSignal` | Pins gelten nicht als Signaleingang | Resistor, Kerko |
+| `twoTerminalPassive` | Meldung, wenn nur einer der zwei Pins verdrahtet ist | Resistor, Kerko, Elko, miniOTOFuse |
+| `ignoredInDc` | kein Element in der DC-Simulation | Kerko, Elko |
+| `polarizedCapacitor` | Pruefung auf vertauschte Polung (Pins `plus`/`minus`) | Elko |
+| `analogLedStrip` | Regeln fuer analoge LED-Streifen | AN_WHITE/AN_RGB/AN_RGB_CCT |
+
+Die Anschlussbereiche von LED-Streifen (`_start`, `_end`, `_middle_N`) bleiben eine Namenskonvention der Pin-IDs. Komponentenspezifische Regeln (SN74AHCT125N) haengen weiter an der Bauteil-ID.
+
 ## Network Rules
 
 Network Rules laufen auf `context.componentLinkedNets`.
@@ -296,7 +312,7 @@ Das bedeutet: Ground-Pins existieren, aber keiner ist verdrahtet bzw. in einem e
 
 ### `groundMultiple`
 
-Fehler, wenn es zwei oder mehr getrennte Component-Linked Ground-Netze gibt.
+Fehler, wenn es innerhalb einer zusammenhaengenden Schaltung zwei oder mehr getrennte Component-Linked Ground-Netze gibt. Eine Schaltung sind alle Komponenten, die ueber irgendeine Leitung verbunden sind (`src/check/circuitGroups.ts`). Mehrere unabhaengige Schaltungen in einem Diagramm sind erlaubt; je betroffener Schaltung entsteht eine eigene Meldung (`network-ground-multiple`, `-2`, ...).
 
 Alle betroffenen Ground-Netze werden als Targets markiert. Die betroffenen Netze werden fuer nachgelagerte Prioritaetschecks blockiert, damit nicht zusaetzlich generische Mischfehler auf denselben Netzen entstehen.
 

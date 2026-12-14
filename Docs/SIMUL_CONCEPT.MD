@@ -281,7 +281,7 @@ Beispiel:
 - `DC_JACK_FEMALE`: PSU-aehnliche Spannungsquelle zwischen `VOUT` und `GND`, Spannung aus `source_voltage`, Stromlimit aus `source_current`, `voltageDropPctAt150Current` aus `simdata` oder Default `50`.
 - `PSU_USB_WIRES`: Spannungsquelle zwischen `VOUT` und `GND`, feste Ausgangsspannung `5 V`, Stromlimit aus `source_current`, `voltageDropPctAt150Current` aus `simdata` oder Default `50`.
 
-Die GND-Referenz des Simulationsmodells wird an die negative Seite der Spannungsquelle gesetzt, die das hoechste Stromlimit hat. Bei mehreren gleich grossen Limits wird deterministisch nach Quellen-ID sortiert. Gibt es keine Spannungsquelle mit Stromlimit, wird als Fallback ein GND-Pin verwendet; wenn auch dieser fehlt, bricht der Modellaufbau mit einem Simulationsfehler ab.
+Jede zusammenhaengende Schaltung (ueber Leitungen verbundene Komponenten) erhaelt eine eigene 0-V-Referenz (`referenceNodeIds`). Sie wird an die negative Seite der Spannungsquelle dieser Schaltung gesetzt, die das hoechste Stromlimit hat. Bei mehreren gleich grossen Limits wird deterministisch nach Quellen-ID sortiert. Eine Schaltung mit Massenetz, aber ohne Spannungsquelle, nutzt einen ihrer GND-Pins. Gibt es im ganzen Diagramm keine Referenz, wird als Fallback ein GND-Pin verwendet; wenn auch dieser fehlt, bricht der Modellaufbau mit einem Simulationsfehler ab.
 
 ### DCDC-Wandler
 
@@ -656,7 +656,7 @@ Mapping fuer die Simulation:
 
 Netze mit mehreren relevanten Klassifikationen sollten nicht stillschweigend simuliert werden. Sie sollten als Simulationsfehler abgebrochen werden. Der Simulations-Check zeigt dann eine klare Meldung.
 
-Wenn es mehrere getrennte GND-Netze gibt, sollte das wegen der Diagramm-Check-Voraussetzung normalerweise nicht vorkommen. Zur Robustheit bricht die Simulation ab und zeigt einen Fehler. Wenn gar kein GND-Netz existiert, bricht die Simulation ebenfalls ab und zeigt einen Fehler.
+Mehrere unabhaengige Schaltungen mit je eigenem GND-Netz werden gemeinsam simuliert. Zwei getrennte GND-Netze innerhalb einer Schaltung brechen die Simulation mit einem Fehler ab. Wenn gar kein GND-Netz existiert, bricht die Simulation ebenfalls ab und zeigt einen Fehler.
 
 Mehrere Spannungsquellen mit unterschiedlicher Spannung im selben Supply/GND-System sollen bereits durch den Diagramm-Check als Fehler erkannt werden. Falls dieser Zustand trotzdem bis zum Simulationsmodell gelangt, bricht die Simulation mit einem Simulationsfehler ab. Als gleiches Supply/GND-System gelten Spannungsquellen, deren positive und negative Terminals auf denselben Circuit-Nodes liegen. Fuer den Vergleich wird eine kleine Ergebnistoleranz von `0.0005 V` verwendet. Parallele Quellen mit Ausgleichsstrom werden nicht simuliert. Mehrere ideale Quellen mit identischer Spannung auf denselben Circuit-Nodes duerfen vorkommen; der lineare Solver stempelt sie nur einmal, damit keine redundante ideale Quellenbedingung eine singulaere Matrix erzeugt.
 
@@ -1539,7 +1539,7 @@ Optional:
 11. `Separate-White`: nur W-/WW-Kanal aktiv; zusaetzlich Modus fuer Separate White plus RGB White.
 12. Analoge LED-Streifen haben pro Kanal separate PWM-Eingaenge.
 13. PWM-Netze werden erstmal als DC-Netze behandelt.
-14. Mehrere getrennte GND-Netze: robust abbrechen und Fehler anzeigen.
+14. Mehrere getrennte GND-Netze in einer zusammenhaengenden Schaltung: abbrechen und Fehler anzeigen; unabhaengige Schaltungen sind erlaubt.
 15. Kein GND-Netz: abbrechen und Fehler anzeigen.
 16. Nicht simulierbare Komponenten in relevanten Strompfaden: Simulation abbrechen und Fehler anzeigen.
 17. Fehlende Wire-Laenge oder Querschnitt: Simulation abbrechen und Check-Fehler erzeugen.

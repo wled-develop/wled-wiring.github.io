@@ -291,7 +291,8 @@ export type SimulationModel = {
   elements: SimulationElement[];
   pins: SimulationPin[];
   virtualPins: SimulationVirtualPin[];
-  referenceNodeId: string;
+  /** One 0 V reference per independent circuit of the diagram. */
+  referenceNodeIds: string[];
 };
 
 export type SimulationPinResult = {

@@ -29,6 +29,11 @@ export default defineComponent({
         0.5
       ]
     },
+    "traits": {
+      "seriesResistor": true,
+      "passiveSignal": true,
+      "twoTerminalPassive": true
+    },
     "handles": [
       {
         "id": "1",

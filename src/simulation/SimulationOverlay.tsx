@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import type { ComponentDataType, EdgeDataType, XYPoint } from "../types";
 import { getComponentDisplayName } from "../utils/componentDisplayName";
 import { getRenderedWireEndpoint } from "../utils/utils_functions";
+import { getComponentTraits } from "../components/catalog/componentTraits";
 import { useSimulationResultStore, type SimulationDisplayMode } from "./simulationResultStore";
 import type { SimulationPinResult, SimulationResult } from "./simulationTypes";
 
@@ -662,7 +663,7 @@ const createUsbVoltageLabel = (
 const isLedNode = (node: Node<ComponentDataType>) => node.data.group === "led";
 
 const isAnalogLedNode = (node: Node<ComponentDataType>) =>
-  node.data.group === "led" && node.data.technicalID?.startsWith("AN_");
+  getComponentTraits(node.data).analogLedStrip === true;
 
 const ANALOG_LED_COLOR_HANDLE_MAP: Record<string, {color: string; suffix: string}> = {
   R: {color: "R", suffix: "R"},

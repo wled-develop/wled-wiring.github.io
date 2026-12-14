@@ -3,6 +3,8 @@ import type { Edge, Node } from "@xyflow/react";
 import i18next from "../i18n";
 import { createDiagramCheckContext } from "../check/checkContext";
 import type { CheckHandle, CheckNet, CheckNetClassification } from "../check/checkContext";
+import { circuitGroupByNodeId } from "../check/circuitGroups";
+import { getComponentTraits } from "../components/catalog/componentTraits";
 import type { ComponentDataType, EdgeDataType, HandleDataType } from "../types";
 import { calculateCopperWireResistanceFromEdgeData } from "./wireResistance";
 import { resolveLedSimulationOptionParameter } from "./ledStripSimulationOptions";
@@ -102,11 +104,11 @@ const allHandles = (node: Node<ComponentDataType>) => [
 ];
 
 const isPassiveJoinNode = (node: Node<ComponentDataType>) => (
-  ["SolderJoint", "WAGO_2X", "WAGO_3X", "WAGO_5X"].includes(node.data.technicalID)
+  getComponentTraits(node.data).passiveJoin === true
 );
 
 const isDcIgnoredNoElementNode = (node: Node<ComponentDataType>) => (
-  ["Kerko", "Elko"].includes(node.data.technicalID)
+  getComponentTraits(node.data).ignoredInDc === true
 );
 
 const handlePosition = (node: Node<ComponentDataType>, handle: HandleDataType) => ({
@@ -1563,18 +1565,23 @@ export const buildSimulationModel = (
     };
   });
 
-  const gndNetIds = new Set(
-    checkContext.componentLinkedNets
-      .filter((net) => net.classifications.includes("gnd_net_type"))
-      .map((net) => net.id),
-  );
-  if(gndNetIds.size > 1) {
-    issues.push(issue(
-      "simulation-gnd-reference:multiple-islands",
-      text("gndMultipleIslands.title"),
-      text("gndMultipleIslands.description", {count: gndNetIds.size}),
-    ));
-  }
+  const groupByNodeId = circuitGroupByNodeId(nodes, edges);
+  const gndNetCountByGroup = new Map<string, number>();
+  checkContext.componentLinkedNets
+    .filter((net) => net.classifications.includes("gnd_net_type"))
+    .forEach((net) => {
+      const group = groupByNodeId.get(net.componentIds[0]) ?? net.id;
+      gndNetCountByGroup.set(group, (gndNetCountByGroup.get(group) ?? 0) + 1);
+    });
+  Array.from(gndNetCountByGroup.values())
+    .filter((count) => count > 1)
+    .forEach((count, index) => {
+      issues.push(issue(
+        `simulation-gnd-reference:multiple-islands${index === 0 ? "" : `-${index + 1}`}`,
+        text("gndMultipleIslands.title"),
+        text("gndMultipleIslands.description", {count}),
+      ));
+    });
 
   nodes.forEach((node) => {
     if(node.data.simdata !== undefined) return;
@@ -1733,18 +1740,28 @@ export const buildSimulationModel = (
   const referenceCandidates = nodes.flatMap((node) => (
     node.data.simdata?.elements
       ?.map((element) => collectReferenceCandidate(element, node, settings, terminalResolutionContext, issues))
-      .filter((candidate) => candidate !== undefined) || []
+      .filter((candidate) => candidate !== undefined)
+      .map((candidate) => ({...candidate, group: groupByNodeId.get(node.id)})) || []
+  )).sort((a, b) => (
+    (b.currentLimitA - a.currentLimitA) ||
+    a.sourceId.localeCompare(b.sourceId)
   ));
-  const referenceCandidate = referenceCandidates
-    .sort((a, b) => (
-      (b.currentLimitA - a.currentLimitA) ||
-      a.sourceId.localeCompare(b.sourceId)
-    ))[0];
-  const referenceNodeId = referenceCandidate
-    ? pinToCircuitNodeId.get(referenceCandidate.negativePinId)
-    : pins.find((pin) => pin.role === "gnd")?.circuitNodeId;
+  // Each independent circuit gets its own 0 V reference: the strongest source, else a wired ground pin.
+  const referenceNodeIds = Array.from(new Set(groupByNodeId.values())).flatMap((group) => {
+    const candidate = referenceCandidates.find((item) => item.group === group);
+    const referenceNodeId = candidate
+      ? pinToCircuitNodeId.get(candidate.negativePinId)
+      : gndNetCountByGroup.has(group)
+        ? pins.find((pin) => pin.role === "gnd" && groupByNodeId.get(pin.nodeId) === group)?.circuitNodeId
+        : undefined;
+    return referenceNodeId ? [referenceNodeId] : [];
+  });
+  if(referenceNodeIds.length === 0) {
+    const fallback = pins.find((pin) => pin.role === "gnd")?.circuitNodeId;
+    if(fallback) referenceNodeIds.push(fallback);
+  }
 
-  if(!referenceNodeId) {
+  if(referenceNodeIds.length === 0) {
     issues.push(issue(
       "simulation-reference-node:missing",
       text("referenceNodeMissing.title"),
@@ -1947,7 +1964,7 @@ export const buildSimulationModel = (
 
   addVoltageSourceConflictIssues(elements, issues);
 
-  if(issues.some((item) => item.severity === "error") || !referenceNodeId) {
+  if(issues.some((item) => item.severity === "error") || referenceNodeIds.length === 0) {
     return {ok: false, issues};
   }
 
@@ -1970,7 +1987,7 @@ export const buildSimulationModel = (
       elements,
       pins,
       virtualPins,
-      referenceNodeId,
+      referenceNodeIds,
     },
   };
 };
