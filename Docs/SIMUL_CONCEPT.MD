@@ -534,7 +534,7 @@ type SimulationModel = {
   elements: SimulationElement[];
   pins: SimulationPin[];
   virtualPins: SimulationVirtualPin[];
-  referenceNodeId: string;
+  referenceNodeIds: string[];
 };
 ```
 

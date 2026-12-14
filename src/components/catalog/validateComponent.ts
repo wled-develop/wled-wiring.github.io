@@ -149,6 +149,11 @@ export const validateComponentPackage = (componentPackage: ComponentPackage): Co
     addIssue(issues, 'error', 'component.geometry.image.assetId', `Referenced asset "${definition.geometry.image.assetId}" not found in assets.`);
   }
 
+  const traits: unknown = definition.traits;
+  if (traits !== undefined && (typeof traits !== 'object' || traits === null || Array.isArray(traits))) {
+    addIssue(issues, 'error', 'component.traits', 'Traits must be an object like { "passiveJoin": true }.');
+  }
+
   Object.entries(definition.traits ?? {}).forEach(([trait, value]) => {
     if (!(COMPONENT_TRAIT_KEYS as readonly string[]).includes(trait)) {
       addIssue(issues, 'warning', `component.traits.${trait}`, `Unknown trait "${trait}".`);

@@ -28,8 +28,6 @@ const ignoredComponentDataKeys = new Set([
     "wireInfo_crosssectionUnit",
     "wireInfo_color",
     "ledSimulationOptionValues",
-    // Behaviour metadata, not something a user sees or can decline.
-    "traits",
     TEMPLATE_UPDATE_SKIPPED_KEY,
 ]);
 

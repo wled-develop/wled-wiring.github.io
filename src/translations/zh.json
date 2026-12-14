@@ -898,8 +898,8 @@
             },
             "groundMultiple": {
               "title": "存在多个分离的接地网络",
-              "shortDescription": "所有 GND 连接应属于同一个公共接地网络。",
-              "description": "发现 {{count}} 个分离的接地网络。因此电路的不同部分缺少共同参考点。",
+              "shortDescription": "同一电路中的所有 GND 连接应属于同一个公共接地网络。",
+              "description": "在一个相连的电路中发现 {{count}} 个分离的接地网络。因此电路的不同部分缺少共同参考点。",
               "recommendation": "将这些分离的接地网络连接在一起。"
             },
             "mainsLowVoltageMixed": {
@@ -1066,7 +1066,7 @@
             "sourceGroundWireCrossSectionTooSmall": {
               "title": "电源附近 GND 导线过细",
               "shortDescription": "直接连接到电源的 GND 导线无法承受该电源限流值。",
-              "description": "这根 GND 导线直接连接到电源。导线可承载 {{ampacity}} A，需要 {{required}} A。",
+              "description": "这根 GND 导线直接或通过焊点、接线端子连接到电源。导线可承载 {{ampacity}} A，需要 {{required}} A。",
               "recommendation": "请选择更大的截面积，或使用限流值更低的电源。或者，对 GND 导线进行布线或绝缘处理，确保即使在故障情况下也不会与供电导线发生短路。"
             },
             "unfusedSupplyWireCrossSectionTooSmall": {
@@ -1517,7 +1517,7 @@
         },
         "gndMultipleIslands": {
           "title": "存在多个独立的 GND 网络",
-          "description": "仿真需要一个共同的 GND 参考，但找到了 {{count}} 个独立的 GND 网络。"
+          "description": "仿真要求每个电路有一个共同的 GND 参考，但在一个电路中找到了 {{count}} 个独立的 GND 网络。"
         },
         "wireMissingHandle": {
           "title": "导线端点不完整",

@@ -298,6 +298,7 @@ const markGroundConnectorSourceArea = (
   source: SourceLimit,
   edgeNetById: Map<string, CheckNet>,
   discovery: SourceDiscovery,
+  sourceNodeIds: Set<string>,
 ) => {
   const visitedHandles = new Set<string>();
   const queue = [sourceHandle];
@@ -311,6 +312,15 @@ const markGroundConnectorSourceArea = (
     current.connectedEdges.forEach((edge) => {
       if (!netHasGroundClassification(edgeNetById.get(edge.id))) return;
 
+      const other = otherEndpoint(context, edge, current);
+      // Behind a connector, the ground wire of another source belongs to that source (common ground of several PSUs).
+      const belongsToOtherSource = Boolean(
+        current.node.id !== sourceHandle.node.id && other &&
+        other.node.id !== sourceHandle.node.id && sourceNodeIds.has(other.node.id) &&
+        hasFunction(other, 'gnd') && !isInputSideGround(context, other),
+      );
+      if (belongsToOtherSource) return;
+
       addDirectSourceEdge(edge, source, edgeNetById, discovery, {
         isRelevantNet: netHasGroundClassification,
         addSourceNetLimit: false,
@@ -318,7 +328,6 @@ const markGroundConnectorSourceArea = (
       });
       if (!sourceHandle.connectedEdges.includes(edge)) discovery.groundSourceAreaEdgeIds.add(edge.id);
 
-      const other = otherEndpoint(context, edge, current);
       if (!passConnectors || !other || !isPureConnector(other.node)) return;
 
       context.handles
@@ -344,6 +353,12 @@ const discoverSources = (
     sourceNetLimits: new Map<string, SourceLimit[]>(),
   };
 
+  const sourceNodeIds = new Set(context.nodes
+    .filter((node) => (getNodeFieldNumber(node, 'source_current') ?? 0) > 0)
+    .map((node) => node.id));
+  // Wires directly at a source ground pin are never part of the connector area (rule 7 treats them as before).
+  const directGroundPinEdgeIds = new Set<string>();
+
   context.nodes.forEach((node) => {
     const sourceCurrentA = getNodeFieldNumber(node, 'source_current');
     if (sourceCurrentA === undefined || sourceCurrentA <= 0) return;
@@ -361,8 +376,13 @@ const discoverSources = (
 
     sourceHandles
       .filter((handle) => hasFunction(handle, 'gnd'))
-      .forEach((handle) => markGroundConnectorSourceArea(context, handle, source, groundEdgeNetById, discovery));
+      .forEach((handle) => {
+        handle.connectedEdges.forEach((edge) => directGroundPinEdgeIds.add(edge.id));
+        markGroundConnectorSourceArea(context, handle, source, groundEdgeNetById, discovery, sourceNodeIds);
+      });
   });
+
+  directGroundPinEdgeIds.forEach((edgeId) => discovery.groundSourceAreaEdgeIds.delete(edgeId));
 
   return discovery;
 };

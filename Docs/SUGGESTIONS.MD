@@ -17,9 +17,9 @@ Sammlung offener Vorschläge zum Konzept und zur Umsetzung, die noch nicht freig
 
 ## Regeln
 
-- **Mehrere unabhängige Schaltungen (R-02, S-05):** Massenetz-Regel und Simulation je zusammenhängender Schaltung (vom Inhaber grundsätzlich entschieden: erlauben).
-- **Masse hinter Lötpunkten:** Die Quellen-Leitungsregel prüft bei Masse nur die Leitung direkt am Netzteil-Pin (siehe `LEITUNGSQUERSCHNITT_ABSICHERUNG_KONZEPT.MD`). Ein Lötpunkt mit dünnem Abzweig dahinter schaltet die Warnung ab, obwohl der Abzweig ungeschützt bleibt. Erweiterung zusammen mit den übrigen Regeländerungen, mit Regressionsfällen.
-- **Merkmale statt fester IDs (R-01):** `traits` (`passiveJoin`, `twoTerminalPassive`, `ignoredInDc`) und Pin-Bereich `area` statt Namensmustern; optional `rules.ts` nach Themen aufteilen (R-05).
+- **Merkmale im Komponenten-Editor (Rest von R-01):** eigenes Feld für `traits`; heute nur per JSON-Import oder durch Kopieren eines Katalogbauteils.
+- **Pin-Bereich `area` (Rest von R-01):** statt der Namenskonvention `_start`, `_end`, `_middle_N`, die Prüfung, Simulation und Anzeige verwenden.
+- **Aufbau (R-05):** `rules.ts` nach Themen aufteilen.
 
 ## Simulation
 

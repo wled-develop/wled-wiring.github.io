@@ -4,10 +4,11 @@ import { describe, expect, it } from 'vitest';
 
 import { runDiagramCheck } from '../../src/check/runDiagramCheck';
 import { componentCatalog } from '../../src/components/catalog/componentRegistry';
-import { getComponentTraits } from '../../src/components/catalog/componentTraits';
+import { getComponentTraits, isAnalogLedStrip } from '../../src/components/catalog/componentTraits';
 import { runSimulation } from '../../src/simulation/runSimulation';
 import type { SimulationSettings } from '../../src/simulation/simulationTypes';
 import type { ComponentDataType } from '../../src/types';
+import { getComponentUpdateChanges } from '../../src/utils/componentTemplateUpdates';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Model = { nodes: any[]; edges: any[] };
@@ -147,6 +148,53 @@ describe('input ground of a DC/DC converter', () => {
   });
 });
 
+const addSource = (model: Model, id: string, componentId: string, currentA: number) => {
+  const data = template(componentId);
+  data.inputFields!.find((field) => field.technicalID === 'source_current')!.value = currentA;
+  model.nodes.push({ id, type: 'general-component-type', position: { x: 0, y: 0 }, data });
+};
+
+/** Appends a ground wire with the given cross section between two pins. */
+const addWire = (model: Model, id: string, from: [string, string], to: [string, string], mm2: number) => {
+  const base = model.edges.find((edge) => edge.id === 'branch');
+  model.edges.push({
+    ...structuredClone(base), id, source: from[0], sourceHandle: from[1], target: to[0], targetHandle: to[1],
+    data: { ...base.data, physCrosssection: mm2 },
+  });
+};
+
+describe('common ground of several sources', () => {
+  it('judges the ground wire of a small source with that source only', () => {
+    const model = groundThroughConnector(template('SolderJoint'), 1.5);
+    addSource(model, 'small', 'PSU_USB_WIRES', 1);
+    addWire(model, 'small-gnd', ['small', 'GND'], ['joint', 'hid1'], 0.25);
+    expect(sourceWireFindings(model)).toEqual([]);
+  });
+
+  it('leaves the connector backbone rule unchanged for wires at a source ground pin', () => {
+    // Two ground pins of one PSU meet at a solder joint, a thinner wire leads on to a second joint.
+    const model = groundThroughConnector(template('SolderJoint'), 2.5);
+    model.nodes.push({ id: 'joint2', type: 'general-component-type', position: { x: 0, y: 0 }, data: template('SolderJoint') });
+    const branch = model.edges.find((edge) => edge.id === 'branch');
+    branch.target = 'joint2';
+    branch.targetHandle = 'hid1';
+    model.edges.find((edge) => edge.target === 'joint' && edge.source === PSU).data.physCrosssection = 6;
+    addWire(model, 'second-pin', [PSU, 'GND2'], ['joint', 'hid1'], 6);
+    addWire(model, 'onward', ['joint2', 'hid1'], [CONTROLLER, 'GND1'], 2.5);
+    expect(check(model).filter((issue) => issue.fingerprint?.problem.startsWith('connector-ground'))).toEqual([]);
+  });
+});
+
+describe('analog LED strips', () => {
+  it('are recognised by their PWM pins, whatever their id', () => {
+    componentCatalog.core.forEach((component) => {
+      expect(isAnalogLedStrip(component.templateData), component.componentId)
+        .toBe(component.componentId.startsWith('AN_'));
+    });
+    expect(isAnalogLedStrip({ ...template('AN_RGB_24V_120LPM') })).toBe(true);
+  });
+});
+
 describe('component traits (R-01)', () => {
   it('knows the traits of every core component that declares them', () => {
     componentCatalog.core.forEach((component) => {
@@ -157,6 +205,14 @@ describe('component traits (R-01)', () => {
 
   it('keeps core traits in the catalog and puts own traits into the node data', () => {
     expect(template('WAGO_2X')).not.toHaveProperty('traits');
+  });
+
+  it('offers traits added to an own component as an update of placed ones, never for catalog components', () => {
+    const placed = { ...template('WAGO_2X'), technicalID: 'MyTerminal' };
+    const changed = { ...structuredClone(placed), traits: { passiveJoin: true } };
+    expect(getComponentUpdateChanges(placed, changed, '-').map((change) => change.path)).toEqual(['traits']);
+    expect(getComponentUpdateChanges(placed, template('WAGO_2X'), '-').map((change) => change.path))
+      .not.toContain('traits');
   });
 
   it('treats an own component with the trait like a catalog connector', () => {

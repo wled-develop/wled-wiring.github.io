@@ -12,7 +12,7 @@ import { runComponentSpecificRules } from './componentSpecificRules';
 import type { DiagramCheckIssue, DiagramCheckIssueFingerprint, DiagramCheckTarget } from './diagramCheckTypes';
 import { checkWireProtectionRules } from './wireProtection';
 import { circuitGroupByNodeId } from './circuitGroups';
-import { getComponentTraits } from '../components/catalog/componentTraits';
+import { getComponentTraits, isAnalogLedStrip } from '../components/catalog/componentTraits';
 
 export type DiagramCheckRule = {
   id: string;
@@ -1693,14 +1693,10 @@ const checkControlledOutputWithoutControlInput = (context: DiagramCheckContext) 
   })
 );
 
-const isAnalogLedStrip = (node: Node<ComponentDataType>) => (
-  getComponentTraits(node.data).analogLedStrip === true
-);
-
 const checkAnalogLedColorChannelUnconnected = (context: DiagramCheckContext) => (
   Array.from(handlesByNode(context).values()).flatMap((nodeHandles) => {
     const node = nodeHandles[0]?.node;
-    if (!node || !isAnalogLedStrip(node) || !hasAnyConnectedEdge(nodeHandles)) return [];
+    if (!node || !isAnalogLedStrip(node.data) || !hasAnyConnectedEdge(nodeHandles)) return [];
 
     return analogLedColorChannels.flatMap((channel) => {
       const channelHandles = handlesWithAnyFunction(nodeHandles, [channel.fn]);
@@ -1745,7 +1741,7 @@ const pwmSourceHandlesForChannelHandle = (
 const checkAnalogLedColorChannelMultiplePwmSignals = (context: DiagramCheckContext) => (
   Array.from(handlesByNode(context).values()).flatMap((nodeHandles) => {
     const node = nodeHandles[0]?.node;
-    if (!node || !isAnalogLedStrip(node)) return [];
+    if (!node || !isAnalogLedStrip(node.data)) return [];
 
     return analogLedColorChannels.flatMap((channel) => {
       const channelHandles = handlesWithAnyFunction(nodeHandles, [channel.fn]);

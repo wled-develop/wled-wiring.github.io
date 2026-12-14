@@ -153,7 +153,6 @@ export const COMPONENT_TRAIT_KEYS = [
   'twoTerminalPassive', // reported when only one of its two pins is wired
   'ignoredInDc', // no element in the DC simulation
   'polarizedCapacitor', // plus and minus pins must not be swapped
-  'analogLedStrip', // analog LED strip with one pin per colour channel
 ] as const;
 
 export type ComponentTraits = Partial<Record<(typeof COMPONENT_TRAIT_KEYS)[number], boolean>>;

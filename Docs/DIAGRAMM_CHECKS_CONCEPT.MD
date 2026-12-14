@@ -296,7 +296,8 @@ Verhalten, das nicht aus Pin-Funktionen folgt, steht als Merkmal in der Bauteild
 | `twoTerminalPassive` | Meldung, wenn nur einer der zwei Pins verdrahtet ist | Resistor, Kerko, Elko, miniOTOFuse |
 | `ignoredInDc` | kein Element in der DC-Simulation | Kerko, Elko |
 | `polarizedCapacitor` | Pruefung auf vertauschte Polung (Pins `plus`/`minus`) | Elko |
-| `analogLedStrip` | Regeln fuer analoge LED-Streifen | AN_WHITE/AN_RGB/AN_RGB_CCT |
+
+Analoge LED-Streifen brauchen kein Merkmal: LED-Komponenten mit `pwm_in_*`-Pins sind analog (`isAnalogLedStrip`).
 
 Die Anschlussbereiche von LED-Streifen (`_start`, `_end`, `_middle_N`) bleiben eine Namenskonvention der Pin-IDs. Komponentenspezifische Regeln (SN74AHCT125N) haengen weiter an der Bauteil-ID.
 
@@ -1220,7 +1221,7 @@ Gepruefte Farbkanal-Funktionen:
 Ein analoger Streifen gilt fuer diese Regel als relevant, wenn:
 
 - die Komponente ein LED-Element ist,
-- die technische ID mit `AN_` beginnt,
+- die Komponente `pwm_in_*`-Pins hat (analoger Streifen),
 - und die Komponente mindestens eine Wire besitzt. Vollstaendig unverdrahtete Streifen sollen nicht sofort mehrere Farbwarnungen erzeugen; dafuer bleibt `isolatedComponent` zustaendig.
 
 Pro vorhandener Farbe wird geprueft:
@@ -1256,7 +1257,7 @@ Gepruefte Farbkanal-Funktionen:
 Ein analoger Streifen gilt fuer diese Regel als relevant, wenn:
 
 - die Komponente ein LED-Element ist,
-- die technische ID mit `AN_` beginnt,
+- die Komponente `pwm_in_*`-Pins hat (analoger Streifen),
 - und mindestens ein Handle des jeweiligen Farbkanals angeschlossen ist.
 
 Pro vorhandener Farbe wird geprueft:
