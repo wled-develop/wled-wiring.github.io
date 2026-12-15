@@ -379,3 +379,9 @@ textarea.info-node-textarea {
   border-radius: 4px;
   transition: outline-color 0.2s ease;
 }
+
+/* TODO 101: no text selection started on the canvas (the native drag itself is stopped in App.tsx). */
+.react-flow {
+  user-select: none;
+  -webkit-user-select: none;
+}
