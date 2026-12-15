@@ -253,7 +253,7 @@ const stampVoltageSource = (
 const createCircuitNodeIndexById = (model: SimulationModel) => {
   const nodeIndexById = new Map<string, number>();
   model.circuitNodes.forEach((node) => {
-    if(node.id === model.referenceNodeId) return;
+    if(model.referenceNodeIds.includes(node.id)) return;
     nodeIndexById.set(node.id, nodeIndexById.size);
   });
   return nodeIndexById;
@@ -873,7 +873,7 @@ const collectActiveCircuitNodeIds = (
     adjacency.set(b, [...(adjacency.get(b) ?? []), a]);
   };
 
-  activeCircuitNodeIds.add(model.referenceNodeId);
+  model.referenceNodeIds.forEach(addActive);
   model.elements.forEach((element) => {
     if(element.type === "voltageSource") {
       addActive(element.terminals.positive);
@@ -1069,7 +1069,7 @@ const voltageForCircuitNode = (
   circuitNodeId: string | undefined,
 ) => {
   if(!circuitNodeId) return undefined;
-  if(circuitNodeId === model.referenceNodeId) return 0;
+  if(model.referenceNodeIds.includes(circuitNodeId)) return 0;
 
   const index = circuitNodeIndexById.get(circuitNodeId);
   return index !== undefined ? values[index] : undefined;

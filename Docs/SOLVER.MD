@@ -34,7 +34,7 @@ Der Modellaufbau erzeugt echte Circuit-Nodes, nicht nur Check-Netze.
 - Kurzschlussbruecken vereinigen Circuit-Nodes per Union-Find.
 - Check-Netze bleiben als Validierungs- und Gruppierungsinformation erhalten.
 
-Die Referenz `0 V` wird an die negative Seite der Spannungsquelle mit dem hoechsten Stromlimit gelegt. Wenn es keine eindeutige GND-Insel gibt, bricht die Simulation ab.
+Je zusammenhaengender Schaltung wird eine Referenz `0 V` an die negative Seite ihrer Spannungsquelle mit dem hoechsten Stromlimit gelegt (`referenceNodeIds`). Hat eine Schaltung mehr als eine GND-Insel, bricht die Simulation ab.
 
 ## Sparse Matrix
 
@@ -166,7 +166,7 @@ Wenn eine LED-Komponente noch alte direkte LED-Simulationsparameter verwendet od
 ## Iterationsablauf
 
 1. Kurzschlussbruecken zusammenfassen.
-2. Circuit-Nodes nummerieren, Referenz entfernen.
+2. Circuit-Nodes nummerieren, Referenzen entfernen.
 3. Startwerte setzen:
    - PSU: `U_nominal`
    - DCDC: `outputVoltageV`
@@ -213,7 +213,7 @@ Interne Rechnung:
 Der Solver bricht ab, wenn:
 
 - kein GND-Referenzknoten vorhanden ist
-- mehrere getrennte GND-Inseln vorhanden sind
+- eine zusammenhaengende Schaltung mehrere getrennte GND-Inseln hat
 - Matrix singulaer ist
 - ein Wire keine gueltige Laenge oder keinen gueltigen Querschnitt hat
 - ein relevantes Element auf einen fehlenden Pin verweist

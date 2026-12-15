@@ -551,6 +551,7 @@ const buildComponentFingerprint = (pkg: ComponentPackage): string =>
     handles: pkg.component.handles,
     fields: pkg.component.fields,
     internalConnections: pkg.component.internalConnections,
+    traits: pkg.component.traits,
     simulation: pkg.component.simulation,
     runtime: pkg.component.runtime,
     assets: pkg.assets,

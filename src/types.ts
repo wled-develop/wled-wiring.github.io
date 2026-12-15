@@ -145,7 +145,20 @@ export type HandleDataType = {
   };
   
 
+/** Behaviour a component has in the diagram check and the simulation, declared by its definition (R-01). */
+export const COMPONENT_TRAIT_KEYS = [
+  'passiveJoin', // all pins are one electrical node (solder joint, terminal block)
+  'seriesResistor', // two pins that pass signals in series
+  'passiveSignal', // its pins do not count as signal inputs
+  'twoTerminalPassive', // reported when only one of its two pins is wired
+  'ignoredInDc', // no element in the DC simulation
+  'polarizedCapacitor', // plus and minus pins must not be swapped
+] as const;
+
+export type ComponentTraits = Partial<Record<(typeof COMPONENT_TRAIT_KEYS)[number], boolean>>;
+
   export type ComponentDataType = {
+    traits?: ComponentTraits;
     name: string;
     description: string;
     technicalID: string;

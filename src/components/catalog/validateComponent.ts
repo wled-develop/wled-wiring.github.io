@@ -1,5 +1,6 @@
 import type { ComponentSimulationElementUse, SimulationParameterRef } from '../../simulation/simulationTypes';
 import type { ComponentPackage, HandleFunction, LocalizedText } from './componentSchema';
+import { COMPONENT_TRAIT_KEYS } from '../../types';
 
 export type ComponentValidationSeverity = 'error' | 'warning';
 
@@ -147,6 +148,19 @@ export const validateComponentPackage = (componentPackage: ComponentPackage): Co
   if (definition.geometry.image?.assetId && !assetIdSet.has(definition.geometry.image.assetId)) {
     addIssue(issues, 'error', 'component.geometry.image.assetId', `Referenced asset "${definition.geometry.image.assetId}" not found in assets.`);
   }
+
+  const traits: unknown = definition.traits;
+  if (traits !== undefined && (typeof traits !== 'object' || traits === null || Array.isArray(traits))) {
+    addIssue(issues, 'error', 'component.traits', 'Traits must be an object like { "passiveJoin": true }.');
+  }
+
+  Object.entries(definition.traits ?? {}).forEach(([trait, value]) => {
+    if (!(COMPONENT_TRAIT_KEYS as readonly string[]).includes(trait)) {
+      addIssue(issues, 'warning', `component.traits.${trait}`, `Unknown trait "${trait}".`);
+    } else if (typeof value !== 'boolean') {
+      addIssue(issues, 'error', `component.traits.${trait}`, `Trait "${trait}" must be true or false.`);
+    }
+  });
 
   const handleIds = definition.handles.map((handle) => handle.id);
   const handleIdSet = new Set(handleIds);

@@ -897,8 +897,8 @@
             },
             "groundMultiple": {
               "title": "Multiple separate ground nets",
-              "shortDescription": "All GND connections must belong to one common ground net.",
-              "description": "{{count}} separate ground nets were found. Parts of the circuit therefore do not share a common reference.",
+              "shortDescription": "All GND connections of a circuit must belong to one common ground net.",
+              "description": "{{count}} separate ground nets were found in one connected circuit. Parts of the circuit therefore do not share a common reference.",
               "recommendation": "Connect the separate ground nets together."
             },
             "mainsLowVoltageMixed": {
@@ -1064,8 +1064,8 @@
             },
             "sourceGroundWireCrossSectionTooSmall": {
               "title": "Ground wire at source is too small",
-              "shortDescription": "A ground wire directly at an energy source is too small for the source current limit.",
-              "description": "This ground wire is directly connected to an energy source. The wire can carry {{ampacity}} A; {{required}} A is required.",
+              "shortDescription": "A ground wire close to an energy source is too small for the source current limit.",
+              "description": "This ground wire is connected to an energy source, directly or through solder joints or terminals. The wire can carry {{ampacity}} A; {{required}} A is required.",
               "recommendation": "Choose a larger cross section or an energy source with a lower current limit. Alternatively, route or insulate the ground wire so that a short circuit with supply wires is excluded even under fault conditions."
             },
             "unfusedSupplyWireCrossSectionTooSmall": {
@@ -1516,7 +1516,7 @@
         },
         "gndMultipleIslands": {
           "title": "Multiple separate GND nets",
-          "description": "Simulation needs one common GND reference, but {{count}} separate GND nets were found."
+          "description": "Simulation needs one common GND reference per circuit, but {{count}} separate GND nets were found in one circuit."
         },
         "wireMissingHandle": {
           "title": "Wire endpoint is incomplete",

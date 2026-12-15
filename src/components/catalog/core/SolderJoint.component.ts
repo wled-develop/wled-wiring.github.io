@@ -30,6 +30,9 @@ export default defineComponent({
         0.5
       ]
     },
+    "traits": {
+      "passiveJoin": true
+    },
     "handles": [
       {
         "id": "hid1",

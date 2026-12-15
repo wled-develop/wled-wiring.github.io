@@ -2,6 +2,7 @@ import type {
   ComponentDataType,
   ComponentGroupType,
   ComponentInternalConnectionType,
+  ComponentTraits,
   DirectionType,
   GeneralComponent,
   HandleAlignType,
@@ -182,6 +183,7 @@ export type ComponentDefinition = {
   display: ComponentDisplayDefinition;
   geometry: ComponentGeometryDefinition;
   physical?: ComponentPhysicalDefinition;
+  traits?: ComponentTraits;
   handles: ComponentHandleDefinition[];
   fields?: ComponentFieldDefinition[];
   internalConnections?: ComponentInternalConnectionDefinition[];

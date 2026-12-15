@@ -25,6 +25,9 @@ export default defineComponent({
       "resizableX": false,
       "borderWidth": 2
     },
+    "traits": {
+      "passiveJoin": true
+    },
     "handles": [
       {
         "id": "1",

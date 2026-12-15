@@ -3,6 +3,7 @@ import type { Node } from '@xyflow/react';
 import type { ComponentDataType, HandleDataType, CompInputFieldDataType, CompSelectFieldDataType } from '../types';
 import type { ComponentPackage, ComponentHandleDefinition, ComponentFieldDefinition, LocalizedText } from '../components/catalog/componentSchema';
 import i18n from '../i18n';
+import { getComponentTraits } from '../components/catalog/componentTraits';
 
 const reactFlowPositionToSchemaPosition = (position: string): 'left' | 'right' | 'top' | 'bottom' => {
   if (position === 'left' || position === 'right' || position === 'top' || position === 'bottom') return position;
@@ -232,6 +233,7 @@ export const diagramNodeToComponentPackage = (node: Node<ComponentDataType>): Co
       handles: data.handles?.map(convertHandle) || [],
       fields: convertFields(data),
       internalConnections: data.internalConnections,
+      ...(Object.keys(getComponentTraits(data)).length > 0 ? { traits: getComponentTraits(data) } : {}),
       simulation: data.simdata,
       runtime: extractRuntimeDefinition(data),
     },

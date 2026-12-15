@@ -897,8 +897,8 @@
             },
             "groundMultiple": {
               "title": "Mehrere getrennte Ground-Netze",
-              "shortDescription": "Alle GND-Verbindungen müssen zu einem gemeinsamen Ground-Netz gehören.",
-              "description": "Es wurden {{count}} getrennte Ground-Netze gefunden. Dadurch fehlt eine gemeinsame Referenz zwischen Teilen der Schaltung.",
+              "shortDescription": "Alle GND-Verbindungen einer Schaltung müssen zu einem gemeinsamen Ground-Netz gehören.",
+              "description": "In einer zusammenhängenden Schaltung wurden {{count}} getrennte Ground-Netze gefunden. Dadurch fehlt eine gemeinsame Referenz zwischen Teilen der Schaltung.",
               "recommendation": "Verbinde die getrennten GND-Netze miteinander."
             },
             "mainsLowVoltageMixed": {
@@ -1064,8 +1064,8 @@
             },
             "sourceGroundWireCrossSectionTooSmall": {
               "title": "GND-Leitung an Quelle zu klein",
-              "shortDescription": "Eine direkt quellennahe GND-Leitung ist für das Stromlimit der Quelle zu klein.",
-              "description": "Die GND-Leitung ist direkt an eine Energiequelle angeschlossen. Die Leitung kann {{ampacity}} A tragen, erforderlich sind {{required}} A.",
+              "shortDescription": "Eine quellennahe GND-Leitung ist für das Stromlimit der Quelle zu klein.",
+              "description": "Die GND-Leitung ist direkt oder über Lötpunkte bzw. Klemmen an eine Energiequelle angeschlossen. Die Leitung kann {{ampacity}} A tragen, erforderlich sind {{required}} A.",
               "recommendation": "Wähle einen größeren Querschnitt oder eine Energiequelle mit kleinerem Stromlimit. Alternativ verlege oder isoliere die GND-Leitung so, dass ein Kurzschluss mit Versorgungsleitungen auch im Fehlerfall ausgeschlossen ist."
             },
             "unfusedSupplyWireCrossSectionTooSmall": {
@@ -1516,7 +1516,7 @@
         },
         "gndMultipleIslands": {
           "title": "Mehrere getrennte GND-Netze",
-          "description": "Die Simulation braucht einen gemeinsamen GND-Bezug, es wurden aber {{count}} getrennte GND-Netze gefunden."
+          "description": "Die Simulation braucht je Schaltung einen gemeinsamen GND-Bezug, in einer Schaltung wurden aber {{count}} getrennte GND-Netze gefunden."
         },
         "wireMissingHandle": {
           "title": "Leitungsende ist unvollständig",

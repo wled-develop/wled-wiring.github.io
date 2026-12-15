@@ -10,7 +10,10 @@ import { applyComponentTemplateUpdatesToNodes } from '../../src/utils/componentT
 const EXAMPLES_DIR = path.resolve('test_examples');
 const examples = fs.readdirSync(EXAMPLES_DIR).filter((file) => /^example\d+\.json$/.test(file)).sort();
 
-const EXPECTED_FINDINGS: Record<string, string[]> = {};
+const EXPECTED_FINDINGS: Record<string, string[]> = {
+  // Thin ground branch behind a solder joint, reported since WR9 (TODO 79). The owner revises example 1.
+  'example1.json': ['source-wire-cross-section-too-small-16'],
+};
 
 describe('test examples', () => {
   it.each(examples)('%s passes the diagram check', (file) => {

@@ -11,6 +11,8 @@ import { describeHandle } from './checkContext';
 import { runComponentSpecificRules } from './componentSpecificRules';
 import type { DiagramCheckIssue, DiagramCheckIssueFingerprint, DiagramCheckTarget } from './diagramCheckTypes';
 import { checkWireProtectionRules } from './wireProtection';
+import { circuitGroupByNodeId } from './circuitGroups';
+import { getComponentTraits, isAnalogLedStrip } from '../components/catalog/componentTraits';
 
 export type DiagramCheckRule = {
   id: string;
@@ -188,7 +190,7 @@ const isTechnicalComponent = (node: Node<ComponentDataType>) => (
 );
 
 const isPassiveConnectorComponent = (node: Node<ComponentDataType>) => (
-  ['SolderJoint', 'WAGO_2X', 'WAGO_3X', 'WAGO_5X'].includes(node.data.technicalID)
+  getComponentTraits(node.data).passiveJoin === true
 );
 
 const diagramIssueOptions = (
@@ -608,7 +610,7 @@ const nodeHasInvalidUsbPowerConnection = (
 );
 
 const isPassiveSignalComponent = (handle: CheckHandle) => (
-  ['Kerko', 'Resistor'].includes(handle.node.data.technicalID)
+  getComponentTraits(handle.node.data).passiveSignal === true
 );
 
 const handlesWithAnyFunction = (handles: CheckHandle[], functions: string[]) => (
@@ -1691,14 +1693,10 @@ const checkControlledOutputWithoutControlInput = (context: DiagramCheckContext) 
   })
 );
 
-const isAnalogLedStrip = (node: Node<ComponentDataType>) => (
-  node.data.group === 'led' && node.data.technicalID.startsWith('AN_')
-);
-
 const checkAnalogLedColorChannelUnconnected = (context: DiagramCheckContext) => (
   Array.from(handlesByNode(context).values()).flatMap((nodeHandles) => {
     const node = nodeHandles[0]?.node;
-    if (!node || !isAnalogLedStrip(node) || !hasAnyConnectedEdge(nodeHandles)) return [];
+    if (!node || !isAnalogLedStrip(node.data) || !hasAnyConnectedEdge(nodeHandles)) return [];
 
     return analogLedColorChannels.flatMap((channel) => {
       const channelHandles = handlesWithAnyFunction(nodeHandles, [channel.fn]);
@@ -1743,7 +1741,7 @@ const pwmSourceHandlesForChannelHandle = (
 const checkAnalogLedColorChannelMultiplePwmSignals = (context: DiagramCheckContext) => (
   Array.from(handlesByNode(context).values()).flatMap((nodeHandles) => {
     const node = nodeHandles[0]?.node;
-    if (!node || !isAnalogLedStrip(node)) return [];
+    if (!node || !isAnalogLedStrip(node.data)) return [];
 
     return analogLedColorChannels.flatMap((channel) => {
       const channelHandles = handlesWithAnyFunction(nodeHandles, [channel.fn]);
@@ -1834,7 +1832,7 @@ const checkComponentHasOnlyOneTerminalConnected = (context: DiagramCheckContext)
   Array.from(handlesByNode(context).values()).flatMap((nodeHandles) => {
     const node = nodeHandles[0]?.node;
     if (!node || !isTechnicalComponent(node) || isPassiveConnectorComponent(node)) return [];
-    if (!['Resistor', 'Kerko', 'Elko', 'miniOTOFuse'].includes(node.data.technicalID)) return [];
+    if (!getComponentTraits(node.data).twoTerminalPassive) return [];
     if (nodeHandles.length !== 2) return [];
 
     const connectedHandles = nodeHandles.filter((handle) => handle.connectedEdges.length > 0);
@@ -1860,7 +1858,7 @@ const checkComponentHasOnlyOneTerminalConnected = (context: DiagramCheckContext)
 const checkCapacitorPolarityMismatch = (context: DiagramCheckContext) => (
   Array.from(handlesByNode(context).values()).flatMap((nodeHandles) => {
     const node = nodeHandles[0]?.node;
-    if (!node || node.data.technicalID !== 'Elko') return [];
+    if (!node || !getComponentTraits(node.data).polarizedCapacitor) return [];
 
     const plus = nodeHandles.find((handle) => handle.handle.hid.toLowerCase().includes('plus'));
     const minus = nodeHandles.find((handle) => handle.handle.hid.toLowerCase().includes('minus'));
@@ -2059,6 +2057,17 @@ const checkUnusedRequiredFunctionalGroup = (context: DiagramCheckContext) => (
   })
 );
 
+/** Ground nets per independent circuit (R-02): only nets of the same circuit must be one common ground. */
+const groundNetsByCircuit = (context: DiagramCheckContext, gndNets: CheckNet[]) => {
+  const groupByNodeId = circuitGroupByNodeId(context.nodes, context.edges);
+  const netsByGroup = new Map<string, CheckNet[]>();
+  gndNets.forEach((net) => {
+    const group = groupByNodeId.get(net.componentIds[0]) ?? net.id;
+    netsByGroup.set(group, [...(netsByGroup.get(group) || []), net]);
+  });
+  return Array.from(netsByGroup.values());
+};
+
 const runNetworkRules = (context: DiagramCheckContext, settings: DiagramCheckSettings) => {
   const issues: DiagramCheckIssue[] = [
     ...checkWireConnectedToHiddenOrMissingHandle(context),
@@ -2090,18 +2099,23 @@ const runNetworkRules = (context: DiagramCheckContext, settings: DiagramCheckSet
     ));
   }
 
-  if (gndNets.length >= 2) {
-    gndNets.forEach((net) => priorityBlockedNetIds.add(net.id));
-    issues.push(translatedIssue(
-      'network-rules',
-      'groundMultiple',
-      'network-ground-multiple',
-      'error',
-      { count: gndNets.length },
-      gndNets.flatMap(netTargets),
-      diagramIssueOptions('ground-multiple', 70, 20),
-    ));
-  }
+  groundNetsByCircuit(context, gndNets)
+    .filter((circuitGndNets) => circuitGndNets.length >= 2)
+    .forEach((circuitGndNets, index) => {
+      // The first finding keeps the ids of a diagram with a single circuit.
+      const suffix = index === 0 ? '' : `-${index + 1}`;
+      circuitGndNets.forEach((net) => priorityBlockedNetIds.add(net.id));
+      const options = diagramIssueOptions('ground-multiple', 70, 20);
+      issues.push(translatedIssue(
+        'network-rules',
+        'groundMultiple',
+        `network-ground-multiple${suffix}`,
+        'error',
+        { count: circuitGndNets.length },
+        circuitGndNets.flatMap(netTargets),
+        { ...options, fingerprint: { scope: 'diagram', key: `diagram${suffix}`, problem: 'ground-multiple' } },
+      ));
+    });
 
   componentLinkedNets
     .filter((net) => (

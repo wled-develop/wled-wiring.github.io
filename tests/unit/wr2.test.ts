@@ -73,11 +73,14 @@ describe('simulation issue texts (S-04)', () => {
     });
     const a = copy('-a');
     const b = copy('-b');
+    // One data wire from circuit a to circuit b makes it one circuit: separate circuits are allowed since WR9.
+    const data = b.edges.find((edge) => edge.sourceHandle === 'DAT')!;
+    data.source = data.source.replace(/-b$/, '-a');
     const result = runSimulation([...a.nodes, ...b.nodes], [...a.edges, ...b.edges], { ledColorMode: 'RGB_WHITE', brightnessPercent: 100 });
     const islands = result.issues.find((issue) => issue.id === 'simulation-gnd-reference:multiple-islands');
     expect(islands?.titleMessage?.key).toBe('sidebar.simulation.issues.gndMultipleIslands.title');
     expect(islands?.descriptionMessage?.options).toEqual({ count: 2 });
-    expect(islands?.description).toBe('Simulation needs one common GND reference, but 2 separate GND nets were found.');
+    expect(islands?.description).toBe('Simulation needs one common GND reference per circuit, but 2 separate GND nets were found in one circuit.');
   });
 
   it('counts the custom-component warning for the simulation status (S-06)', () => {

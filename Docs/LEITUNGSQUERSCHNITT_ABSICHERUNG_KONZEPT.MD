@@ -219,7 +219,7 @@ Praezise Erkennung:
    - GND-Edges liegen in einem `elementary` Netz mit `gnd_net_type`.
 4. Erweiterung fuer Supply ueber reine Verbindungselemente:
    - Starte vom Supply-Source-Handle.
-   - Folge nur Wires und pure Connector-Komponenten (`SolderJoint`, `WAGO_2X`, `WAGO_3X`, `WAGO_5X`) in Supply- bzw. USB-Power-Netzen.
+   - Folge nur Wires und pure Connector-Komponenten (Merkmal `passiveJoin`: `SolderJoint`, `WAGO_2X`, `WAGO_3X`, `WAGO_5X`) in Supply- bzw. USB-Power-Netzen.
    - Markiere alle Supply-Wires in diesem reinen Connector-Bereich als direkt quellenangebunden.
    - Stoppe an jeder Nicht-Connector-Komponente und an Sicherungsgrenzen.
 5. Fuer jede markierte Wire:
@@ -229,7 +229,9 @@ Praezise Erkennung:
 Wichtig:
 
 - Fuer GND wird die direkt an der Quelle angeschlossene GND-Wire ueber die Elementary-Netzsicht geprueft.
-- Die Connector-Erweiterung fuer direkte Quellenanbindung gilt nur fuer Supply bzw. USB-Power, nicht fuer GND. Das folgt der Aufgabenentscheidung und vermeidet zusaetzliche GND-Reachability-Annahmen.
+- Die Connector-Erweiterung gilt auch fuer GND (Entscheidung 2026-12-14, TODO 79): Ein Loetpunkt oder eine WAGO-Klemme schuetzt einen duennen Masseabzweig nicht. Die Wires hinter reinen Verbindern erhalten dieselbe Warnung `sourceGroundWireCrossSectionTooSmall`; fuer Regel 7 (GND zwischen Verbindern) zaehlen sie weiter wie bisher.
+- Gemeinsame Masse mehrerer Quellen: Hinter einem Verbinder gehoert die Wire, die am Masse-Pin einer anderen Quelle endet, zu dieser Quelle und wird nicht zusaetzlich bewertet. Abzweige zu Verbrauchern werden gegen die groesste erreichbare Quelle bewertet.
+- Ausnahme Eingangsmasse: Verweist ein GND-Pin ueber `relatedToHandle` nur auf Versorgungseingaenge (DCDC `GND1` -> `IN`), gilt der `source_current` der Komponente nur fuer die direkt angeschlossene Wire, nicht hinter Verbindern.
 - Bei USB-Wires ist in der Regel klar, dass Supply und GND gemeinsam im Kabel gefuehrt werden. Deshalb wird `usb_net_type` in die Ampacity-Pruefung einbezogen; AWG26/AWG28 werden ueber die festen USB-Sonderwerte bewertet.
 - Bei DCDC-Komponenten gilt `source_current` fuer die energieliefernde Ausgangsseite. Eingangsleitungen des DCDC werden nicht ueber den DCDC-`source_current` als Quelle bewertet.
 
@@ -534,7 +536,7 @@ Neue Regression-Cases in `simulation_test\diagram_checks` bzw. bestehendem Diagr
 ## Entschiedene Punkte
 
 1. Leitungsverlegung und Umgebungstemperatur werden im Diagramm-Export gespeichert, nicht nur global in `localStorage`.
-2. Die Connector-Erweiterung fuer direkte Quellenanbindung gilt nur fuer Supply bzw. USB-Power, nicht fuer GND.
+2. Die Connector-Erweiterung fuer direkte Quellenanbindung gilt fuer Supply bzw. USB-Power und (seit TODO 79) fuer GND; dort endet sie an Massewires einer anderen Quelle.
 3. AWG26 und AWG28 werden als USB-Sonderwerte unterstuetzt: AWG26 = `1.3 A`, AWG28 = `0.85 A`; beide unabhaengig von Verlegung und Temperatur.
 4. Bei nicht auswertbarem Sicherungsnennwert wird keine neue Diagnose eingefuehrt; `fuseCurrentMissingOrUnderspecified` reicht.
 5. `source_current` bei DCDC-Komponenten gilt fuer den energieliefernden Ausgangsstrom.
