@@ -254,6 +254,23 @@
     "title": "Component editor",
     "valid": "valid",
     "invalid": "invalid",
+    "jsonNotApplied": "JSON not applied yet",
+    "jsonSyntaxError": "JSON has errors",
+    "pathLabels": {
+      "handle": "Pin",
+      "field": "Field",
+      "connection": "Connection",
+      "simulationElement": "Simulation element",
+      "simulationPort": "Simulation port",
+      "asset": "Asset",
+      "component": "Component"
+    },
+    "saveWarnings": {
+      "noPins": "The component has no pins.",
+      "noImage": "The component has no image (the default image path does not exist).",
+      "defaultId": "The component ID is still the default \"MyComponent\".",
+      "defaultName": "The name is still the default \"My component\"."
+    },
     "actions": {
       "new": "New",
       "openCore": "Open built-in component",
@@ -300,7 +317,7 @@
       "group": "Group",
       "showName": "Show name",
       "imageUrl": "Image URL",
-      "imageUrlHint": "Enter an image URL or upload an image (will be embedded).",
+      "imageUrlHint": "Enter an image URL or upload an image (embedded, up to 256 kB; larger pictures are scaled down automatically).",
       "imageWidth": "Component width (px)",
       "imageHeight": "Component height (px)",
       "rotation": "Rotation",
@@ -442,7 +459,11 @@
       "showNameIfSelected": "Show field name only when the field is selected.",
       "displayName": "Show field name in the component label.",
       "customImage": "Use a custom image instead of the default control.",
-      "nudgeHint": "Move 1 px (hold Shift for 10 px)"
+      "nudgeHint": "Move 1 px (hold Shift for 10 px)",
+      "nudgeUp": "Move pin up",
+      "nudgeDown": "Move pin down",
+      "nudgeLeft": "Move pin left",
+      "nudgeRight": "Move pin right"
     },
     "fieldUi": {
       "displayName": "Show name",
@@ -597,7 +618,8 @@
       "title": "Preview",
       "selectedHandle": "Selected pin",
       "selectHandle": "Select pin",
-      "nudge": "Move by 1 px"
+      "nudge": "Move by 1 px",
+      "unavailable": "No preview possible. Check the validation messages below."
     },
     "validation": {
       "title": "Validation",
@@ -665,6 +687,19 @@
       "noSimulationElements": "No simulation elements yet. Add one to edit its properties.",
       "noSimulationPorts": "No simulation ports yet.",
       "imageUploadFailed": "Failed to upload image.",
+      "storageFull": "Not saved: the browser storage is full. Remove other drafts or local components, or use a smaller image.",
+      "autosaveFailed": "Automatic backup is not possible: the browser storage is full. Save or export the component.",
+      "imageTooLarge": "The image is too large (limit 256 kB) and could not be reduced. Use a smaller image; SVG files are not changed.",
+      "imageResized": "The image was scaled down to {{width}} × {{height}} px to fit the 256 kB limit.",
+      "jsonApplied": "The JSON changes were applied.",
+      "jsonInvalidLeaveTitle": "The JSON has errors. Leave and discard your JSON changes?",
+      "jsonDiscard": "Discard JSON changes",
+      "jsonNotObject": "The JSON must be an object.",
+      "jsonIncomplete": "The JSON is incomplete or has the wrong type at: {{path}}.",
+      "jsonUnknownAsset": "Unknown embedded image placeholder: {{ids}}. Keep the placeholders of existing images unchanged.",
+      "saveLocalInvalid": "Not saved: the component has {{count}} error(s). First: {{message}}",
+      "saveWarningsTitle": "Save this component anyway?",
+      "saveAnyway": "Save anyway",
       "complexRuntimeHint": "Complex runtime options (LED simulation, input fields box) are now in their respective tabs.",
       "inputFieldsBoxHint": "Position and styling of the input fields box is configured below.",
       "noLedSimulationOptions": "No digital LED simulation options defined.",
@@ -745,6 +780,7 @@
       "searchPlaceholder": "Search components...",
       "allGroups": "All",
       "noResults": "No components found",
+      "localResults": "Custom Components",
       "popoverTitle": "Component info",
       "addButtonText": "Add to diagramm",
       "updateButtonText": "Update this component",

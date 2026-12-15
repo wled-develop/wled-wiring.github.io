@@ -72,15 +72,21 @@ export const saveLocalPackage = (pkg: ComponentPackage): string | null => {
     schemaVersion: 1,
   };
 
-  const index = getIndex();
-  if (!index.includes(id)) {
-    index.push(id);
-    setIndex(index);
-  }
-
+  let previous: string | null = null;
+  try { previous = localStorage.getItem(packageKey(id)); } catch { /* ignore */ }
   try {
     localStorage.setItem(packageKey(id), JSON.stringify(packageToStore));
+    // Index after the data, so that a full storage does not leave an entry without data.
+    const index = getIndex();
+    if (!index.includes(id)) {
+      index.push(id);
+      setIndex(index);
+    }
   } catch {
+    // A failed overwrite leaves the earlier saved version untouched; a failed first save leaves nothing behind.
+    if (previous === null) {
+      try { localStorage.removeItem(packageKey(id)); } catch { /* ignore */ }
+    }
     return null;
   }
 

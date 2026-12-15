@@ -254,6 +254,23 @@
     "title": "Komponenten-Editor",
     "valid": "gültig",
     "invalid": "ungültig",
+    "jsonNotApplied": "JSON noch nicht übernommen",
+    "jsonSyntaxError": "JSON enthält Fehler",
+    "pathLabels": {
+      "handle": "Pin",
+      "field": "Feld",
+      "connection": "Verbindung",
+      "simulationElement": "Simulationselement",
+      "simulationPort": "Simulationsanschluss",
+      "asset": "Bild-Datei",
+      "component": "Komponente"
+    },
+    "saveWarnings": {
+      "noPins": "Die Komponente hat keine Pins.",
+      "noImage": "Die Komponente hat kein Bild (der Standard-Bildpfad existiert nicht).",
+      "defaultId": "Die Komponenten-ID ist noch der Standardwert „MyComponent“.",
+      "defaultName": "Der Name ist noch der Standardwert „My component“."
+    },
     "actions": {
       "new": "Neu",
       "openCore": "Eingebaute Komponente öffnen",
@@ -300,7 +317,7 @@
       "group": "Gruppe",
       "showName": "Name anzeigen",
       "imageUrl": "Bild-URL",
-      "imageUrlHint": "Gib eine Bild-URL ein oder lade ein Bild hoch (wird eingebettet).",
+      "imageUrlHint": "Gib eine Bild-URL ein oder lade ein Bild hoch (wird eingebettet, bis 256 kB; größere Bilder werden automatisch verkleinert).",
       "imageWidth": "Komponentenbreite (px)",
       "imageHeight": "Komponentenhöhe (px)",
       "rotation": "Rotation",
@@ -442,7 +459,11 @@
       "showNameIfSelected": "Feldnamen nur anzeigen, wenn das Feld ausgewählt ist.",
       "displayName": "Feldnamen im Komponenten-Label anzeigen.",
       "customImage": "Benutzerdefiniertes Bild anstelle des Standard-Steuerelements verwenden.",
-      "nudgeHint": "Um 1 px verschieben (Shift gedrückt halten für 10 px)"
+      "nudgeHint": "Um 1 px verschieben (Shift gedrückt halten für 10 px)",
+      "nudgeUp": "Pin nach oben verschieben",
+      "nudgeDown": "Pin nach unten verschieben",
+      "nudgeLeft": "Pin nach links verschieben",
+      "nudgeRight": "Pin nach rechts verschieben"
     },
     "fieldUi": {
       "displayName": "Name anzeigen",
@@ -597,7 +618,8 @@
       "title": "Vorschau",
       "selectedHandle": "Ausgewählter Anschluss",
       "selectHandle": "Anschluss auswählen",
-      "nudge": "Um 1 px verschieben"
+      "nudge": "Um 1 px verschieben",
+      "unavailable": "Keine Vorschau möglich. Prüfe die Meldungen unten."
     },
     "validation": {
       "title": "Validierung",
@@ -665,6 +687,19 @@
       "noSimulationElements": "Noch keine Simulationselemente vorhanden. Füge ein Simulationselement hinzu, um seine Eigenschaften zu bearbeiten.",
       "noSimulationPorts": "Noch keine Simulationsports vorhanden.",
       "imageUploadFailed": "Bild konnte nicht geladen werden.",
+      "storageFull": "Nicht gespeichert: Der Browser-Speicher ist voll. Lösche andere Entwürfe oder lokale Komponenten oder nimm ein kleineres Bild.",
+      "autosaveFailed": "Automatische Sicherung nicht möglich: Der Browser-Speicher ist voll. Speichere oder exportiere die Komponente.",
+      "imageTooLarge": "Das Bild ist zu groß (Grenze 256 kB) und ließ sich nicht verkleinern. Nimm ein kleineres Bild; SVG-Dateien werden nicht verändert.",
+      "imageResized": "Das Bild wurde auf {{width}} × {{height}} px verkleinert, damit es in die Grenze von 256 kB passt.",
+      "jsonApplied": "Die JSON-Änderungen wurden übernommen.",
+      "jsonInvalidLeaveTitle": "Das JSON enthält Fehler. Verlassen und die JSON-Änderungen verwerfen?",
+      "jsonDiscard": "JSON-Änderungen verwerfen",
+      "jsonNotObject": "Das JSON muss ein Objekt sein.",
+      "jsonIncomplete": "Das JSON ist unvollständig oder hat an dieser Stelle den falschen Typ: {{path}}.",
+      "jsonUnknownAsset": "Unbekannter Platzhalter für ein eingebettetes Bild: {{ids}}. Lass die Platzhalter vorhandener Bilder unverändert.",
+      "saveLocalInvalid": "Nicht gespeichert: Die Komponente hat {{count}} Fehler. Erster: {{message}}",
+      "saveWarningsTitle": "Komponente trotzdem speichern?",
+      "saveAnyway": "Trotzdem speichern",
       "complexRuntimeHint": "Komplexe Runtime-Optionen (LED-Simulation, Eingabefelder-Box) befinden sich jetzt in ihren jeweiligen Tabs.",
       "inputFieldsBoxHint": "Position und Styling der Eingabefelder-Box werden unten konfiguriert.",
       "noLedSimulationOptions": "Keine digitalen LED-Simulationsoptionen definiert.",
@@ -745,6 +780,7 @@
       "searchPlaceholder": "Komponenten suchen...",
       "allGroups": "Alle",
       "noResults": "Keine Komponente gefunden",
+      "localResults": "Eigene Komponenten",
       "popoverTitle": "Komponenten-Info",
       "addButtonText": "Zum Diagramm zufügen",
       "updateButtonText": "Diese Komponente aktualisieren",

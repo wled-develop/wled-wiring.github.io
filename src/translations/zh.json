@@ -254,6 +254,23 @@
     "title": "组件编辑器",
     "valid": "有效",
     "invalid": "无效",
+    "jsonNotApplied": "JSON 尚未应用",
+    "jsonSyntaxError": "JSON 有错误",
+    "pathLabels": {
+      "handle": "引脚",
+      "field": "字段",
+      "connection": "连接",
+      "simulationElement": "仿真元件",
+      "simulationPort": "仿真端口",
+      "asset": "资源",
+      "component": "组件"
+    },
+    "saveWarnings": {
+      "noPins": "该组件没有引脚。",
+      "noImage": "该组件没有图片（默认图片路径不存在）。",
+      "defaultId": "组件 ID 仍是默认值“MyComponent”。",
+      "defaultName": "名称仍是默认值“My component”。"
+    },
     "actions": {
       "new": "新建",
       "openCore": "打开内置组件",
@@ -300,7 +317,7 @@
       "group": "分组",
       "showName": "显示名称",
       "imageUrl": "图片 URL",
-      "imageUrlHint": "输入图片 URL 或上传图片（将嵌入组件）。",
+      "imageUrlHint": "输入图片 URL 或上传图片（将被嵌入，最大 256 kB；较大的图片会自动缩小）。",
       "imageWidth": "组件宽度 (px)",
       "imageHeight": "组件高度 (px)",
       "rotation": "旋转",
@@ -443,7 +460,11 @@
       "showNameIfSelected": "仅在选定字段时显示字段名称。",
       "displayName": "在组件标签中显示字段名称。",
       "customImage": "使用自定义图像代替默认控件。",
-      "nudgeHint": "微调 1 px（按住 Shift 键微调 10 px）"
+      "nudgeHint": "微调 1 px（按住 Shift 键微调 10 px）",
+      "nudgeUp": "上移引脚",
+      "nudgeDown": "下移引脚",
+      "nudgeLeft": "左移引脚",
+      "nudgeRight": "右移引脚"
     },
     "fieldUi": {
       "displayName": "显示名称",
@@ -557,7 +578,8 @@
       "title": "预览",
       "selectedHandle": "已选引脚",
       "selectHandle": "选择引脚",
-      "nudge": "移动 1 px"
+      "nudge": "移动 1 px",
+      "unavailable": "无法预览。请查看下方的验证信息。"
     },
     "validation": {
       "title": "验证",
@@ -665,6 +687,19 @@
       "noConnections": "还没有连接。添加一个连接后即可编辑其属性。",
       "noSimulationElements": "还没有仿真元素。添加一个仿真元素后即可编辑其属性。",
       "imageUploadFailed": "图片上传失败。",
+      "storageFull": "未保存：浏览器存储已满。请删除其他草稿或本地组件，或使用更小的图片。",
+      "autosaveFailed": "无法自动备份：浏览器存储已满。请保存或导出该组件。",
+      "imageTooLarge": "图片过大（上限 256 kB）且无法缩小。请使用更小的图片；SVG 文件不会被修改。",
+      "imageResized": "图片已缩小到 {{width}} × {{height}} px，以符合 256 kB 的限制。",
+      "jsonApplied": "已应用 JSON 更改。",
+      "jsonInvalidLeaveTitle": "JSON 有错误。是否离开并放弃 JSON 更改？",
+      "jsonDiscard": "放弃 JSON 更改",
+      "jsonNotObject": "JSON 必须是对象。",
+      "jsonIncomplete": "JSON 不完整或此处类型错误：{{path}}。",
+      "jsonUnknownAsset": "未知的嵌入图片占位符：{{ids}}。请保持现有图片的占位符不变。",
+      "saveLocalInvalid": "未保存：组件有 {{count}} 个错误。第一个：{{message}}",
+      "saveWarningsTitle": "仍要保存该组件吗？",
+      "saveAnyway": "仍然保存",
       "noSimulationPorts": "还没有仿真端口。",
       "complexRuntimeHint": "复杂的运行时选项（LED 仿真、输入框）现在位于各自的标签页中。",
       "inputFieldsBoxHint": "输入框的位置和样式在下方配置。",
@@ -746,6 +781,7 @@
       "searchPlaceholder": "搜索组件...",
       "allGroups": "全部",
       "noResults": "未找到组件",
+      "localResults": "自定义组件",
       "popoverTitle": "组件信息",
       "addButtonText": "添加到图纸",
       "updateButtonText": "更新此组件",

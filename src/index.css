@@ -205,6 +205,48 @@ html, body {
   border-style: solid;
   border-width: 1px;
   height: 360px;
+  position: relative;
+}
+
+.component-editor-preview-empty {
+  align-items: center;
+  color: #888;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 16px;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  z-index: 5;
+}
+
+.component-local-results-heading {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 12px 0 6px;
+}
+
+/* Pins can be dragged in the preview. */
+.component-editor-flow .react-flow__handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.component-editor-pin-section .ant-collapse-header {
+  padding: 4px 0 !important;
+}
+
+.component-editor-pin-section .ant-collapse-body {
+  padding: 4px 0 8px !important;
+}
+
+/* Messages of the component editor would cover the buttons of the header at the top. */
+body:has(.component-editor-shell) .ant-message {
+  bottom: 16px;
+  height: auto;
+  inset-block-start: auto;
+  top: auto;
 }
 
 .component-editor-preview-handle-tools {
@@ -219,6 +261,31 @@ html, body {
 
   .component-editor-main {
     grid-template-columns: 1fr;
+  }
+
+  /* Phone: the preview stays at the top while editing, the validation list comes after the form. */
+  .component-editor-preview {
+    display: contents;
+  }
+
+  .component-editor-preview-block {
+    background: var(--bs-body-bg, #fff);
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .component-editor-preview-block h4 {
+    display: none;
+  }
+
+  .component-editor-preview-block .component-editor-flow {
+    height: min(200px, 35vh);
+  }
+
+  .component-editor-validation-block {
+    order: 1;
   }
 }
 
