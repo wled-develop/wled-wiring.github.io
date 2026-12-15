@@ -14,11 +14,14 @@ import {AdvancedSettingsPage} from './AdvancedSettingsPage';
 import { SimulationPage } from '../simulation/SimulationPage';
 import { ENABLE_SIMULATION_CONTROLS } from '../simulation/simulationFeatureFlags';
 import { ENABLE_COMPONENT_EDITOR } from '../editor/componentEditorFeatureFlags';
-import { OPEN_LOCAL_COMPONENTS_EVENT } from '../utils/sidebarEvents';
+import { OPEN_LOCAL_COMPONENTS_EVENT, consumeOpenLocalComponentsFlag } from '../utils/sidebarEvents';
+
+// Read once when the page loads (the sidebar may be mounted more than once).
+const OPEN_LOCAL_PANEL_AT_START = consumeOpenLocalComponentsFlag();
 
 const Sidebar = () => {
   const {t} = useTranslation(['main']);
-  const [activePanelKeys, setActivePanelKeys] = useState<string | string[]>(['2']);
+  const [activePanelKeys, setActivePanelKeys] = useState<string | string[]>(OPEN_LOCAL_PANEL_AT_START ? ['3'] : ['2']);
 
   useEffect(() => {
     const handleOpenLocalComponents = () => {

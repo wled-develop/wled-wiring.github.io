@@ -19,12 +19,16 @@ import { ENABLE_SIMULATION_CONTROLS } from '../simulation/simulationFeatureFlags
 import SimulationIcon from '../icons/simulation.svg?react';
 
 import { getAddToDiagramPlacement } from '../utils/diagramPlacement';
+import { LOCAL_COMPONENTS_CHANGED_EVENT } from '../components/catalog/localComponentStorage';
 import { matchesSearch, normalizeSearchText } from '../utils/componentSearch';
 
 const ComponentGroups=["controller", "led", "psu", "levelshifter", "electronics", "others", "special"];
 const touchCapablePointerQuery = '(hover: none), (pointer: coarse), (any-pointer: coarse)';
 const getCoreComponentList = () => (
   getComponentList().filter((c) => (c.data as ComponentDataType).componentRef?.source !== 'local')
+);
+const getLocalComponentList = () => (
+  getComponentList().filter((c) => (c.data as ComponentDataType).componentRef?.source === 'local')
 );
 
 export const ComponentPage = () => {
@@ -42,6 +46,7 @@ export const ComponentPage = () => {
   const [searchText, setSearchText] = useState('');
   const [selectedGroup, setSelectedGroup] = useState('all');
   const [componentList, setComponentList] = useState(getCoreComponentList);
+  const [localComponentList, setLocalComponentList] = useState(getLocalComponentList);
   const debouncedSearchText = useDeferredValue(searchText);
   // Empty after normalization (e.g. only spaces or hyphens) counts as no search.
   const searchQuery = normalizeSearchText(debouncedSearchText);
@@ -62,10 +67,19 @@ export const ComponentPage = () => {
       if (event.key?.startsWith('wled-wiring-component-local-') || event.key === 'wled-wiring-local-components-v1') {
         refreshComponentList();
         setComponentList(getCoreComponentList());
+        setLocalComponentList(getLocalComponentList());
       }
     };
+    const handleLocalChanged = () => {
+      refreshComponentList();
+      setLocalComponentList(getLocalComponentList());
+    };
     window.addEventListener('storage', handleStorage);
-    return () => window.removeEventListener('storage', handleStorage);
+    window.addEventListener(LOCAL_COMPONENTS_CHANGED_EVENT, handleLocalChanged);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener(LOCAL_COMPONENTS_CHANGED_EVENT, handleLocalChanged);
+    };
   }, []);
 
   const nonEmptyGroups = useMemo(() => {
@@ -97,6 +111,15 @@ export const ComponentPage = () => {
       return matchesSearch(searchQuery, t(compData.name), t(compData.description));
     });
   }, [searchQuery, t, componentList]);
+
+  // The user's own components are listed in the "Custom Components" panel; a search finds them as well.
+  const filteredLocalComponents = useMemo(() => {
+    if (!searchQuery) return [];
+    return localComponentList.filter((component) => {
+      const compData = component.data as ComponentDataType;
+      return matchesSearch(searchQuery, t(compData.name), t(compData.description));
+    });
+  }, [searchQuery, t, localComponentList]);
 
   const displayedComponents = useMemo(() => {
     if (searchQuery) {
@@ -278,7 +301,7 @@ export const ComponentPage = () => {
             </div>
           )}
         </div>
-        {searchQuery && filteredComponents && filteredComponents.length === 0 ? (
+        {searchQuery && filteredComponents && filteredComponents.length === 0 && filteredLocalComponents.length === 0 ? (
           <Empty
             description={t('sidebar.components.noResults')}
             style={{ marginTop: 24 }}
@@ -287,6 +310,14 @@ export const ComponentPage = () => {
           <div className="component-group-grid">
             {displayedComponents.map((component) => renderComponentCard(component))}
           </div>
+        )}
+        {filteredLocalComponents.length > 0 && (
+          <>
+            <div className="component-local-results-heading">{t('sidebar.components.localResults')}</div>
+            <div className="component-group-grid">
+              {filteredLocalComponents.map((component) => renderComponentCard(component))}
+            </div>
+          </>
         )}
       </div>
     </div>

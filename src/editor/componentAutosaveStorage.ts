@@ -44,8 +44,8 @@ export const readComponentAutosave = (): ComponentEditorAutosaveSnapshot | null 
 export const writeComponentAutosave = (
   componentPackage: ComponentPackage,
   options?: { lastManualSaveAt?: string },
-) => {
-  if (!ENABLE_COMPONENT_EDITOR_AUTOSAVE) return;
+): boolean => {
+  if (!ENABLE_COMPONENT_EDITOR_AUTOSAVE) return true;
 
   try {
     const previous = readComponentAutosave();
@@ -56,8 +56,10 @@ export const writeComponentAutosave = (
       componentPackage,
     };
     window.localStorage.setItem(COMPONENT_AUTOSAVE_KEY, JSON.stringify(snapshot));
+    return true;
   } catch {
-    // localStorage full or blocked — nothing useful to do.
+    // localStorage full or blocked: the caller tells the user.
+    return false;
   }
 };
 

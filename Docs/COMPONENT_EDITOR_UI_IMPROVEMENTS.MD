@@ -222,3 +222,20 @@ Um den Editor schrittweise zu modernisieren, wird folgende Reihenfolge zur Umset
    - **Vorschlag 1 (Drag-and-Drop auf dem Canvas):** Macht den Editor zu einem modernen WYSIWYG-Werkzeug.
    - **Vorschlag 6 (Options-Table):** Verschönert die Darstellung komplexer Select-Felder.
    - **Vorschlag 7 (Inline-Übersetzungen):** Komfort-Feature für mehrsprachige Erfassung.
+
+---
+
+## Nachtrag 2026-12-15: Prüfung des Editors (TODO 102)
+
+Umgesetzt auf Branch `td102-editor`. Reine Hilfsfunktionen stehen in `src/editor/editorHelpers.ts`, `editorImage.ts` und `editorA11y.ts` (Tests: `tests/unit/componentEditor.test.ts`, `tests/e2e/editor.spec.ts`).
+
+- **Bild:** Beim Hochladen wird ein Bild über 256 kB (Länge der Data-URL, wie die Prüfregel) automatisch verkleinert (WebP, sonst vom Browser unterstütztes Format; `editorImage.ts`). SVG-Dateien werden nie verändert; ist eine zu groß, erscheint eine Meldung. Beim Hauptbild bleibt die Breite, die Höhe folgt dem Seitenverhältnis. Asset-IDs entstehen aus dem Dateinamen. Die Vorschau wird auch bei Prüffehlern versucht; ist sie nicht möglich, steht ein Hinweis darin (`PreviewBoundary` fängt Zeichenfehler ab).
+- **Speichern:** Entwurf, lokale Komponente und Autosave melden einen vollen Browser-Speicher (vorher still bzw. mit Ausnahme). `saveLocalPackage` trägt den Index erst nach den Daten ein. „Als lokale Komponente speichern“ nennt bei Fehlern die Anzahl und den ersten Fehler und fragt bei Standardwerten (keine Pins, kein Bild, ID „MyComponent“, Name „My component“) nach.
+- **Kopie eines eingebauten Bauteils:** erhält die freie ID `<ID>_copy` (`_copy2` …) und eine eigene Paket-ID.
+- **JSON-Ansicht:** Fehler sofort sichtbar, Kopfzeilen-Marke „JSON noch nicht übernommen“. Beim Verlassen wird gültiger Text übernommen, ungültiger fragt nach. Eingebettete Bilder erscheinen als `@asset:<id>` und werden beim Übernehmen wiederhergestellt; unbekannte Platzhalter werden abgelehnt.
+- **Pins:** Neue Pins liegen versetzt, die ID ist nie doppelt vergeben, die Liste zeigt bei leerer ID den Namen. In der Vorschau lassen sich Pins mit der Maus ziehen (ganze Pixel, mit Alt halbe; berücksichtigt Drehung und Ende-Ausrichtung; ein Undo-Schritt je Ziehen). Das Pin-Formular ist in einklappbare Abschnitte gegliedert; „Zur Stelle springen“ aus der Prüftabelle klappt alle auf.
+- **Layout:** Meldungen erscheinen unten, nicht über den Knöpfen der Kopfzeile. Auf dem Handy steht die Vorschau (200 px) oben und bleibt beim Scrollen stehen; die Prüftabelle folgt nach dem Formular. Prüfpfade lesen sich als „Pin 1 › width“ (der technische Pfad steht im Tooltip).
+- **Barrierefreiheit:** Beschriftungen werden mit ihren Feldern verknüpft (`editorA11y.ts`, auch die Kopfzeilen-Beschriftungen der Pin-Gruppen); Undo, Redo, Pfeilknöpfe und Übersetzungsknöpfe haben Namen.
+- **Designer:** Die Suche im Bereich „Components“ findet auch eigene Komponenten (eigener Abschnitt unter den Treffern). Nach dem Speichern einer lokalen Komponente öffnet „Back to designer“ den Bereich „Custom Components“ (die Seitenleiste zeigt immer nur einen Bereich, `accordion`).
+- **Nicht umgesetzt:** Pins per Klick anlegen (nur Verschieben), Text-Beschriftung der Prüf-Aktionen (Symbole mit Tooltip und Namen), Erhalt des Abschnittszustands beim Pin-Wechsel. Das Ziehen ist gesperrt, solange JSON-Text auf „Übernehmen“ wartet.
+- **Nachtrag nach der Prüfung:** Ein fehlgeschlagenes Überschreiben einer lokalen Komponente lässt die frühere Fassung stehen; unvollständiges oder falsch typisiertes JSON wird beim Tippen gemeldet (`findPackageShapeProblem`) und lässt den Editor nie abstürzen; Berührungen auf Pins starten keine React-Flow-Verbindung; verlorenes Loslassen beendet das Ziehen; MIME-Typen außerhalb von PNG/JPEG/WebP/SVG werden abgelehnt, JPEG als Rückfall ohne WebP-Kodierer; die Suche im Designer folgt Änderungen an lokalen Komponenten im selben Tab.

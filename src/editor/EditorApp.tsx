@@ -1,10 +1,11 @@
 import type React from 'react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Component, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TFunction } from 'i18next';
 import {
   Alert,
   Button,
   Card,
+  Collapse,
   ConfigProvider,
   Divider,
   Flex,
@@ -93,6 +94,22 @@ import {
   clearComponentAutosave,
 } from './componentAutosaveStorage';
 import { ENABLE_COMPONENT_EDITOR_AUTOSAVE } from '../utils/autosaveFeatureFlags';
+import {
+  createAssetId,
+  createCopyId,
+  describeValidationPath,
+  getSaveWarnings,
+  handleDisplayLabel,
+  maskAssetData,
+  nextFreeHandleId,
+  pinPositionDelta,
+  restoreAssetData,
+  findPackageShapeProblem,
+  freeHandlePosition,
+} from './editorHelpers';
+import { prepareImageForEmbedding } from './editorImage';
+import { watchFormLabels } from './editorA11y';
+import { markOpenLocalComponentsOnNextLoad } from '../utils/sidebarEvents';
 import { useUndoRedoController } from '../utils/undoRedo';
 import type {
   ComponentSimulationElementType,
@@ -113,6 +130,7 @@ const { TextArea } = Input;
 
 type PreviewFlowControls = {
   fitView: (options?: {padding?: `${number}%`; duration?: number}) => Promise<boolean>;
+  getZoom: () => number;
 };
 
 const HANDLE_TYPE_OPTIONS = ['source', 'target'].map((value) => ({value, label: value}));
@@ -217,11 +235,18 @@ const resolveLocalizedText = (value: LocalizedText | undefined): LocalizedText |
   return result as LocalizedText;
 };
 
-const clonePackageForLocalEdit = (componentPackage: ComponentPackage): ComponentPackage => ({
+// A copy of a built-in component gets its own free ID (saving under the ID of the original would be refused).
+const clonePackageForLocalEdit = (componentPackage: ComponentPackage): ComponentPackage => {
+  const copyId = createCopyId(
+    componentPackage.component.id,
+    getAllComponentDefinitions().map((definition) => definition.componentId),
+  );
+  return {
   ...structuredClone(componentPackage),
-  source: {type: 'local', packageId: `local-${componentPackage.component.id}`},
+  source: {type: 'local', packageId: `local-${copyId}`},
   component: {
     ...componentPackage.component,
+    id: copyId,
     display: {
       ...componentPackage.component.display,
       name: resolveLocalizedText(componentPackage.component.display.name) ?? {default: ''},
@@ -229,7 +254,8 @@ const clonePackageForLocalEdit = (componentPackage: ComponentPackage): Component
       description: resolveLocalizedText(componentPackage.component.display.description),
     },
   },
-});
+  };
+};
 
 const migrateHandleId = (
   component: ComponentDefinition,
@@ -402,8 +428,14 @@ const readDrafts = (): DraftEntry[] => {
   }
 };
 
-const writeDrafts = (drafts: DraftEntry[]) => {
-  window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(drafts));
+// False when the browser storage is full or blocked (large embedded images).
+const writeDrafts = (drafts: DraftEntry[]): boolean => {
+  try {
+    window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(drafts));
+    return true;
+  } catch {
+    return false;
+  }
 };
 
 const packageDraftId = (componentPackage: ComponentPackage) => (
@@ -495,6 +527,7 @@ const LocalizedTextEditor = ({value, onChange, multiline, placeholder, noLocaleT
             type="text"
             size="small"
             icon={<GlobalOutlined />}
+            aria-label={t('componentEditor.labels.translations')}
             onClick={() => setModalOpen(true)}
             style={{alignSelf: 'flex-end'}}
           />
@@ -507,6 +540,15 @@ const LocalizedTextEditor = ({value, onChange, multiline, placeholder, noLocaleT
             onChange={(event) => updateLocale(editorLang ?? 'en', event.target.value)}
           />
           <GlobalOutlined
+            role="button"
+            tabIndex={0}
+            aria-label={t('componentEditor.labels.translations')}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                setModalOpen(true);
+              }
+            }}
             style={{cursor: 'pointer', color: '#666', padding: '0 11px', display: 'flex', alignItems: 'center', border: '1px solid #d9d9d9', borderLeft: 0, background: '#fafafa'}}
             onClick={() => setModalOpen(true)}
           />
@@ -677,7 +719,22 @@ const createValidationColumns = ({
     title: t('componentEditor.validation.path'),
     dataIndex: 'path',
     key: 'path',
-    width: 260,
+    width: 220,
+    render: (path: string) => (
+      <Tooltip title={path}>
+        <span>
+          {describeValidationPath(path, {
+            handle: t('componentEditor.pathLabels.handle'),
+            field: t('componentEditor.pathLabels.field'),
+            connection: t('componentEditor.pathLabels.connection'),
+            simulationElement: t('componentEditor.pathLabels.simulationElement'),
+            simulationPort: t('componentEditor.pathLabels.simulationPort'),
+            asset: t('componentEditor.pathLabels.asset'),
+            component: t('componentEditor.pathLabels.component'),
+          })}
+        </span>
+      </Tooltip>
+    ),
   },
   {
     title: t('componentEditor.validation.message'),
@@ -715,26 +772,59 @@ const createValidationColumns = ({
   },
 ];
 
+type JsonSectionOptions<Value> = {
+  serialize?: (value: Value) => string;
+  parse?: (text: string, current: Value) => {ok: true; value: Value} | {ok: false; message: string};
+};
+
 const useJsonSection = <Value,>(
   value: Value,
   onApply: (value: Value) => void,
   errorPrefix: string,
+  options?: JsonSectionOptions<Value>,
 ) => {
-  const [text, setText] = useState(formatJson(value));
+  const serialize = options?.serialize ?? formatJson;
+  const customParse = options?.parse;
+  const parse = useMemo(() => customParse ?? ((text: string) => safeJsonParse<Value>(text)), [customParse]);
+  const formatted = useMemo(() => serialize(value), [value, serialize]);
+  const [text, setText] = useState(formatted);
   const [error, setError] = useState<string | undefined>();
 
   const reset = useCallback((nextValue: Value) => {
-    setText(formatJson(nextValue));
+    setText(serialize(nextValue));
+    setError(undefined);
+  }, [serialize]);
+
+  useEffect(() => {
+    setText(formatted);
+    setError(undefined);
+  }, [formatted]);
+
+  // The text differs from the applied data: edits waiting for "Apply".
+  const dirty = text !== formatted;
+  // Syntax or reference error of the unapplied text, known while typing.
+  const liveError = useMemo(() => {
+    if (!dirty) return undefined;
+    try {
+      const parsed = parse(text, value);
+      return parsed.ok ? undefined : `${errorPrefix}: ${parsed.message}`;
+    } catch (caught) {
+      return `${errorPrefix}: ${caught instanceof Error ? caught.message : String(caught)}`;
+    }
+  }, [dirty, text, parse, value, errorPrefix]);
+
+  const updateText = useCallback((next: string) => {
+    setText(next);
     setError(undefined);
   }, []);
 
-  useEffect(() => {
-    setText(formatJson(value));
-    setError(undefined);
-  }, [value]);
-
   const apply = useCallback(() => {
-    const parsed = safeJsonParse<Value>(text);
+    let parsed: ReturnType<typeof parse>;
+    try {
+      parsed = parse(text, value);
+    } catch (caught) {
+      parsed = {ok: false, message: caught instanceof Error ? caught.message : String(caught)};
+    }
     if (!parsed.ok) {
       setError(`${errorPrefix}: ${parsed.message}`);
       return false;
@@ -742,9 +832,34 @@ const useJsonSection = <Value,>(
     setError(undefined);
     onApply(parsed.value);
     return true;
-  }, [text, errorPrefix, onApply]);
+  }, [text, value, parse, errorPrefix, onApply]);
 
-  return {text, setText, error, apply, reset};
+  return {text, setText: updateText, error, apply, reset, dirty, liveError};
+};
+
+// The JSON view shows embedded images as short placeholders; they are put back when the JSON is applied.
+const serializeGlobalJson = (pkg: ComponentPackage) => formatJson(maskAssetData(pkg));
+const parseGlobalJson = (
+  text: string,
+  current: ComponentPackage,
+): {ok: true; value: ComponentPackage} | {ok: false; message: string} => {
+  const parsed = safeJsonParse<ComponentPackage>(text);
+  if (!parsed.ok) return parsed;
+  if (typeof parsed.value !== 'object' || parsed.value === null || Array.isArray(parsed.value)) {
+    return {ok: false, message: i18n.t('componentEditor.messages.jsonNotObject', {ns: 'main'})};
+  }
+  const shapeProblem = findPackageShapeProblem(parsed.value);
+  if (shapeProblem) {
+    return {ok: false, message: i18n.t('componentEditor.messages.jsonIncomplete', {ns: 'main', path: shapeProblem})};
+  }
+  const restored = restoreAssetData(parsed.value, current.assets);
+  if (restored.unknownPlaceholders.length > 0) {
+    return {
+      ok: false,
+      message: i18n.t('componentEditor.messages.jsonUnknownAsset', {ns: 'main', ids: restored.unknownPlaceholders.join(', ')}),
+    };
+  }
+  return {ok: true, value: restored.pkg};
 };
 
 type JsonSectionProps = {
@@ -756,9 +871,10 @@ type JsonSectionProps = {
   onChange: (value: string) => void;
   onApply: () => void;
   textAreaRef?: React.Ref<HTMLTextAreaElement>;
+  tall?: boolean;
 };
 
-const JsonSection = ({title, description, buttonText, text, error, onChange, onApply, textAreaRef}: JsonSectionProps) => (
+const JsonSection = ({title, description, buttonText, text, error, onChange, onApply, textAreaRef, tall}: JsonSectionProps) => (
   <Flex vertical gap={8}>
     <Typography.Text strong>{title}</Typography.Text>
     <Typography.Text type="secondary">{description}</Typography.Text>
@@ -770,7 +886,8 @@ const JsonSection = ({title, description, buttonText, text, error, onChange, onA
       rows={16}
       spellCheck={false}
       className="ant-input"
-      style={{fontFamily: 'Consolas, monospace', resize: 'vertical'}}
+      aria-label={title}
+      style={{fontFamily: 'Consolas, monospace', resize: 'vertical', ...(tall ? {height: 'calc(100vh - 280px)', minHeight: 320} : {})}}
     />
     <Tooltip title={description}>
       <Button onClick={onApply}>{buttonText ?? title}</Button>
@@ -1061,6 +1178,28 @@ type HandlesEditorProps = {
   editorMode: EditorMode;
 };
 
+export const EXPAND_PIN_SECTIONS_EVENT = 'component-editor-expand-pin-sections';
+
+// Collapsible group of the pin form. Content stays in the DOM while closed so that validation navigation can find it.
+const PinSection = ({title, defaultOpen, children}: {title: string; defaultOpen?: boolean; children: React.ReactNode}) => {
+  const [open, setOpen] = useState(Boolean(defaultOpen));
+  useEffect(() => {
+    const expand = () => setOpen(true);
+    window.addEventListener(EXPAND_PIN_SECTIONS_EVENT, expand);
+    return () => window.removeEventListener(EXPAND_PIN_SECTIONS_EVENT, expand);
+  }, []);
+  return (
+    <Collapse
+      ghost
+      size="small"
+      className="component-editor-pin-section"
+      activeKey={open ? ['s'] : []}
+      onChange={(keys) => setOpen((Array.isArray(keys) ? keys : [keys]).length > 0)}
+      items={[{key: 's', label: <Typography.Text strong>{title}</Typography.Text>, forceRender: true, children}]}
+    />
+  );
+};
+
 const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdChange, onChange, editorMode}: HandlesEditorProps) => {
   const {t} = useTranslation(['main']);
   const fieldOptions = fields.map((field) => ({value: field.id, label: field.id}));
@@ -1078,12 +1217,15 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
     }
   }, [handles, onSelectedHandleIdChange, selectedHandleId, selectedIndex]);
 
-  const createHandle = (): ComponentHandleDefinition => ({
-    id: `handle_${handles.length + 1}`,
-    name: {default: `Handle ${handles.length + 1}`},
+  const createHandle = (): ComponentHandleDefinition => {
+    const {id, number} = nextFreeHandleId(handles);
+    const position = freeHandlePosition(handles);
+    return {
+    id,
+    name: {default: `Handle ${number}`},
     type: 'source',
-    x: 0,
-    y: 0,
+    x: position.x,
+    y: position.y,
     xalign: 'start',
     yalign: 'start',
     width: 6,
@@ -1091,7 +1233,8 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
     postype: 'centered',
     position: 'left',
     border: {type: 'solid', color: '#000000', lineWidth: 1, radius: '30%'},
-  });
+    };
+  };
 
   const updateActiveHandle = (updater: (handle: ComponentHandleDefinition) => ComponentHandleDefinition) => {
     if (activeIndex < 0) return;
@@ -1113,7 +1256,7 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
 
   const handleOptionsWithIndex = handles.map((handle, index) => ({
     value: handle.id,
-    label: `${index + 1}. ${handle.id || t('componentEditor.labels.unnamed')}`,
+    label: `${index + 1}. ${handleDisplayLabel(handle, t('componentEditor.labels.unnamed'))}`,
   }));
 
   if (!activeHandle) {
@@ -1140,6 +1283,7 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
         <EditorSelect
           showSearch
           optionFilterProp="label"
+          aria-label={t('componentEditor.preview.selectHandle')}
           value={activeHandle.id}
           options={handleOptionsWithIndex}
           style={{minWidth: 260, flex: '1 1 260px'}}
@@ -1162,7 +1306,7 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
         <Card
           key={activeIndex}
           size="small"
-          title={activeHandle.id || t('componentEditor.labels.unnamed')}
+          title={handleDisplayLabel(activeHandle, t('componentEditor.labels.unnamed'))}
           data-validation-path={`component.handles[${activeIndex}]`}
           data-validation-entity="handle"
           data-validation-index={activeIndex}
@@ -1208,7 +1352,7 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
                 }))}
               />
             </Form.Item>
-            <Typography.Text strong>{t('componentEditor.labels.positionAndSize')}</Typography.Text>
+            <PinSection title={t('componentEditor.labels.positionAndSize')} defaultOpen>
             {/* Position: X, Y + Nudge Buttons */}
             <div style={{marginTop: 8, marginBottom: 4}}>
               <div style={{display: 'flex', gap: 8, marginBottom: 2}}>
@@ -1228,19 +1372,19 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
                 />
                 <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2}}>
                   <Tooltip title={t('componentEditor.tooltips.nudgeHint')}>
-                    <Button size="small" icon={<UpOutlined />} onClick={(e) => nudge(0, -1, e)} style={{width: 28, height: 22, padding: 0}} />
+                    <Button size="small" icon={<UpOutlined />} aria-label={t('componentEditor.tooltips.nudgeUp')} onClick={(e) => nudge(0, -1, e)} style={{width: 28, height: 22, padding: 0}} />
                   </Tooltip>
                   <div style={{display: 'flex', gap: 2}}>
                     <Tooltip title={t('componentEditor.tooltips.nudgeHint')}>
-                      <Button size="small" icon={<LeftOutlined />} onClick={(e) => nudge(-1, 0, e)} style={{width: 28, height: 22, padding: 0}} />
+                      <Button size="small" icon={<LeftOutlined />} aria-label={t('componentEditor.tooltips.nudgeLeft')} onClick={(e) => nudge(-1, 0, e)} style={{width: 28, height: 22, padding: 0}} />
                     </Tooltip>
                     <div style={{width: 28, height: 22}} />
                     <Tooltip title={t('componentEditor.tooltips.nudgeHint')}>
-                      <Button size="small" icon={<RightOutlined />} onClick={(e) => nudge(1, 0, e)} style={{width: 28, height: 22, padding: 0}} />
+                      <Button size="small" icon={<RightOutlined />} aria-label={t('componentEditor.tooltips.nudgeRight')} onClick={(e) => nudge(1, 0, e)} style={{width: 28, height: 22, padding: 0}} />
                     </Tooltip>
                   </div>
                   <Tooltip title={t('componentEditor.tooltips.nudgeHint')}>
-                    <Button size="small" icon={<DownOutlined />} onClick={(e) => nudge(0, 1, e)} style={{width: 28, height: 22, padding: 0}} />
+                    <Button size="small" icon={<DownOutlined />} aria-label={t('componentEditor.tooltips.nudgeDown')} onClick={(e) => nudge(0, 1, e)} style={{width: 28, height: 22, padding: 0}} />
                   </Tooltip>
                 </div>
               </div>
@@ -1317,10 +1461,10 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
                 )}
               </Flex>
             </div>
-            <Typography.Text strong style={{display: 'block', marginTop: 8, marginBottom: 4}}>
-              {t('componentEditor.fields.functions')}
-            </Typography.Text>
+            </PinSection>
+            <PinSection title={t('componentEditor.fields.functions')} defaultOpen>
             <EditorSelect
+              aria-label={t('componentEditor.fields.functions')}
               mode="multiple"
               value={activeHandle.functions ?? []}
               options={KNOWN_HANDLE_FUNCTIONS.map((value) => ({value, label: t(`componentEditor.handleFunctions.${value}`)}))}
@@ -1330,9 +1474,8 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
               }))}
               style={{width: '100%'}}
             />
-            <Typography.Text strong style={{display: 'block', marginBottom: 8, marginTop: 12}}>
-              {t('componentEditor.labels.handleBorder')}
-            </Typography.Text>
+            </PinSection>
+            <PinSection title={t('componentEditor.labels.handleBorder')}>
             <Flex gap={8} wrap="wrap">
               <Form.Item label={t('componentEditor.fields.borderColor')} style={{width: 128}}>
                 <EditorColorPicker
@@ -1380,9 +1523,8 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
                 />
               </Form.Item>
             </Flex>
-            <Typography.Text strong style={{display: 'block', marginBottom: 8, marginTop: 12}}>
-              {t('componentEditor.labels.electricalLimits')}
-            </Typography.Text>
+            </PinSection>
+            <PinSection title={t('componentEditor.labels.electricalLimits')}>
             <div>
               <div style={{display: 'flex', gap: 8, marginBottom: 2}}>
                 <Tooltip title={t('componentEditor.tooltips.vout')}>
@@ -1503,9 +1645,8 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
                 </div>
               )}
             </Flex>
-            <Typography.Text strong style={{display: 'block', marginBottom: 8, marginTop: 12}}>
-              {t('componentEditor.labels.handleBehavior')}
-            </Typography.Text>
+            </PinSection>
+            <PinSection title={t('componentEditor.labels.handleBehavior')}>
             <Space wrap>
               <Tooltip title={t('componentEditor.tooltips.mustBeConnected')}>
                 <EditorCheckbox
@@ -1576,9 +1717,8 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
                 </Space>
               </>
             )}
-            <Typography.Text strong style={{display: 'block', marginBottom: 8, marginTop: 12}}>
-              {t('componentEditor.labels.lineRouting')}
-            </Typography.Text>
+            </PinSection>
+            <PinSection title={t('componentEditor.labels.lineRouting')}>
             <Flex gap={8} wrap="wrap" style={{marginTop: 8}}>
               {/* Line width + Connection output direction */}
               <div>
@@ -1616,11 +1756,10 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
                 </Flex>
               </div>
             </Flex>
+            </PinSection>
             {isEditorModeAtLeast(editorMode, 'advanced') && (
               <>
-                <Typography.Text strong style={{display: 'block', marginBottom: 8, marginTop: 12}}>
-                  {t('componentEditor.labels.pinRelations')}
-                </Typography.Text>
+                <PinSection title={t('componentEditor.labels.pinRelations')}>
                 {isEditorModeAtLeast(editorMode, 'full') && (
                   <div style={{marginBottom: 8}}>
                     <Typography.Text type="secondary" style={{fontSize: 11, display: 'block', marginBottom: 4}}>
@@ -1655,13 +1794,12 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
                     style={{width: '100%'}}
                   />
                 </div>
+                </PinSection>
               </>
             )}
             {isEditorModeAtLeast(editorMode, 'full') && (
               <>
-                <Typography.Text strong style={{display: 'block', marginBottom: 8, marginTop: 12}}>
-                  {t('componentEditor.fields.hideConditions')}
-                </Typography.Text>
+                <PinSection title={t('componentEditor.fields.hideConditions')}>
                 <Flex vertical gap={8}>
                   {(activeHandle.behavior?.hideConditions ?? []).map((condition, conditionIndex) => {
                     const selectedField = fields.find((f) => f.id === condition.fieldId);
@@ -1735,6 +1873,7 @@ const HandlesEditor = ({handles, fields, selectedHandleId, onSelectedHandleIdCha
                     {t('componentEditor.labels.hideConditionHint')}
                   </Typography.Text>
                 </Flex>
+                </PinSection>
               </>
             )}
           </Form>
@@ -3515,18 +3654,44 @@ const ComponentEditorContent = () => {
   const [messageApi, messageContextHolder] = message.useMessage();
   const [modal, modalContextHolder] = Modal.useModal();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+  useEffect(() => (shellRef.current ? watchFormLabels(shellRef.current) : undefined), []);
   const previewFlowRef = useRef<PreviewFlowControls | null>(null);
   const lastSnapshotTimeRef = useRef(0);
 
   const [editorMode, setEditorMode] = useState<EditorMode>(readEditorModeFromStorage);
 
-  const handleEditorModeChange = useCallback((value: string | number) => {
-    const mode = value as EditorMode;
+  const globalJsonRef = useRef<{dirty: boolean; liveError: string | undefined; apply: () => boolean} | null>(null);
+  const switchEditorMode = useCallback((mode: EditorMode) => {
     setEditorMode(mode);
     try {
       window.localStorage.setItem(EDITOR_MODE_STORAGE_KEY, mode);
     } catch { /* ignore */ }
   }, []);
+
+  // Leaving the JSON view must not drop edits that were not applied: valid text is applied, invalid text asks first.
+  const handleEditorModeChange = useCallback((value: string | number) => {
+    const mode = value as EditorMode;
+    const json = globalJsonRef.current;
+    if (editorMode === 'json' && mode !== 'json' && json?.dirty) {
+      if (!json.liveError) {
+        json.apply();
+        messageApi.info(t('componentEditor.messages.jsonApplied'));
+        switchEditorMode(mode);
+        return;
+      }
+      modal.confirm({
+        title: t('componentEditor.messages.jsonInvalidLeaveTitle'),
+        content: json.liveError,
+        okText: t('componentEditor.messages.jsonDiscard'),
+        okButtonProps: {danger: true},
+        cancelText: t('componentEditor.messages.keepEditing'),
+        onOk: () => switchEditorMode(mode),
+      });
+      return;
+    }
+    switchEditorMode(mode);
+  }, [editorMode, messageApi, modal, switchEditorMode, t]);
 
   const [componentPackage, setComponentPackage] = useState<ComponentPackage>(() => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -3659,14 +3824,14 @@ const ComponentEditorContent = () => {
   const coreDefinitions = useMemo(() => getAllComponentDefinitions(), []);
   const validation = useMemo(() => validateComponentPackage(componentPackage), [componentPackage]);
 
+  // The preview is tried even when the package has errors, so that e.g. an oversized image still shows.
   const previewTemplate = useMemo(() => {
-    if (!validation.valid) return undefined;
     try {
       return createReactFlowTemplate(normalizeComponentPackage(componentPackage));
     } catch {
       return undefined;
     }
-  }, [componentPackage, validation.valid]);
+  }, [componentPackage]);
 
   const handlesJson = useJsonSection<ComponentHandleDefinition[]>(
     componentPackage.component.handles,
@@ -3738,7 +3903,9 @@ const ComponentEditorContent = () => {
       setComponentPackage(pkg);
     },
     t('componentEditor.messages.invalidJson'),
+    {serialize: serializeGlobalJson, parse: parseGlobalJson},
   );
+  globalJsonRef.current = globalJson;
 
   const resetJsonSections = useCallback((nextPackage: ComponentPackage) => {
     handlesJson.reset(nextPackage.component.handles);
@@ -3827,12 +3994,90 @@ const ComponentEditorContent = () => {
       componentPackage,
     };
     const nextDrafts = drafts.filter((draft) => draft.id !== entry.id).concat(entry);
+    if (!writeDrafts(nextDrafts)) {
+      messageApi.error(t('componentEditor.messages.storageFull'));
+      return;
+    }
     setDrafts(nextDrafts);
-    writeDrafts(nextDrafts);
     clearComponentAutosave();
     setAutosaveFingerprint(buildComponentFingerprint(componentPackage));
     setManualSaveFingerprint(buildComponentFingerprint(componentPackage));
     messageApi.success(t('componentEditor.messages.savedLocal'));
+  };
+
+  const localSavedRef = useRef(false);
+
+  const persistLocalComponent = () => {
+    const id = saveLocalPackage(componentPackage);
+    if (!id) {
+      messageApi.error(t('componentEditor.messages.storageFull'));
+      return;
+    }
+    const savedPkg = loadLocalPackage(id);
+    if (savedPkg) {
+      setComponentPackage(savedPkg);
+      setAutosaveFingerprint(buildComponentFingerprint(savedPkg));
+      setManualSaveFingerprint(buildComponentFingerprint(savedPkg));
+    }
+    updateEditorUrl('editLocalTemplate', {localPackageId: id});
+    setLocalPkgList(listLocalPackages());
+    refreshLocalComponents();
+    refreshComponentList();
+    clearComponentAutosave();
+    lastSnapshotTimeRef.current = 0;
+    localSavedRef.current = true;
+    messageApi.success(t('componentEditor.messages.savedLocalComponent'));
+  };
+
+  const handleSaveLocalComponent = () => {
+    const componentId = componentPackage.component.id?.trim();
+    if (!componentId) {
+      messageApi.error(t('componentEditor.messages.saveLocalIdMissing'));
+      return;
+    }
+    const allDefs = getAllComponentDefinitions();
+    if (allDefs.some((d) => d.source.type === 'core' && d.componentId === componentId)) {
+      messageApi.error(t('componentEditor.messages.saveLocalIdConflictCore'));
+      return;
+    }
+    const currentPkgId = componentPackage.source.type === 'local' && 'packageId' in componentPackage.source
+      ? componentPackage.source.packageId
+      : undefined;
+    const localExists = allDefs.some(
+      (d) =>
+        d.source.type === 'local' &&
+        d.componentId === componentId &&
+        (!currentPkgId || ('packageId' in d.source && d.source.packageId !== currentPkgId)),
+    );
+    if (localExists) {
+      messageApi.error(t('componentEditor.messages.saveLocalIdConflictLocal'));
+      return;
+    }
+    if (!validation.valid) {
+      const errors = validation.issues.filter((issue) => issue.severity === 'error');
+      const first = errors[0];
+      messageApi.error(t('componentEditor.messages.saveLocalInvalid', {
+        count: errors.length,
+        message: first ? translateValidationIssueMessage(first.message, t) : '',
+      }));
+      return;
+    }
+    const warnings = getSaveWarnings(componentPackage);
+    if (warnings.length === 0) {
+      persistLocalComponent();
+      return;
+    }
+    modal.confirm({
+      title: t('componentEditor.messages.saveWarningsTitle'),
+      content: (
+        <ul style={{margin: 0, paddingLeft: 18}}>
+          {warnings.map((warning) => <li key={warning}>{t(`componentEditor.saveWarnings.${warning}`)}</li>)}
+        </ul>
+      ),
+      okText: t('componentEditor.messages.saveAnyway'),
+      cancelText: t('componentEditor.messages.keepEditing'),
+      onOk: persistLocalComponent,
+    });
   };
 
   const importFile = (file: File) => {
@@ -3849,50 +4094,66 @@ const ComponentEditorContent = () => {
       .catch(() => messageApi.error(t('componentEditor.messages.importFailed')));
   };
 
-  const handleImageUpload = () => {
+  // Opens the file dialog for an image.
+  const pickImageFile = (onFile: (file: File) => void) => {
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
-    input.onchange = async () => {
+    input.onchange = () => {
       const file = input.files?.[0];
-      if (!file) return;
-      try {
-        const dataUrl = await new Promise<string>((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result as string);
-          reader.onerror = () => reject(new Error('Failed to read file'));
-          reader.readAsDataURL(file);
-        });
-        const assetId = `img-${Date.now()}`;
-        const mimeType = file.type as ComponentAsset['mimeType'];
-        const asset: ComponentAsset = {
-          id: assetId,
-          kind: 'image',
-          mimeType,
-          dataUrl,
-          fileName: file.name,
-        };
-        undoRedo.takeSnapshot('upload image');
-        setComponentPackage((current) => ({
+      if (file) onFile(file);
+    };
+    input.click();
+  };
+
+  // Reads an image for embedding; too big pictures are scaled down, the user is told.
+  const readImageFile = async (file: File) => {
+    try {
+      const prepared = await prepareImageForEmbedding(file);
+      if (!prepared) {
+        messageApi.error(t('componentEditor.messages.imageTooLarge'));
+        return undefined;
+      }
+      if (prepared.resized) {
+        messageApi.info(t('componentEditor.messages.imageResized', {width: prepared.width, height: prepared.height}));
+      }
+      return prepared;
+    } catch {
+      messageApi.error(t('componentEditor.messages.imageUploadFailed'));
+      return undefined;
+    }
+  };
+
+  const handleImageUpload = () => {
+    pickImageFile(async (file) => {
+      const prepared = await readImageFile(file);
+      if (!prepared) return;
+      const asset: ComponentAsset = {
+        id: createAssetId(file.name, (componentPackage.assets ?? []).map((a) => a.id), 'image'),
+        kind: 'image',
+        mimeType: prepared.mimeType,
+        dataUrl: prepared.dataUrl,
+        fileName: file.name,
+        width: prepared.width,
+        height: prepared.height,
+      };
+      undoRedo.takeSnapshot('upload image');
+      setComponentPackage((current) => {
+        const width = current.component.geometry.image?.width ?? 120;
+        // Keep the width and take the height from the picture, so that it is not distorted.
+        const height = prepared.width && prepared.height
+          ? Math.max(1, Math.round(width * prepared.height / prepared.width))
+          : (current.component.geometry.image?.height ?? 80);
+        return {
           ...current,
           assets: [...(current.assets ?? []), asset],
           component: {
             ...current.component,
-            geometry: {
-              ...current.component.geometry,
-              image: {
-                assetId,
-                width: current.component.geometry.image?.width ?? 120,
-                height: current.component.geometry.image?.height ?? 80,
-              },
-            },
+            geometry: {...current.component.geometry, image: {assetId: asset.id, width, height}},
           },
-        }));
-      } catch {
-        messageApi.error(t('componentEditor.messages.imageUploadFailed'));
-      }
-    };
-    input.click();
+        };
+      });
+    });
   };
 
   const handleRemoveEmbeddedImage = () => {
@@ -3917,38 +4178,24 @@ const ComponentEditorContent = () => {
   };
 
   const handleAssetUpload = () => {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
-    input.onchange = async () => {
-      const file = input.files?.[0];
-      if (!file) return;
-      try {
-        const dataUrl = await new Promise<string>((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result as string);
-          reader.onerror = () => reject(new Error('Failed to read file'));
-          reader.readAsDataURL(file);
-        });
-        const assetId = `asset-${Date.now()}`;
-        const mimeType = file.type as ComponentAsset['mimeType'];
-        const asset: ComponentAsset = {
-          id: assetId,
-          kind: 'image',
-          mimeType,
-          dataUrl,
-          fileName: file.name,
-        };
-        undoRedo.takeSnapshot('upload asset');
-        setComponentPackage((current) => ({
-          ...current,
-          assets: [...(current.assets ?? []), asset],
-        }));
-      } catch {
-        messageApi.error(t('componentEditor.messages.imageUploadFailed'));
-      }
-    };
-    input.click();
+    pickImageFile(async (file) => {
+      const prepared = await readImageFile(file);
+      if (!prepared) return;
+      const asset: ComponentAsset = {
+        id: createAssetId(file.name, (componentPackage.assets ?? []).map((a) => a.id), 'asset'),
+        kind: 'image',
+        mimeType: prepared.mimeType,
+        dataUrl: prepared.dataUrl,
+        fileName: file.name,
+        width: prepared.width,
+        height: prepared.height,
+      };
+      undoRedo.takeSnapshot('upload asset');
+      setComponentPackage((current) => ({
+        ...current,
+        assets: [...(current.assets ?? []), asset],
+      }));
+    });
   };
 
   const handleDeleteAsset = (assetId: string) => {
@@ -4065,7 +4312,7 @@ const ComponentEditorContent = () => {
       globalJson.reset(componentPackage);
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
-          const jsonText = JSON.stringify(componentPackage, null, 2);
+          const jsonText = serializeGlobalJson(componentPackage);
           const offset = findJsonOffsetForValidationPath(jsonText, issue.path);
           const textarea = globalJsonTextAreaRef.current;
           if (!textarea) return;
@@ -4101,6 +4348,8 @@ const ComponentEditorContent = () => {
       setActiveEditorTab(target.tab);
 
       if (target.handleIndex !== undefined) {
+        // Open all pin sections so that the field of the message is visible.
+        window.dispatchEvent(new Event(EXPAND_PIN_SECTIONS_EVENT));
         const handle = componentPackage.component.handles[target.handleIndex];
         if (handle) setSelectedHandleId(handle.id);
         else notifyMissingTarget();
@@ -4192,6 +4441,73 @@ const ComponentEditorContent = () => {
       }]
     : [];
 
+  // Dragging a pin in the preview changes its x/y (in the unrotated image, from its start or end edge).
+  // React Flow starts a connection (and scrolls the view at the edge) on a touch on a pin; the pin is dragged instead.
+  const blockHandleTouch = (event: React.TouchEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest('.react-flow__handle')) event.stopPropagation();
+  };
+
+  const startPinDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    const element = (event.target as HTMLElement).closest<HTMLElement>('.react-flow__handle');
+    const handleId = element?.getAttribute('data-handleid');
+    if (!element || !handleId) return;
+    const handle = componentPackageRef.current.component.handles.find((item) => item.id === handleId);
+    if (!handle) return;
+    // Not while JSON edits wait to be applied: the JSON text would be replaced by the moved pin.
+    if (globalJsonRef.current?.dirty) return;
+    event.preventDefault();
+    event.stopPropagation();
+    setSelectedHandleId(handleId);
+    const zoom = previewFlowRef.current?.getZoom() || 1;
+    const rotation = componentPackageRef.current.component.geometry.rotation ?? 0;
+    const origin = {x: handle.x, y: handle.y};
+    const startX = event.clientX;
+    const startY = event.clientY;
+    let snapshotTaken = false;
+    const move = (moveEvent: PointerEvent) => {
+      // The release can get lost (window lost focus): no button pressed any more ends the drag.
+      if (moveEvent.pointerType === 'mouse' && moveEvent.buttons === 0) {
+        end();
+        return;
+      }
+      const delta = pinPositionDelta(
+        rotation,
+        handle.xalign,
+        handle.yalign,
+        (moveEvent.clientX - startX) / zoom,
+        (moveEvent.clientY - startY) / zoom,
+      );
+      // Whole pixels, half pixels with Alt.
+      const round = (value: number) => (moveEvent.altKey ? Math.round(value * 2) / 2 : Math.round(value));
+      const x = round(origin.x + delta.x);
+      const y = round(origin.y + delta.y);
+      if (!snapshotTaken) {
+        if (x === handle.x && y === handle.y) return;
+        snapshotTaken = true;
+        undoRedo.takeSnapshot('move pin');
+        lastSnapshotTimeRef.current = Date.now();
+      }
+      setComponentPackage((current) => ({
+        ...current,
+        component: {
+          ...current.component,
+          handles: current.component.handles.map((item) => (item.id === handleId ? {...item, x, y} : item)),
+        },
+      }));
+    };
+    const end = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      window.removeEventListener('blur', end);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    window.addEventListener('blur', end);
+  };
+
   useEffect(() => {
     if (!previewFlowRef.current || previewNodes.length === 0) return;
     window.requestAnimationFrame(() => {
@@ -4213,6 +4529,15 @@ const ComponentEditorContent = () => {
   componentPackageRef.current = componentPackage;
   autosaveFingerprintRef.current = autosaveFingerprint;
 
+  // Autosave can fail (browser storage full); the user is told once.
+  const autosaveWarnedRef = useRef(false);
+  const writeAutosave = useCallback((pkg: ComponentPackage) => {
+    if (writeComponentAutosave(pkg) === false && !autosaveWarnedRef.current) {
+      autosaveWarnedRef.current = true;
+      messageApi.warning(t('componentEditor.messages.autosaveFailed'));
+    }
+  }, [messageApi, t]);
+
   // Autosave: throttled write on componentPackage changes
   useEffect(() => {
     if (!ENABLE_COMPONENT_EDITOR_AUTOSAVE) return;
@@ -4221,12 +4546,12 @@ const ComponentEditorContent = () => {
     if (currentFingerprint === autosaveFingerprint) return;
 
     const timer = setTimeout(() => {
-      writeComponentAutosave(componentPackage);
+      writeAutosave(componentPackage);
       setAutosaveFingerprint(currentFingerprint);
     }, 1500);
 
     return () => clearTimeout(timer);
-  }, [componentPackage, autosaveFingerprint]);
+  }, [componentPackage, autosaveFingerprint, writeAutosave]);
 
   // Autosave: immediate write on pagehide and visibilitychange
   useEffect(() => {
@@ -4237,7 +4562,7 @@ const ComponentEditorContent = () => {
       const fp = autosaveFingerprintRef.current;
       const currentFingerprint = buildComponentFingerprint(pkg);
       if (currentFingerprint !== fp) {
-        writeComponentAutosave(pkg);
+        writeAutosave(pkg);
       }
     };
 
@@ -4250,7 +4575,7 @@ const ComponentEditorContent = () => {
       window.removeEventListener('pagehide', writeIfDirty);
       window.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, []);
+  }, [writeAutosave]);
 
   // Autosave: warn on tab close if unsaved changes since last manual save + write autosave
   useEffect(() => {
@@ -4319,7 +4644,7 @@ const ComponentEditorContent = () => {
     >
       {messageContextHolder}
       {modalContextHolder}
-      <div className="component-editor-shell">
+      <div className="component-editor-shell" ref={shellRef}>
         <header className="component-editor-header" style={{borderBottomColor: token.colorBorder}}>
           <Flex align="center" gap={8} wrap="wrap">
             <Typography.Title level={3} style={{margin: 0}}>
@@ -4328,6 +4653,11 @@ const ComponentEditorContent = () => {
             <Tag color={validation.valid ? 'green' : 'red'}>
               {validation.valid ? t('componentEditor.valid') : t('componentEditor.invalid')}
             </Tag>
+            {editorMode === 'json' && globalJson.dirty && (
+              <Tag color={globalJson.liveError ? 'red' : 'orange'}>
+                {globalJson.liveError ? t('componentEditor.jsonSyntaxError') : t('componentEditor.jsonNotApplied')}
+              </Tag>
+            )}
             {ENABLE_EDITOR_MODE_SWITCH && (
               <EditorSegmented
                 value={editorMode}
@@ -4346,14 +4676,15 @@ const ComponentEditorContent = () => {
               {t('componentEditor.actions.new')}
             </Button>
             <Tooltip title={t('componentEditor.actions.undo')}>
-              <Button icon={<UndoOutlined />} disabled={!undoRedo.canUndo} onClick={undoRedo.undo} />
+              <Button icon={<UndoOutlined />} aria-label={t('componentEditor.actions.undo')} disabled={!undoRedo.canUndo} onClick={undoRedo.undo} />
             </Tooltip>
             <Tooltip title={t('componentEditor.actions.redo')}>
-              <Button icon={<RedoOutlined />} disabled={!undoRedo.canRedo} onClick={undoRedo.redo} />
+              <Button icon={<RedoOutlined />} aria-label={t('componentEditor.actions.redo')} disabled={!undoRedo.canRedo} onClick={undoRedo.redo} />
             </Tooltip>
             <EditorSelect
               key={`core-${coreKey}`}
               showSearch
+              aria-label={t('componentEditor.actions.openCore')}
               placeholder={t('componentEditor.actions.openCore')}
               optionFilterProp="label"
               style={{minWidth: 220}}
@@ -4378,6 +4709,7 @@ const ComponentEditorContent = () => {
             />
             <EditorSelect
               key={`draft-${draftKey}`}
+              aria-label={t('componentEditor.actions.openLocal')}
               placeholder={t('componentEditor.actions.openLocal')}
               style={{minWidth: 220}}
               value={undefined}
@@ -4442,6 +4774,7 @@ const ComponentEditorContent = () => {
             />
             <EditorSelect
               key={`local-${localKey}`}
+              aria-label={t('componentEditor.actions.openLocalComponent')}
               placeholder={t('componentEditor.actions.openLocalComponent')}
               style={{minWidth: 220}}
               allowClear
@@ -4467,52 +4800,7 @@ const ComponentEditorContent = () => {
             />
             <Button
               icon={<SaveOutlined />}
-              onClick={() => {
-                const componentId = componentPackage.component.id?.trim();
-                if (!componentId) {
-                  messageApi.error(t('componentEditor.messages.saveLocalIdMissing'));
-                  return;
-                }
-                const allDefs = getAllComponentDefinitions();
-                const coreExists = allDefs.some(
-                  (d) => d.source.type === 'core' && d.componentId === componentId,
-                );
-                if (coreExists) {
-                  messageApi.error(t('componentEditor.messages.saveLocalIdConflictCore'));
-                  return;
-                }
-                const currentPkgId = componentPackage.source.type === 'local' && 'packageId' in componentPackage.source
-                  ? componentPackage.source.packageId
-                  : undefined;
-                const localExists = allDefs.some(
-                  (d) =>
-                    d.source.type === 'local' &&
-                    d.componentId === componentId &&
-                    (!currentPkgId || ('packageId' in d.source && d.source.packageId !== currentPkgId)),
-                );
-                if (localExists) {
-                  messageApi.error(t('componentEditor.messages.saveLocalIdConflictLocal'));
-                  return;
-                }
-                const id = saveLocalPackage(componentPackage);
-                if (id) {
-                  const savedPkg = loadLocalPackage(id);
-                  if (savedPkg) {
-                    setComponentPackage(savedPkg);
-                    setAutosaveFingerprint(buildComponentFingerprint(savedPkg));
-                    setManualSaveFingerprint(buildComponentFingerprint(savedPkg));
-                  }
-                  updateEditorUrl('editLocalTemplate', {localPackageId: id});
-                  setLocalPkgList(listLocalPackages());
-                  refreshLocalComponents();
-                  refreshComponentList();
-                  clearComponentAutosave();
-                  lastSnapshotTimeRef.current = 0;
-                  messageApi.success(t('componentEditor.messages.savedLocalComponent'));
-                } else {
-                  messageApi.error(t('componentEditor.messages.saveLocalComponentFailed'));
-                }
-              }}
+              onClick={handleSaveLocalComponent}
             >
               {t('componentEditor.actions.saveLocalComponent')}
             </Button>
@@ -4525,7 +4813,11 @@ const ComponentEditorContent = () => {
             <Button icon={<DownloadOutlined />} onClick={() => { downloadPackage(componentPackage); setAutosaveFingerprint(buildComponentFingerprint(componentPackage)); }}>
               {t('componentEditor.actions.exportJson')}
             </Button>
-            <Button icon={<FolderOpenOutlined />} href="./">
+            <Button
+              icon={<FolderOpenOutlined />}
+              href="./"
+              onClick={() => { if (localSavedRef.current) markOpenLocalComponentsOnNextLoad(); }}
+            >
               {t('componentEditor.actions.backToDesigner')}
             </Button>
             <LocaleSwitcher />
@@ -4552,10 +4844,11 @@ const ComponentEditorContent = () => {
                   description={t('componentEditor.messages.globalJsonHint')}
                   buttonText={t('componentEditor.sections.applyGlobalJson')}
                   text={globalJson.text}
-                  error={globalJson.error}
+                  error={globalJson.error ?? globalJson.liveError}
                   onChange={globalJson.setText}
                   onApply={globalJson.apply}
                   textAreaRef={globalJsonTextAreaRef}
+                  tall
                 />
               </div>
             ) : (
@@ -4703,7 +4996,7 @@ const ComponentEditorContent = () => {
                               style={{ flex: 1 }}
                             />
                             <Tooltip title={t('componentEditor.actions.uploadImage')}>
-                              <Button icon={<UploadOutlined />} onClick={handleImageUpload} />
+                              <Button icon={<UploadOutlined />} aria-label={t('componentEditor.actions.uploadImage')} onClick={handleImageUpload} />
                             </Tooltip>
                           </Flex>
                         )}
@@ -5062,8 +5355,16 @@ const ComponentEditorContent = () => {
           </section>
 
           <aside className="component-editor-preview">
+            <div className="component-editor-preview-block">
             <Typography.Title level={4}>{t('componentEditor.preview.title')}</Typography.Title>
-            <div className="component-editor-flow" style={{borderColor: token.colorBorder}}>
+            <div className="component-editor-flow" style={{borderColor: token.colorBorder}} onPointerDownCapture={startPinDrag} onTouchStartCapture={blockHandleTouch}>
+              {previewNodes.length === 0 && (
+                <div className="component-editor-preview-empty">{t('componentEditor.preview.unavailable')}</div>
+              )}
+              <PreviewBoundary
+                resetKey={previewTemplate}
+                fallback={<div className="component-editor-preview-empty">{t('componentEditor.preview.unavailable')}</div>}
+              >
               <ComponentMessageContext.Provider value={messageApi}>
                 <ReactFlow
                   nodes={previewNodes}
@@ -5084,7 +5385,10 @@ const ComponentEditorContent = () => {
                   <Controls />
                 </ReactFlow>
               </ComponentMessageContext.Provider>
+              </PreviewBoundary>
             </div>
+            </div>
+            <div className="component-editor-validation-block">
             <Divider />
             <Typography.Title level={4}>{t('componentEditor.validation.title')}</Typography.Title>
             {validationRows.length === 0 ? (
@@ -5098,12 +5402,27 @@ const ComponentEditorContent = () => {
                 scroll={{x: 520}}
               />
             )}
+            </div>
           </aside>
         </main>
       </div>
     </ConfigProvider>
   );
 };
+
+// A package with errors may not be drawable; the editor must stay usable then.
+class PreviewBoundary extends Component<{resetKey: unknown; fallback: React.ReactNode; children: React.ReactNode}, {failed: boolean}> {
+  state = {failed: false};
+  static getDerivedStateFromError() {
+    return {failed: true};
+  }
+  componentDidUpdate(previous: {resetKey: unknown}) {
+    if (this.state.failed && previous.resetKey !== this.props.resetKey) this.setState({failed: false});
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
 
 const EditorApp = () => (
   <ReactFlowProvider>
