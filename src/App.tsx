@@ -272,6 +272,7 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
 
   const reactFlow = useReactFlow();
   const reactFlowStores = useReactFlowStoreApi();
+  const connectionCancelledRef = useRef(false);
   const updateNodeInternals = useUpdateNodeInternals();
   const diagramCheckSettings = useDiagramCheckSettingsStore((state) => state.settings);
   const setDiagramCheckSettingsFromExport = useDiagramCheckSettingsStore((state) => state.setSettingsFromExport);
@@ -881,16 +882,17 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
   }), [reactFlow, undoRedo])
 
   const onConnectEnd: OnConnectEnd = useCallback((_, connectionState)=>{
+    if(connectionCancelledRef.current || !connectionState.fromNode) return;
 
     if (connectionState.isValid) {
       undoRedo.takeSnapshot('connect wire');
       // this we add an edge between existing nodes
       const sourceNode=connectionState.fromNode;
 
-      const sourceNodeData=sourceNode?.data as ComponentDataType;
-      let sourceHandle=sourceNodeData.handles?.find((handleData)=>(handleData.hid===connectionState.fromHandle?.id));
+      const sourceNodeData=sourceNode?.data as ComponentDataType | undefined;
+      let sourceHandle=sourceNodeData?.handles?.find((handleData)=>(handleData.hid===connectionState.fromHandle?.id));
       if(!sourceHandle) {
-        sourceHandle=sourceNodeData.repeatedHandleArray?.find((handleData)=>(handleData.hid===connectionState.fromHandle?.id));
+        sourceHandle=sourceNodeData?.repeatedHandleArray?.find((handleData)=>(handleData.hid===connectionState.fromHandle?.id));
       }
       const params = {
         source: connectionState.fromNode?.id, target: connectionState.toNode?.id,
@@ -1108,6 +1110,36 @@ const FlowCanvas = forwardRef<FlowCanvasHandle, FlowCanvasProps>(({
   useEffect(() => {
     removeCollinearCornerPoints();
   }, [edges, nodes]);
+
+  // TODO 101: A native browser drag (marked page content) or a lost mouse release must not leave a wire
+  // connection active. React Flow ends a connection only on mouseup/touchend.
+  useEffect(() => {
+    // Ends the connection through React Flow's own mouseup/touchend listeners, so that they, the auto pan and
+    // the connection state are cleaned up; onConnectEnd then creates no wire.
+    const cancel = () => {
+      if(!reactFlowStores.connectionStore.getState().connection.inProgress) return;
+      connectionCancelledRef.current = true;
+      document.dispatchEvent(new MouseEvent('mouseup'));
+      document.dispatchEvent(new Event('touchend'));
+      connectionCancelledRef.current = false;
+    };
+    const onDragStart = (event: DragEvent) => {
+      if((event.target instanceof Element ? event.target : (event.target as { parentElement?: Element | null } | null)?.parentElement)?.closest('.react-flow')) event.preventDefault();
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      if(event.pointerType === 'mouse' && event.buttons === 0) cancel();
+    };
+    document.addEventListener('dragstart', onDragStart, true);
+    window.addEventListener('blur', cancel);
+    window.addEventListener('pointercancel', cancel);
+    window.addEventListener('pointermove', onPointerMove);
+    return () => {
+      document.removeEventListener('dragstart', onDragStart, true);
+      window.removeEventListener('blur', cancel);
+      window.removeEventListener('pointercancel', cancel);
+      window.removeEventListener('pointermove', onPointerMove);
+    };
+  }, [reactFlowStores]);
 
   const getDiagramBounds = useCallback(() => {
     const NodesBounds=reactFlow.getNodes().map((node) => ({id: node.id, rect: reactFlow.getNodesBounds([node.id])}));
